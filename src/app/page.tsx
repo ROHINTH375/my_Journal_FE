@@ -1,0 +1,206 @@
+import Link from "next/link";
+import Container from "@/components/container";
+import SectionHeading from "@/components/section-heading";
+import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
+
+const STATS = [
+  { value: "38", label: "Countries Represented" },
+  { value: "18 days", label: "Median First Decision" },
+  { value: "100%", label: "Open Access" },
+  { value: "2024", label: "Founded" },
+];
+
+const STEPS = [
+  {
+    n: "01",
+    title: "Prepare & Submit",
+    desc: "Format your manuscript to our author guidelines and submit it online.",
+  },
+  {
+    n: "02",
+    title: "Editorial Screening",
+    desc: "Editors assess scope, originality, and basic quality within five business days.",
+  },
+  {
+    n: "03",
+    title: "Peer Review",
+    desc: "Double-blind review by at least two reviewers matched to your field.",
+  },
+  {
+    n: "04",
+    title: "Decision & Revision",
+    desc: "Editors issue a decision; revisions go through a second review round if needed.",
+  },
+  {
+    n: "05",
+    title: "Publication",
+    desc: "Accepted articles are copyedited, assigned a DOI, and published continuously.",
+  },
+];
+
+const REASONS = [
+  {
+    title: "Genuinely Interdisciplinary Readership",
+    desc: "Reach readers across the sciences, humanities, and social sciences — not just a single subfield.",
+  },
+  {
+    title: "Rigorous, Timely Review",
+    desc: "An 18-day median first decision without compromising double-blind peer review standards.",
+  },
+  {
+    title: "Open Access, No Reader Paywalls",
+    desc: "Every article is free to read on publication and indexed for maximum discoverability.",
+  },
+  {
+    title: "APC Waivers for Eligible Authors",
+    desc: "Full and partial fee waivers are available — cost should never be a barrier to publishing.",
+  },
+];
+
+const INDEXES: { name: string; status: string; tone: "done" | "pending" | "planned" }[] = [
+  { name: "Crossref", status: "Indexed", tone: "done" },
+  { name: "DOAJ", status: "Applied", tone: "pending" },
+  { name: "Scopus", status: "Under Review", tone: "pending" },
+  { name: "Web of Science", status: "Planned 2027", tone: "planned" },
+];
+
+const TONE_CLASSES: Record<string, string> = {
+  done: "text-teal",
+  pending: "text-gold",
+  planned: "text-ink-soft",
+};
+
+export default function Home() {
+  const currentIssue = getCurrentIssue();
+  const currentArticles = getArticlesByIssue(currentIssue.slug);
+
+  return (
+    <>
+      <section className="border-b border-rule bg-paper">
+        <Container className="grid gap-10 py-16 lg:grid-cols-[3fr_2fr] lg:items-start lg:py-24">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">
+              {currentIssue.label}
+            </p>
+            <h1 className="mt-4 font-serif text-4xl leading-tight text-ink sm:text-5xl lg:text-6xl">
+              Where disciplines meet, research gets sharper.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-ink-soft">
+              Lattice publishes rigorously peer-reviewed research that crosses
+              conventional disciplinary boundaries — open access, globally
+              reviewed, with no reader paywalls.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/submit"
+                className="border border-teal bg-teal px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-teal-soft hover:border-teal-soft"
+              >
+                Submit a Manuscript
+              </Link>
+              <Link
+                href="/issue/current"
+                className="border border-rule px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+              >
+                Read the Current Issue
+              </Link>
+            </div>
+          </div>
+
+          <div className="border border-rule bg-paper-alt p-6">
+            <div className="flex items-baseline justify-between gap-2 border-b border-rule pb-3">
+              <h2 className="font-serif text-xl text-ink">Current Issue</h2>
+              <span className="font-mono text-xs text-ink-soft">{currentIssue.label}</span>
+            </div>
+            <ul className="mt-4 flex flex-col gap-4">
+              {currentArticles.slice(0, 3).map((article) => (
+                <li key={article.slug}>
+                  <Link href={`/article/${article.slug}`} className="group block">
+                    <p className="font-serif text-base text-ink transition-colors group-hover:text-teal">
+                      {article.title}
+                    </p>
+                    <p className="mt-1 text-xs text-ink-soft">
+                      {article.authors.map((a) => a.name).join(", ")}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-ink-soft">DOI: {article.doi}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/issue/current"
+              className="mt-6 inline-block text-sm font-medium text-teal hover:text-teal-soft"
+            >
+              View full issue &rarr;
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-rule bg-paper-alt">
+        <Container>
+          <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-4">
+            {STATS.map((stat) => (
+              <div key={stat.label}>
+                <p className="font-mono text-3xl text-gold">{stat.value}</p>
+                <p className="mt-1 text-xs uppercase tracking-wide text-ink-soft">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-rule bg-paper">
+        <Container className="py-16">
+          <SectionHeading eyebrow="How It Works" title="The Submission Process" />
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+            {STEPS.map((step) => (
+              <li key={step.n} className="border-t-2 border-teal pt-4">
+                <span className="font-mono text-sm text-gold">{step.n}</span>
+                <h3 className="mt-2 font-serif text-lg text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm text-ink-soft">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className="border-b border-rule bg-paper-alt">
+        <Container className="py-16">
+          <SectionHeading eyebrow="Why Publish With Us" title="Built for cross-disciplinary work" />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {REASONS.map((reason) => (
+              <div
+                key={reason.title}
+                className="border border-rule bg-paper p-6 transition-colors hover:border-teal"
+              >
+                <h3 className="font-serif text-lg text-ink">{reason.title}</h3>
+                <p className="mt-2 text-sm text-ink-soft">{reason.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-paper">
+        <Container className="py-16">
+          <SectionHeading eyebrow="Discoverability" title="Indexing Roadmap" />
+          <ul className="mt-8 flex flex-wrap gap-4">
+            {INDEXES.map((idx) => (
+              <li
+                key={idx.name}
+                className="flex items-center gap-3 border border-rule bg-paper-alt px-4 py-3"
+              >
+                <span className="font-serif text-base text-ink">{idx.name}</span>
+                <span
+                  className={`font-mono text-[11px] uppercase tracking-wide ${TONE_CLASSES[idx.tone]}`}
+                >
+                  {idx.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+    </>
+  );
+}

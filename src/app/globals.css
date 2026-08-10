@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * Lattice brand tokens.
+ * Raw values live on :root / .dark as plain custom properties; @theme inline
+ * maps them into Tailwind's color/font/radius scale so `bg-paper`,
+ * `text-ink-soft`, `font-serif`, `rounded-sm`, etc. all resolve to them and
+ * flip automatically when `.dark` is toggled on <html>.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f6f4ec;
+  --paper-alt: #efebdf;
+  --ink: #1c2321;
+  --ink-soft: #4a5350;
+  --teal: #1f4b43;
+  --teal-soft: #3c6d63;
+  --burgundy: #7a2e2e;
+  --gold: #b08d57;
+  --rule: #c9c2ae;
+}
+
+.dark {
+  --paper: #15201d;
+  --paper-alt: #1b2723;
+  --ink: #ece7d9;
+  --ink-soft: #b7c0bb;
+  --teal: #6bb3a1;
+  --teal-soft: #4d8a7b;
+  --burgundy: #d08a86;
+  --gold: #d8b781;
+  --rule: #384540;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-burgundy: var(--burgundy);
+  --color-gold: var(--gold);
+  --color-rule: var(--rule);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Brand rule: sharp/minimal corners only, 2-4px max, no pill buttons. */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  --radius-full: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+
+/* Visible, on-brand focus ring for keyboard users everywhere. */
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
