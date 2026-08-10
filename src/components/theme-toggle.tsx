@@ -41,7 +41,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-pressed={isDark}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="flex h-8 w-8 items-center justify-center border border-rule text-ink-soft transition-colors hover:border-teal hover:text-teal"
+      className="flex h-8 w-8 items-center justify-center border border-ink-soft text-ink-soft transition-colors hover:border-teal hover:text-teal"
     >
       {isDark ? (
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor" aria-hidden="true">

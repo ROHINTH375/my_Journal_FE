@@ -75,7 +75,7 @@ export default function SiteHeader() {
             <ThemeToggle />
             <button
               type="button"
-              className="flex h-8 w-8 items-center justify-center border border-rule text-ink lg:hidden"
+              className="flex h-8 w-8 items-center justify-center border border-ink-soft text-ink lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -106,6 +106,7 @@ export default function SiteHeader() {
       <nav
         id="mobile-nav"
         aria-label="Primary"
+        inert={!open}
         className={`grid overflow-hidden border-t border-rule bg-paper-alt transition-[grid-template-rows] duration-300 ease-in-out lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}

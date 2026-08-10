@@ -28,7 +28,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/archive"
-          className="border border-rule px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+          className="border border-ink-soft px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
         >
           Browse the Archive
         </Link>

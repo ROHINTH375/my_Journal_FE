@@ -55,7 +55,7 @@ export default function ArchiveBrowser({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by keyword, author, or title…"
-            className="w-full border border-rule bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-soft focus:border-teal"
+            className="w-full border border-ink-soft bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-soft focus:border-teal"
           />
         </div>
         <div>
@@ -66,7 +66,7 @@ export default function ArchiveBrowser({
             id="archive-issue-filter"
             value={issueFilter}
             onChange={(e) => setIssueFilter(e.target.value)}
-            className="w-full border border-rule bg-paper px-4 py-3 text-sm text-ink focus:border-teal sm:w-64"
+            className="w-full border border-ink-soft bg-paper px-4 py-3 text-sm text-ink focus:border-teal sm:w-64"
           >
             <option value="all">All issues</option>
             {issues.map((issue) => (

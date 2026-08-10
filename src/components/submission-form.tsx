@@ -317,7 +317,7 @@ export default function SubmissionForm() {
             <button
               type="button"
               onClick={addAuthor}
-              className="self-start border border-rule px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+              className="self-start border border-ink-soft px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
             >
               + Add Another Author
             </button>
@@ -461,7 +461,7 @@ export default function SubmissionForm() {
           type="button"
           onClick={goBack}
           disabled={step === 0}
-          className="border border-rule px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal disabled:cursor-not-allowed disabled:opacity-40"
+          className="border border-ink-soft px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal disabled:cursor-not-allowed disabled:opacity-40"
         >
           Back
         </button>

@@ -37,7 +37,7 @@ export default function CitationBlock({ article, issue }: { article: Article; is
               className={`border px-3 py-1.5 text-xs font-medium uppercase tracking-wide transition-colors ${
                 format === f
                   ? "border-teal bg-teal text-paper"
-                  : "border-rule text-ink-soft hover:border-teal hover:text-teal"
+                  : "border-ink-soft text-ink-soft hover:border-teal hover:text-teal"
               }`}
             >
               {f === "apa" ? "APA" : "BibTeX"}
@@ -48,7 +48,7 @@ export default function CitationBlock({ article, issue }: { article: Article; is
           <button
             type="button"
             onClick={handleCopy}
-            className="border border-rule px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+            className="border border-ink-soft px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-teal hover:text-teal"
           >
             Cite this article
           </button>

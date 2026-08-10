@@ -28,7 +28,7 @@
   --ink: #ece7d9;
   --ink-soft: #b7c0bb;
   --teal: #6bb3a1;
-  --teal-soft: #4d8a7b;
+  --teal-soft: #569082; /* nudged from #4d8a7b to clear 4.5:1 as hover-link text on dark paper */
   --burgundy: #d08a86;
   --gold: #d8b781;
   --rule: #384540;
@@ -84,6 +84,11 @@ body {
 ::selection {
   background-color: var(--gold);
   color: var(--ink);
+}
+
+/* In dark mode --ink is a light color and gold stays light too (5.2:1 -> 1.5:1) */
+.dark ::selection {
+  color: var(--paper);
 }
 
 /* Visible, on-brand focus ring for keyboard users everywhere. */

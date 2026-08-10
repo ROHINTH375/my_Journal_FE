@@ -41,7 +41,8 @@ export default function BoardPage() {
                     <p className="font-serif text-lg text-ink">{member.name}</p>
                     <p className="mt-1 text-sm text-ink-soft">{member.field}</p>
                     <p className="mt-2 text-sm text-ink-soft">{member.affiliation}</p>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-wide text-gold">
+                    <p className="mt-1 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-ink-soft">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                       {member.country}
                     </p>
                   </div>

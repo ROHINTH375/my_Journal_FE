@@ -64,9 +64,11 @@ const INDEXES: { name: string; status: string; tone: "done" | "pending" | "plann
   { name: "Web of Science", status: "Planned 2027", tone: "planned" },
 ];
 
+// Gold (#B08D57) is ~2.8:1 on paper — short of the 3:1 floor even at large
+// sizes, so it's reserved for backgrounds/underlines, not small status text.
 const TONE_CLASSES: Record<string, string> = {
   done: "text-teal",
-  pending: "text-gold",
+  pending: "text-burgundy",
   planned: "text-ink-soft",
 };
 
@@ -99,7 +101,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/issue/current"
-                className="border border-rule px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+                className="border border-ink-soft px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
               >
                 Read the Current Issue
               </Link>
@@ -141,7 +143,9 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-4">
             {STATS.map((stat) => (
               <div key={stat.label}>
-                <p className="font-mono text-3xl text-gold">{stat.value}</p>
+                <p className="inline-block border-b-2 border-gold font-mono text-3xl text-ink">
+                  {stat.value}
+                </p>
                 <p className="mt-1 text-xs uppercase tracking-wide text-ink-soft">{stat.label}</p>
               </div>
             ))}
@@ -154,8 +158,8 @@ export default function Home() {
           <SectionHeading eyebrow="How It Works" title="The Submission Process" />
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map((step) => (
-              <li key={step.n} className="border-t-2 border-teal pt-4">
-                <span className="font-mono text-sm text-gold">{step.n}</span>
+              <li key={step.n} className="border-t-2 border-gold pt-4">
+                <span className="font-mono text-sm text-ink-soft">{step.n}</span>
                 <h3 className="mt-2 font-serif text-lg text-ink">{step.title}</h3>
                 <p className="mt-2 text-sm text-ink-soft">{step.desc}</p>
               </li>

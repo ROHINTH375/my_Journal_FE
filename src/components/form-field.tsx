@@ -4,7 +4,10 @@ export const fieldBaseClasses =
   "w-full border bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:outline-none transition-colors";
 
 export function fieldBorderClasses(hasError?: boolean): string {
-  return hasError ? "border-burgundy focus:border-burgundy" : "border-rule focus:border-teal";
+  // ink-soft (not rule) so the field boundary itself clears the 3:1 WCAG
+  // non-text-contrast floor — `rule` is a ~1.6:1 hairline reserved for
+  // decorative dividers.
+  return hasError ? "border-burgundy focus:border-burgundy" : "border-ink-soft focus:border-teal";
 }
 
 export function FieldWrapper({
