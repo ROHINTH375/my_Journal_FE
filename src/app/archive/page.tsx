@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import ArchiveBrowser from "@/components/archive-browser";
+import Container from "@/components/container";
+import SectionHeading from "@/components/section-heading";
+import { getArticles, getIssues } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Archive",
+  description: "Browse every issue Lattice has published, filterable by keyword, author, or issue.",
+};
+
+export default function ArchivePage() {
+  const articles = getArticles();
+  const issues = getIssues();
+
+  return (
+    <Container className="py-16">
+      <SectionHeading
+        eyebrow="Browse"
+        title="Archive"
+        description="Search and browse every issue Lattice has published, filterable by keyword, author, or issue."
+      />
+      <div className="mt-10">
+        <ArchiveBrowser articles={articles} issues={issues} />
+      </div>
+    </Container>
+  );
+}
