@@ -22,7 +22,7 @@ export default function AboutPage() {
             <span className="font-serif text-xl text-ink">Peer Review Process</span>
             <span
               aria-hidden="true"
-              className="font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
+              className="shrink-0 font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
             >
               +
             </span>
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <span className="font-serif text-xl text-ink">Ethics &amp; COPE Statement</span>
             <span
               aria-hidden="true"
-              className="font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
+              className="shrink-0 font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
             >
               +
             </span>
@@ -89,7 +89,7 @@ export default function AboutPage() {
             <span className="font-serif text-xl text-ink">Open Access License</span>
             <span
               aria-hidden="true"
-              className="font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
+              className="shrink-0 font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
             >
               +
             </span>
@@ -119,7 +119,7 @@ export default function AboutPage() {
             </span>
             <span
               aria-hidden="true"
-              className="font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
+              className="shrink-0 font-mono text-xl text-teal transition-transform duration-200 group-open:rotate-45"
             >
               +
             </span>
