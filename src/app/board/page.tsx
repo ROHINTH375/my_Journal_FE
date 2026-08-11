@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getBoardByRole } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
 import type { BoardRole } from "@/data/types";
 
 export const metadata: Metadata = {
   title: "Editorial Board",
   description: "Meet the editors and board members who guide Lattice's peer review process.",
+  alternates: { canonical: absoluteUrl("board") },
 };
 
 const ROLE_ORDER: BoardRole[] = ["editor-in-chief", "associate-editor", "board-member"];

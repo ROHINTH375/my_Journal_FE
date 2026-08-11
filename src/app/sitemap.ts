@@ -1,0 +1,24 @@
+import type { MetadataRoute } from "next";
+import { getArticles } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+const STATIC_ROUTES = ["", "about", "archive", "board", "issue/current", "submit"];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
+    url: absoluteUrl(route),
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : 0.6,
+  }));
+
+  const articleEntries: MetadataRoute.Sitemap = getArticles().map((article) => ({
+    url: absoluteUrl(`article/${article.slug}`),
+    lastModified: new Date(article.publishedDate),
+    changeFrequency: "yearly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...articleEntries];
+}

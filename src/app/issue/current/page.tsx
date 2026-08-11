@@ -3,10 +3,12 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Current Issue",
   description: "Full table of contents for the current issue of Lattice.",
+  alternates: { canonical: absoluteUrl("issue/current") },
 };
 
 export default function CurrentIssuePage() {

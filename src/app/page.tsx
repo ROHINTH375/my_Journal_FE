@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl() },
+};
 
 const STATS = [
   { value: "38", label: "Countries Represented" },

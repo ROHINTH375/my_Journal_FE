@@ -3,10 +3,12 @@ import ArchiveBrowser from "@/components/archive-browser";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getArticles, getIssues } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Archive",
   description: "Browse every issue Lattice has published, filterable by keyword, author, or issue.",
+  alternates: { canonical: absoluteUrl("archive") },
 };
 
 export default function ArchivePage() {

@@ -4,6 +4,8 @@ import CitationBlock from "@/components/citation-block";
 import Container from "@/components/container";
 import ReadingProgress from "@/components/reading-progress";
 import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
+import { ISSN_ONLINE, SITE_NAME, absoluteUrl } from "@/lib/site";
+import type { Article, Issue } from "@/data/types";
 
 export function generateStaticParams() {
   return getArticles().map((article) => ({ slug: article.slug }));
@@ -18,9 +20,80 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return {};
+  const issue = getIssueBySlug(article.issueSlug);
+  const url = absoluteUrl(`article/${article.slug}`);
+  const [firstPage, lastPage] = article.pages.split(/[–-]/);
+
+  // Highwire Press tags — the scheme Google Scholar documents for indexing
+  // journal articles. Repeated `other` values render as repeated <meta> tags,
+  // which is what the citation_author / citation_keywords convention needs.
   return {
     title: article.title,
     description: article.abstractExcerpt,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.abstractExcerpt,
+      url,
+      publishedTime: article.publishedDate,
+      authors: article.authors.map((a) => a.name),
+    },
+    other: {
+      citation_title: article.title,
+      citation_author: article.authors.map((a) => a.name),
+      citation_author_institution: article.authors.map((a) => a.affiliation),
+      citation_publication_date: article.publishedDate,
+      citation_journal_title: SITE_NAME,
+      citation_issn: ISSN_ONLINE,
+      citation_doi: article.doi,
+      citation_abstract_html_url: url,
+      citation_language: "en",
+      citation_keywords: article.keywords,
+      ...(issue ? { citation_volume: String(issue.volume), citation_issue: String(issue.number) } : {}),
+      ...(firstPage ? { citation_firstpage: firstPage } : {}),
+      ...(lastPage ? { citation_lastpage: lastPage } : {}),
+    },
+  };
+}
+
+function articleJsonLd(article: Article, issue: Issue | undefined, url: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    headline: article.title,
+    name: article.title,
+    url,
+    mainEntityOfPage: url,
+    description: article.abstractExcerpt,
+    abstract: article.abstract,
+    datePublished: article.publishedDate,
+    identifier: `https://doi.org/${article.doi}`,
+    sameAs: `https://doi.org/${article.doi}`,
+    keywords: article.keywords.join(", "),
+    pageStart: article.pages.split(/[–-]/)[0],
+    pageEnd: article.pages.split(/[–-]/)[1],
+    author: article.authors.map((a) => ({
+      "@type": "Person",
+      name: a.name,
+      affiliation: { "@type": "Organization", name: a.affiliation },
+    })),
+    isPartOf: {
+      "@type": "PublicationIssue",
+      issueNumber: issue?.number,
+      volumeNumber: issue?.volume,
+      isPartOf: {
+        "@type": "Periodical",
+        name: SITE_NAME,
+        issn: ISSN_ONLINE,
+      },
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
   };
 }
 
@@ -35,9 +108,14 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
     month: "long",
     day: "numeric",
   });
+  const url = absoluteUrl(`article/${article.slug}`);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article, issue, url)) }}
+      />
       <ReadingProgress />
       <Container className="max-w-3xl py-16">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">

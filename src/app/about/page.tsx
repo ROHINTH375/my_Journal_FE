@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About & Policies",
   description: "Peer review process, ethics statement, open access license, and APC waiver policy for Lattice.",
+  alternates: { canonical: absoluteUrl("about") },
 };
 
 export default function AboutPage() {

@@ -2,40 +2,23 @@
 
 /*
  * Lattice brand tokens — Elsevier/ScienceDirect-inspired: white/grey corporate
- * ground, burnt-orange primary accent, blue secondary (links/highlight).
- * Raw values live on :root / .dark as plain custom properties; @theme inline
- * maps them into Tailwind's color/font/radius scale so `bg-paper`,
- * `text-ink-soft`, `font-serif`, `rounded-sm`, etc. all resolve to them and
- * flip automatically when `.dark` is toggled on <html>. Token names are
- * unchanged from the previous editorial theme (teal/burgundy/gold etc.) even
- * though the hex values no longer match those names literally — every
- * component already reads through these names, so only values move here.
+ * ground, light orange primary accent, light blue secondary (links/highlight).
+ * Light-only palette, no dark theme. Raw values live on :root as plain custom
+ * properties; @theme inline maps them into Tailwind's color/font/radius scale
+ * so `bg-paper`, `text-ink-soft`, `font-serif`, `rounded-sm`, etc. all resolve
+ * to them.
  */
-
-@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --paper: #ffffff;
   --paper-alt: #f4f5f6;
   --ink: #1d2226;
   --ink-soft: #5b6770;
-  --teal: #c3560a; /* primary accent (orange) */
-  --teal-soft: #a34808; /* darker orange, hover/active */
-  --burgundy: #c4291c; /* error/alert red */
-  --gold: #0b5fa5; /* secondary accent (blue) */
+  --teal: #e57a1f; /* primary accent (light orange) */
+  --teal-soft: #cc6a15; /* hover/active */
+  --burgundy: #d9534f; /* error/alert red */
+  --gold: #2f8fd6; /* secondary accent (light blue) */
   --rule: #dadfe3;
-}
-
-.dark {
-  --paper: #14181b;
-  --paper-alt: #1b2024;
-  --ink: #edeff1;
-  --ink-soft: #a8b2b8;
-  --teal: #f0813a;
-  --teal-soft: #d9600b;
-  --burgundy: #e2685c;
-  --gold: #4f9fe0;
-  --rule: #33393e;
 }
 
 @theme inline {

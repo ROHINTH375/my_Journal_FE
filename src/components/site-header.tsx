@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import LatticeMark from "./lattice-mark";
-import ThemeToggle from "./theme-toggle";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -72,7 +71,6 @@ export default function SiteHeader() {
                 );
               })}
             </nav>
-            <ThemeToggle />
             <button
               type="button"
               className="flex h-8 w-8 items-center justify-center border border-ink-soft text-ink lg:hidden"

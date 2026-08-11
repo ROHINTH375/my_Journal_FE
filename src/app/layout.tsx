@@ -2,7 +2,34 @@ import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
+import {
+  ISSN_ONLINE,
+  ISSN_PRINT,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+  absoluteUrl,
+} from "@/lib/site";
 import "./globals.css";
+
+// schema.org Periodical — lets crawlers (Google Scholar, DOAJ, etc.) resolve
+// the journal's identity (title, ISSNs, publisher) independently of any one
+// article page.
+const PERIODICAL_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Periodical",
+  name: SITE_NAME,
+  alternateName: `${SITE_NAME} — ${SITE_TAGLINE}`,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  issn: [ISSN_ONLINE, ISSN_PRINT],
+  publisher: {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+};
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,37 +45,38 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lattice — A Journal of Interdisciplinary Research",
-    template: "%s — Lattice",
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s — ${SITE_NAME}`,
   },
-  description:
-    "Lattice is an open-access journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.",
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: absoluteUrl(),
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    url: absoluteUrl(),
+  },
+  other: {
+    "citation_issn": [ISSN_ONLINE, ISSN_PRINT],
+  },
 };
-
-// Set the `dark` class on <html> before hydration so there's no light->dark
-// flash. Reads a persisted choice first, falls back to system preference.
-const THEME_INIT_SCRIPT = `
-(function () {
-  try {
-    var stored = localStorage.getItem('lattice-theme');
-    var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (dark) document.documentElement.classList.add('dark');
-  } catch (e) {}
-})();
-`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${inter.variable} ${plexMono.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERIODICAL_JSON_LD) }}
+        />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
