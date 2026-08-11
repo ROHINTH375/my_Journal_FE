@@ -23,8 +23,10 @@ export type Article = {
   keywords: string[];
   doi: string;
   issueSlug: string;
+  articleNumber?: number;
   pages: string;
   publishedDate: string;
+  fileUrl?: string | null;
 };
 
 export type BoardRole = "editor-in-chief" | "associate-editor" | "board-member";

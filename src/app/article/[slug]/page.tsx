@@ -7,8 +7,9 @@ import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
 import { ISSN_ONLINE, SITE_NAME, absoluteUrl } from "@/lib/site";
 import type { Article, Issue } from "@/data/types";
 
-export function generateStaticParams() {
-  return getArticles().map((article) => ({ slug: article.slug }));
+export async function generateStaticParams() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ slug: article.slug }));
 }
 
 // Every valid slug is enumerated above; anything else is a genuine 404.
@@ -18,9 +19,9 @@ export async function generateMetadata({
   params,
 }: PageProps<"/article/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) return {};
-  const issue = getIssueBySlug(article.issueSlug);
+  const issue = await getIssueBySlug(article.issueSlug);
   const url = absoluteUrl(`article/${article.slug}`);
   const [firstPage, lastPage] = article.pages.split(/[–-]/);
 
@@ -55,6 +56,7 @@ export async function generateMetadata({
       ...(issue ? { citation_volume: String(issue.volume), citation_issue: String(issue.number) } : {}),
       ...(firstPage ? { citation_firstpage: firstPage } : {}),
       ...(lastPage ? { citation_lastpage: lastPage } : {}),
+      ...(article.fileUrl ? { citation_pdf_url: `${process.env.NEXT_PUBLIC_API_URL ?? ""}${article.fileUrl}` } : {}),
     },
   };
 }
@@ -99,9 +101,10 @@ function articleJsonLd(article: Article, issue: Issue | undefined, url: string) 
 
 export default async function ArticlePage({ params }: PageProps<"/article/[slug]">) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) notFound();
-  const issue = getIssueBySlug(article.issueSlug);
+  const issue = await getIssueBySlug(article.issueSlug);
+  const pdfUrl = article.fileUrl ? `${process.env.NEXT_PUBLIC_API_URL ?? ""}${article.fileUrl}` : null;
 
   const publishedLabel = new Date(article.publishedDate).toLocaleDateString("en-US", {
     year: "numeric",
@@ -152,14 +155,25 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <button
-            type="button"
-            disabled
-            title="PDF download is not yet available — placeholder content"
-            className="cursor-not-allowed border border-rule px-4 py-2 text-sm text-ink-soft opacity-60"
-          >
-            Download PDF
-          </button>
+          {pdfUrl ? (
+            <a
+              href={pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-rule px-4 py-2 text-sm text-ink transition-colors hover:border-teal hover:text-teal"
+            >
+              Download PDF
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              title="PDF not available for this article"
+              className="cursor-not-allowed border border-rule px-4 py-2 text-sm text-ink-soft opacity-60"
+            >
+              Download PDF
+            </button>
+          )}
           <button
             type="button"
             disabled

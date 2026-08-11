@@ -11,9 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("archive") },
 };
 
-export default function ArchivePage() {
-  const articles = getArticles();
-  const issues = getIssues();
+export default async function ArchivePage() {
+  const articles = await getArticles();
+  const issues = await getIssues();
 
   return (
     <Container className="py-16">

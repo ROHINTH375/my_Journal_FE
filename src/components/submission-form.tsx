@@ -11,6 +11,7 @@ const STEP_LABELS = ["Manuscript", "Authors", "Corresponding Author", "Review & 
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 type Errors = Record<string, string>;
 
@@ -25,7 +26,8 @@ export default function SubmissionForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [referenceId] = useState(() => `LTC-${Math.floor(100000 + Math.random() * 900000)}`);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
 
   const fileInputId = useId();
 
@@ -122,7 +124,7 @@ export default function SubmissionForm() {
     clearError("file");
   }
 
-  function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const manuscriptErrors = validateManuscript();
     const authorErrors = validateAuthors();
@@ -137,15 +139,40 @@ export default function SubmissionForm() {
       return;
     }
 
+    if (!file || !API_URL) return;
+
+    setSubmitError(null);
     setSubmitting(true);
-    // TODO: real submission API call goes here — e.g.
-    //   const formData = new FormData();
-    //   formData.append("title", title); ... formData.append("manuscript", file);
-    //   await fetch("/api/submissions", { method: "POST", body: formData });
-    window.setTimeout(() => {
+
+    const corresponding = authors[correspondingIndex];
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("abstract", abstract);
+    formData.append(
+      "authors",
+      JSON.stringify(authors.map((a) => ({ name: a.name, affiliation: a.affiliation, email: a.email })))
+    );
+    formData.append(
+      "correspondingAuthor",
+      JSON.stringify({ name: corresponding.name, email: corresponding.email, phone: correspondingPhone })
+    );
+    formData.append("manuscript", file);
+
+    try {
+      const res = await fetch(`${API_URL}/api/submissions`, { method: "POST", body: formData });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubmitError(data.msg || "Submission failed. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+      setReferenceId(data.referenceId);
       setSubmitting(false);
       setSubmitted(true);
-    }, 900);
+    } catch {
+      setSubmitError("Couldn't reach the submission server. Check your connection and try again.");
+      setSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -159,12 +186,6 @@ export default function SubmissionForm() {
           <span className="font-mono text-ink">{referenceId}</span>. A confirmation would
           normally be emailed to the corresponding author. Editorial screening typically begins
           within five business days.
-        </p>
-        <p className="mx-auto mt-4 max-w-lg text-xs text-ink-soft">
-          This is a placeholder confirmation — no data was actually transmitted. See the{" "}
-          <code className="font-mono">TODO</code> comment in{" "}
-          <code className="font-mono">submission-form.tsx</code> for where the real submission API
-          call goes.
         </p>
       </div>
     );
@@ -453,6 +474,12 @@ export default function SubmissionForm() {
       {stepErrorCount > 0 ? (
         <p role="alert" className="mt-6 text-sm text-burgundy">
           Please fix {stepErrorCount} {stepErrorCount === 1 ? "error" : "errors"} above before continuing.
+        </p>
+      ) : null}
+
+      {submitError ? (
+        <p role="alert" className="mt-6 text-sm text-burgundy">
+          {submitError}
         </p>
       ) : null}
 

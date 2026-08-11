@@ -11,9 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("issue/current") },
 };
 
-export default function CurrentIssuePage() {
-  const issue = getCurrentIssue();
-  const articles = getArticlesByIssue(issue.slug);
+export default async function CurrentIssuePage() {
+  const issue = await getCurrentIssue();
+  const articles = await getArticlesByIssue(issue.slug);
 
   return (
     <Container className="py-16">

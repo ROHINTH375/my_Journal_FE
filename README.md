@@ -14,8 +14,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Editing content
 
-Articles, issues, and the editorial board are plain data files, not a CMS —
-see [`CONTENT.md`](./CONTENT.md) for where to edit them.
+Articles and issues come from a separate backend,
+[`my_Journal_BE`](https://github.com/ROHINTH375/my_Journal_BE); the editorial
+board is still a plain data file. See [`CONTENT.md`](./CONTENT.md) for where to
+edit each.
 
 ## Building
 
@@ -32,4 +34,4 @@ builds and publishes to GitHub Pages automatically.
 
 - Next.js App Router + TypeScript
 - Tailwind CSS v4 (brand tokens in `src/app/globals.css`)
-- No backend — static data in `src/data/`, accessed via `src/lib/content.ts`
+- Articles/issues/submissions fetched from [`my_Journal_BE`](https://github.com/ROHINTH375/my_Journal_BE) via `src/lib/content.ts` (requires `NEXT_PUBLIC_API_URL`); editorial board stays static in `src/data/`

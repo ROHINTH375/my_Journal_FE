@@ -78,9 +78,9 @@ const TONE_CLASSES: Record<string, string> = {
   planned: "text-ink-soft",
 };
 
-export default function Home() {
-  const currentIssue = getCurrentIssue();
-  const currentArticles = getArticlesByIssue(currentIssue.slug);
+export default async function Home() {
+  const currentIssue = await getCurrentIssue();
+  const currentArticles = await getArticlesByIssue(currentIssue.slug);
 
   return (
     <>

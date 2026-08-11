@@ -41,6 +41,10 @@ jobs:
           # (https://<user>.github.io/<repo>/), so the build needs the repo
           # name as a base path. See next.config.ts.
           GITHUB_PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          # Articles/issues/submissions come from my_Journal_BE (see CONTENT.md)
+          # — set this repo variable once the backend is deployed
+          # (Settings -> Secrets and variables -> Actions -> Variables).
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
         run: npm run build
 
       - name: Upload artifact
