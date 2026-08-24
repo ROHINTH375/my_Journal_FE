@@ -3,7 +3,15 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { API_URL, adminFetch, useEditorSession, type Issue, type Submission } from "@/lib/admin-api";
+import {
+  API_URL,
+  adminFetch,
+  useEditorSession,
+  type Issue,
+  type Submission,
+  type Reviewer,
+  type ReviewAssignment,
+} from "@/lib/admin-api";
 
 const STATUS_OPTIONS = ["submitted", "under_review", "revision_requested", "accepted", "rejected"];
 
@@ -32,9 +40,23 @@ function SubmissionReview() {
   const [publishedSlug, setPublishedSlug] = useState<string | null>(null);
   const [rebuildMsg, setRebuildMsg] = useState<string | null>(null);
 
+  const [reviewers, setReviewers] = useState<Reviewer[]>([]);
+  const [assignments, setAssignments] = useState<ReviewAssignment[]>([]);
+  const [selectedReviewer, setSelectedReviewer] = useState("");
+  const [assigning, setAssigning] = useState(false);
+  const [assignError, setAssignError] = useState<string | null>(null);
+
   useEffect(() => {
     if (editor === null) router.replace("/admin/login");
   }, [editor, router]);
+
+  function loadAssignments() {
+    if (!id) return;
+    adminFetch(`/api/admin/submissions/${id}/reviewers`)
+      .then((res) => res.json())
+      .then(setAssignments)
+      .catch(() => {});
+  }
 
   useEffect(() => {
     if (!editor || !id) return;
@@ -50,7 +72,30 @@ function SubmissionReview() {
       .then((res) => res.json())
       .then(setIssues)
       .catch(() => {});
+    adminFetch("/api/admin/reviewers")
+      .then((res) => res.json())
+      .then(setReviewers)
+      .catch(() => {});
+    loadAssignments();
   }, [editor, id]);
+
+  async function assignReviewer() {
+    if (!submission || !selectedReviewer) return;
+    setAssigning(true);
+    setAssignError(null);
+    const res = await adminFetch(`/api/admin/submissions/${submission._id}/reviewers`, {
+      method: "POST",
+      body: JSON.stringify({ reviewerId: selectedReviewer }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setAssigning(false);
+    if (!res.ok) {
+      setAssignError(data.msg || "Couldn't assign reviewer.");
+      return;
+    }
+    setSelectedReviewer("");
+    loadAssignments();
+  }
 
   async function saveStatus() {
     if (!submission) return;
@@ -199,6 +244,59 @@ function SubmissionReview() {
           </ul>
         ) : null}
         {error ? <p className="mt-3 text-sm text-burgundy">{error}</p> : null}
+      </section>
+
+      <section className="mt-6 border border-rule p-5">
+        <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Reviewers</h2>
+
+        {assignments.length > 0 ? (
+          <ul className="mt-3 flex flex-col gap-2 text-sm text-ink">
+            {assignments.map((a) => (
+              <li key={a._id} className="flex items-center justify-between border-b border-rule pb-2 last:border-b-0">
+                <span>
+                  {a.reviewer.name} <span className="text-ink-soft">({a.reviewer.affiliation})</span>
+                </span>
+                <span className="font-mono text-xs uppercase tracking-wide text-teal">
+                  {a.status === "completed" ? `${a.status}: ${a.recommendation?.replace("_", " ")}` : a.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-2 text-sm text-ink-soft">No reviewers assigned yet.</p>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-end gap-3">
+          <div>
+            <label htmlFor="reviewer" className="block text-xs text-ink-soft">
+              Assign a reviewer
+            </label>
+            <select
+              id="reviewer"
+              value={selectedReviewer}
+              onChange={(e) => setSelectedReviewer(e.target.value)}
+              className="mt-1 min-w-56 border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            >
+              <option value="">Select a reviewer…</option>
+              {reviewers
+                .filter((r) => !assignments.some((a) => a.reviewer._id === r._id))
+                .map((r) => (
+                  <option key={r._id} value={r._id}>
+                    {r.name} — {r.affiliation}
+                  </option>
+                ))}
+            </select>
+          </div>
+          <button
+            type="button"
+            onClick={assignReviewer}
+            disabled={assigning || !selectedReviewer}
+            className="border border-teal bg-teal px-4 py-2 text-sm font-medium text-paper hover:bg-teal-soft disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {assigning ? "Assigning…" : "Assign"}
+          </button>
+        </div>
+        {assignError ? <p className="mt-2 text-sm text-burgundy">{assignError}</p> : null}
       </section>
 
       {submission.status === "accepted" || submission.status === "published" ? (

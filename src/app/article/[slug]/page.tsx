@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import CitationBlock from "@/components/citation-block";
 import Container from "@/components/container";
 import ReadingProgress from "@/components/reading-progress";
+import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
 import { ISSN_ONLINE, SITE_NAME, absoluteUrl } from "@/lib/site";
 import type { Article, Issue } from "@/data/types";
@@ -121,12 +122,19 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
       />
       <ReadingProgress />
       <Container className="max-w-3xl py-16">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">
-          {issue ? `${issue.label} · ` : ""}pp. {article.pages}
+        <p className="flex flex-wrap items-center gap-x-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-soft">
+          <span>Research Article</span>
+          <span aria-hidden="true" className="text-rule">
+            |
+          </span>
+          <OpenAccessBadge />
         </p>
-        <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
+        <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
           {article.title}
         </h1>
+        <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-teal">
+          {issue ? `${issue.label} · ` : ""}pp. {article.pages}
+        </p>
 
         <div className="mt-6 flex flex-col gap-3 border-y border-rule py-5">
           {article.authors.map((author) => (
@@ -185,12 +193,12 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
         </div>
 
         <section className="mt-10">
-          <h2 className="font-serif text-xl text-ink">Abstract</h2>
+          <h2 className="font-serif text-xl font-semibold text-ink">Abstract</h2>
           <p className="mt-3 text-base leading-relaxed text-ink-soft">{article.abstract}</p>
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-lg text-ink">Keywords</h2>
+          <h2 className="font-serif text-lg font-semibold text-ink">Keywords</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {article.keywords.map((kw) => (
               <li
@@ -204,7 +212,7 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
         </section>
 
         <section className="mt-10">
-          <h2 className="font-serif text-lg text-ink">Cite this article</h2>
+          <h2 className="font-serif text-lg font-semibold text-ink">Cite this article</h2>
           <div className="mt-3">
             <CitationBlock article={article} issue={issue} />
           </div>

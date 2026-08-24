@@ -1,0 +1,99 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
+
+export type Role = "author" | "reviewer";
+
+export type UserSession = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  affiliation: string;
+  country: string;
+  keywords: string[];
+  bio: string;
+};
+
+export type SubmissionStatus =
+  | "submitted"
+  | "under_review"
+  | "revision_requested"
+  | "accepted"
+  | "rejected"
+  | "published";
+
+export type MySubmission = {
+  _id: string;
+  title: string;
+  abstract: string;
+  keywords: string[];
+  status: SubmissionStatus;
+  referenceId: string;
+  submittedDate: string;
+};
+
+export type ReviewAssignment = {
+  _id: string;
+  status: "invited" | "accepted" | "declined" | "completed";
+  recommendation: "accept" | "minor_revisions" | "major_revisions" | "reject" | null;
+  comments: string;
+  assignedDate: string;
+  submission: {
+    _id: string;
+    title: string;
+    abstract: string;
+    referenceId: string;
+    status: SubmissionStatus;
+  };
+};
+
+export type Notification = {
+  _id: string;
+  type: string;
+  title: string;
+  body: string;
+  link: string;
+  read: boolean;
+  createdAt: string;
+};
+
+// Mirrors lib/admin-api.ts's adminFetch — every request needs
+// credentials:'include' so the httpOnly user_token cookie rides along
+// cross-origin (GitHub Pages -> Render).
+export async function userFetch(path: string, options: RequestInit = {}): Promise<Response> {
+  const isFormData = options.body instanceof FormData;
+  return fetch(`${API_URL}${path}`, {
+    ...options,
+    credentials: "include",
+    headers: {
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
+      ...options.headers,
+    },
+  });
+}
+
+export async function getCurrentUser(): Promise<UserSession | null> {
+  const res = await userFetch("/api/users/me");
+  if (!res.ok) return null;
+  return res.json();
+}
+
+// undefined = still checking, null = not logged in, object = logged in.
+export function useUserSession(): UserSession | null | undefined {
+  const [user, setUser] = useState<UserSession | null | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    getCurrentUser().then((result) => {
+      if (!cancelled) setUser(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return user;
+}

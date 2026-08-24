@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { adminFetch, useEditorSession, type Submission } from "@/lib/admin-api";
+import { disconnectSocket } from "@/lib/socket";
 
 const STATUS_TABS: { value: string; label: string }[] = [
   { value: "", label: "All" },
@@ -39,6 +40,7 @@ export default function AdminDashboardPage() {
 
   async function handleLogout() {
     await adminFetch("/api/auth/logout", { method: "POST" });
+    disconnectSocket();
     router.push("/admin/login");
   }
 

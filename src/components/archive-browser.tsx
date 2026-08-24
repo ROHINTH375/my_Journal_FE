@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Article, Issue } from "@/data/types";
+import OpenAccessBadge from "./open-access-badge";
 
 export default function ArchiveBrowser({
   articles,
@@ -90,24 +91,45 @@ export default function ArchiveBrowser({
         <div className="mt-8 flex flex-col gap-12">
           {Array.from(grouped.entries()).map(([issueSlug, items]) => (
             <div key={issueSlug}>
-              <h2 className="border-b border-rule pb-2 font-serif text-xl text-ink">
+              <h2 className="border-b border-rule pb-2 font-serif text-xl font-semibold text-ink">
                 {issueLabel(issueSlug)}
               </h2>
               <ul className="mt-4 flex flex-col divide-y divide-rule">
                 {items.map((article) => (
-                  <li key={article.slug} className="py-4">
-                    <Link href={`/article/${article.slug}`} className="group block">
-                      <p className="font-serif text-lg text-ink transition-colors group-hover:text-teal">
+                  <li key={article.slug} className="py-5">
+                    <p className="flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-wide text-ink-soft">
+                      <span>Research Article</span>
+                      <span aria-hidden="true" className="text-rule">
+                        |
+                      </span>
+                      <OpenAccessBadge />
+                    </p>
+                    <Link href={`/article/${article.slug}`} className="group mt-1 block">
+                      <p className="font-serif text-lg font-bold text-teal transition-colors group-hover:text-teal-soft">
                         {article.title}
                       </p>
-                      <p className="mt-1 text-sm text-ink-soft">
-                        {article.authors.map((a) => a.name).join(", ")}
-                      </p>
-                      <p className="mt-2 line-clamp-2 text-sm text-ink-soft">
-                        {article.abstractExcerpt}
-                      </p>
-                      <p className="mt-2 font-mono text-[11px] text-ink-soft">DOI: {article.doi}</p>
                     </Link>
+                    <p className="mt-1 text-sm text-ink-soft">
+                      {article.authors.map((a) => a.name).join(", ")}
+                    </p>
+                    <p className="mt-2 line-clamp-2 text-sm text-ink-soft">
+                      {article.abstractExcerpt}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+                      <Link
+                        href={`/article/${article.slug}`}
+                        className="text-xs font-semibold text-teal hover:text-teal-soft"
+                      >
+                        Abstract
+                      </Link>
+                      <Link
+                        href={`/article/${article.slug}`}
+                        className="text-xs font-semibold text-teal hover:text-teal-soft"
+                      >
+                        Full text
+                      </Link>
+                      <span className="font-mono text-[11px] text-ink-soft">DOI: {article.doi}</span>
+                    </div>
                   </li>
                 ))}
               </ul>

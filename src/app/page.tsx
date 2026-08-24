@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
+import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
@@ -70,11 +71,9 @@ const INDEXES: { name: string; status: string; tone: "done" | "pending" | "plann
   { name: "Web of Science", status: "Planned 2027", tone: "planned" },
 ];
 
-// Gold (#B08D57) is ~2.8:1 on paper — short of the 3:1 floor even at large
-// sizes, so it's reserved for backgrounds/underlines, not small status text.
 const TONE_CLASSES: Record<string, string> = {
   done: "text-teal",
-  pending: "text-burgundy",
+  pending: "text-gold",
   planned: "text-ink-soft",
 };
 
@@ -90,7 +89,7 @@ export default async function Home() {
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">
               {currentIssue.label}
             </p>
-            <h1 className="mt-4 font-serif text-4xl leading-tight text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-6xl">
               Where disciplines meet, research gets sharper.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-ink-soft">
@@ -114,29 +113,30 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="border border-rule bg-paper-alt p-6">
-            <div className="flex items-baseline justify-between gap-2 border-b border-rule pb-3">
-              <h2 className="font-serif text-xl text-ink">Current Issue</h2>
-              <span className="font-mono text-xs text-ink-soft">{currentIssue.label}</span>
+          <div className="border border-rule bg-paper-alt">
+            <div className="flex items-baseline justify-between gap-2 bg-teal px-6 py-3">
+              <h2 className="font-serif text-lg font-semibold text-paper">Current Issue</h2>
+              <span className="font-mono text-xs text-paper/80">{currentIssue.label}</span>
             </div>
-            <ul className="mt-4 flex flex-col gap-4">
+            <ul className="flex flex-col divide-y divide-rule px-6">
               {currentArticles.slice(0, 3).map((article) => (
-                <li key={article.slug}>
-                  <Link href={`/article/${article.slug}`} className="group block">
-                    <p className="font-serif text-base text-ink transition-colors group-hover:text-teal">
+                <li key={article.slug} className="py-4 first:pt-5">
+                  <OpenAccessBadge className="text-[11px]" />
+                  <Link href={`/article/${article.slug}`} className="group mt-1 block">
+                    <p className="font-serif text-base font-bold text-teal transition-colors group-hover:text-teal-soft">
                       {article.title}
                     </p>
-                    <p className="mt-1 text-xs text-ink-soft">
-                      {article.authors.map((a) => a.name).join(", ")}
-                    </p>
-                    <p className="mt-1 font-mono text-[11px] text-ink-soft">DOI: {article.doi}</p>
                   </Link>
+                  <p className="mt-1 text-xs text-ink-soft">
+                    {article.authors.map((a) => a.name).join(", ")}
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] text-ink-soft">DOI: {article.doi}</p>
                 </li>
               ))}
             </ul>
             <Link
               href="/issue/current"
-              className="mt-6 inline-block text-sm font-medium text-teal hover:text-teal-soft"
+              className="block px-6 py-4 text-sm font-medium text-teal hover:text-teal-soft"
             >
               View full issue &rarr;
             </Link>

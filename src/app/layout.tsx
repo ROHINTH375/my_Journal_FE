@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Mono, Fraunces } from "next/font/google";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
+import NotificationToast from "@/components/notification-toast";
 import {
   ISSN_ONLINE,
   ISSN_PRINT,
@@ -20,7 +21,7 @@ const PERIODICAL_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Periodical",
   name: SITE_NAME,
-  alternateName: `${SITE_NAME} — ${SITE_TAGLINE}`,
+  alternateName: `${SITE_NAME}: ${SITE_TAGLINE}`,
   url: SITE_URL,
   description: SITE_DESCRIPTION,
   issn: [ISSN_ONLINE, ISSN_PRINT],
@@ -44,10 +45,20 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+// Display face for headings/wordmark only — optical-size axis gives it real
+// character at large sizes without needing a second family for body text.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    default: `${SITE_NAME}: ${SITE_TAGLINE}`,
     template: `%s — ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -57,7 +68,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_NAME}: ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
     url: absoluteUrl(),
   },
@@ -70,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${plexMono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
         <script
@@ -80,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <NotificationToast />
       </body>
     </html>
   );

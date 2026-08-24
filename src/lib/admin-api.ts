@@ -24,6 +24,17 @@ export type Submission = {
   submittedDate: string;
 };
 
+export type Reviewer = { _id: string; name: string; email: string; affiliation: string; keywords: string[] };
+
+export type ReviewAssignment = {
+  _id: string;
+  status: "invited" | "accepted" | "declined" | "completed";
+  recommendation: "accept" | "minor_revisions" | "major_revisions" | "reject" | null;
+  comments: string;
+  assignedDate: string;
+  reviewer: { _id: string; name: string; email: string; affiliation: string };
+};
+
 export type Issue = {
   _id: string;
   slug: string;

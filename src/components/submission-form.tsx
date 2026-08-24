@@ -1,7 +1,10 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FieldWrapper, fieldBaseClasses, fieldBorderClasses } from "./form-field";
+import { useUserSession } from "@/lib/user-api";
 
 type Author = { name: string; affiliation: string; email: string };
 
@@ -16,6 +19,8 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 type Errors = Record<string, string>;
 
 export default function SubmissionForm() {
+  const router = useRouter();
+  const user = useUserSession();
   const [step, setStep] = useState(0);
   const [title, setTitle] = useState("");
   const [abstract, setAbstract] = useState("");
@@ -30,6 +35,10 @@ export default function SubmissionForm() {
   const [referenceId, setReferenceId] = useState<string | null>(null);
 
   const fileInputId = useId();
+
+  useEffect(() => {
+    if (user === null) router.replace("/login?next=/submit");
+  }, [user, router]);
 
   function clearError(key: string) {
     setErrors((prev) => {
@@ -159,7 +168,11 @@ export default function SubmissionForm() {
     formData.append("manuscript", file);
 
     try {
-      const res = await fetch(`${API_URL}/api/submissions`, { method: "POST", body: formData });
+      const res = await fetch(`${API_URL}/api/submissions`, {
+        method: "POST",
+        body: formData,
+        credentials: "include",
+      });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setSubmitError(data.msg || "Submission failed. Please try again.");
@@ -173,6 +186,22 @@ export default function SubmissionForm() {
       setSubmitError("Couldn't reach the submission server. Check your connection and try again.");
       setSubmitting(false);
     }
+  }
+
+  if (user === undefined) {
+    return <p className="text-sm text-ink-soft">Loading…</p>;
+  }
+  if (!user) return null;
+  if (user.role !== "author") {
+    return (
+      <p className="text-sm text-burgundy">
+        Only author accounts can submit manuscripts. You're signed in as a reviewer — see your{" "}
+        <Link href="/dashboard" className="font-medium text-teal hover:text-teal-soft">
+          assignments dashboard
+        </Link>{" "}
+        instead.
+      </p>
+    );
   }
 
   if (submitted) {
@@ -197,9 +226,13 @@ export default function SubmissionForm() {
         Step {step + 1} of {STEP_LABELS.length}: {STEP_LABELS[step]}
       </p>
 
+      {/* Lattice-node tracker: faceted (rotated-square) nodes joined by a
+          connecting line that fills in as steps complete — the same node +
+          connection grammar as the brand mark, not a borrowed wizard style. */}
       <ol className="flex items-center" aria-label="Submission steps">
         {STEP_LABELS.map((label, i) => {
           const state = i < step ? "done" : i === step ? "active" : "upcoming";
+          const filled = state !== "upcoming";
           return (
             <li key={label} className="flex flex-1 items-center last:flex-none">
               <button
@@ -207,22 +240,31 @@ export default function SubmissionForm() {
                 onClick={() => goToStep(i)}
                 disabled={i > step}
                 aria-current={state === "active" ? "step" : undefined}
-                className={`flex items-center gap-2 ${i > step ? "cursor-default" : "cursor-pointer"}`}
+                className={`flex flex-col items-center gap-2 ${i > step ? "cursor-default" : "cursor-pointer"}`}
               >
                 <span
                   aria-hidden="true"
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center border font-mono text-xs ${
-                    state === "upcoming" ? "border-rule text-ink-soft" : "border-teal bg-teal text-paper"
+                  className={`flex h-6 w-6 shrink-0 rotate-45 items-center justify-center border-2 transition-colors ${
+                    filled ? "border-teal bg-teal" : "border-rule bg-paper"
                   }`}
                 >
-                  {state === "done" ? "✓" : i + 1}
+                  <span className={`-rotate-45 font-mono text-[10px] ${filled ? "text-paper" : "text-ink-soft"}`}>
+                    {state === "done" ? "✓" : i + 1}
+                  </span>
                 </span>
-                <span className={`hidden text-xs sm:inline ${state === "upcoming" ? "text-ink-soft" : "text-ink"}`}>
+                <span
+                  className={`hidden text-[11px] uppercase tracking-wide sm:inline ${
+                    state === "upcoming" ? "text-ink-soft" : "text-ink"
+                  }`}
+                >
                   {label}
                 </span>
               </button>
               {i < STEP_LABELS.length - 1 ? (
-                <span className="mx-2 h-px flex-1 bg-rule sm:mx-3" aria-hidden="true" />
+                <span
+                  className={`mx-2 h-px flex-1 sm:mx-3 ${i < step ? "bg-teal" : "bg-rule"}`}
+                  aria-hidden="true"
+                />
               ) : null}
             </li>
           );

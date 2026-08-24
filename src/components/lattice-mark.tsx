@@ -1,52 +1,13 @@
-const GRID = [8, 16, 24];
+import Image from "next/image";
 
-const DOT_COLORS = [
-  "var(--teal)",
-  "var(--gold)",
-  "var(--burgundy)",
-  "var(--gold)",
-  "var(--teal)",
-  "var(--gold)",
-  "var(--burgundy)",
-  "var(--gold)",
-  "var(--teal)",
-];
-
+// The brand mark — a diagonal facet motif in the iris/copper accent pair.
+// Sized entirely by the wrapper's className (h-*, w-*); `fill` + the
+// relatively-positioned wrapper means callers don't need to know the
+// source file's intrinsic dimensions.
 export default function LatticeMark({ className = "" }: { className?: string }) {
-  const dots = GRID.flatMap((y) => GRID.map((x) => ({ x, y })));
-
   return (
-    <svg
-      viewBox="0 0 32 32"
-      className={className}
-      aria-hidden="true"
-      focusable="false"
-    >
-      {GRID.map((pos) => (
-        <line
-          key={`v-${pos}`}
-          x1={pos}
-          y1={4}
-          x2={pos}
-          y2={28}
-          stroke="var(--rule)"
-          strokeWidth="1"
-        />
-      ))}
-      {GRID.map((pos) => (
-        <line
-          key={`h-${pos}`}
-          x1={4}
-          y1={pos}
-          x2={28}
-          y2={pos}
-          stroke="var(--rule)"
-          strokeWidth="1"
-        />
-      ))}
-      {dots.map(({ x, y }, i) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={2} fill={DOT_COLORS[i]} />
-      ))}
-    </svg>
+    <span className={`relative inline-block ${className}`}>
+      <Image src="/logo.png" alt="" fill sizes="64px" className="object-contain" />
+    </span>
   );
 }

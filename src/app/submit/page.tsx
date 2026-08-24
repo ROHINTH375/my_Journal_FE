@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Submit a Manuscript",
-  description: "Submit a manuscript to Lattice — a Journal of Interdisciplinary Research.",
+  description: "Submit a manuscript to Lattice: A Journal of Interdisciplinary Inquiry.",
   alternates: { canonical: absoluteUrl("submit") },
 };
 

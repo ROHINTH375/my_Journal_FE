@@ -1,6 +1,6 @@
 export const SITE_URL = "https://rohinth375.github.io/my_Journal_FE";
 export const SITE_NAME = "Lattice";
-export const SITE_TAGLINE = "A Journal of Interdisciplinary Research";
+export const SITE_TAGLINE = "A Journal of Interdisciplinary Inquiry";
 export const SITE_DESCRIPTION =
   "Lattice is an open-access journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.";
 export const ISSN_ONLINE = "2999-1234";

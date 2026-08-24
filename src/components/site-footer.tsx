@@ -1,57 +1,62 @@
 import Link from "next/link";
 import LatticeMark from "./lattice-mark";
+import Container from "./container";
+import { ISSN_ONLINE, ISSN_PRINT } from "@/lib/site";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "Journal",
+    title: "About Lattice",
     links: [
-      { href: "/issue/current", label: "Current Issue" },
-      { href: "/archive", label: "Archive" },
+      { href: "/about", label: "About & Policies" },
       { href: "/board", label: "Editorial Board" },
     ],
   },
   {
-    title: "Authors",
+    title: "For Authors",
     links: [
       { href: "/submit", label: "Submit a Manuscript" },
-      { href: "/about", label: "Policies & Ethics" },
+      { href: "/about", label: "Peer Review Process" },
+      { href: "/about", label: "APC & Waivers" },
     ],
   },
   {
-    title: "About",
+    title: "The Journal",
     links: [
-      { href: "/about", label: "About Lattice" },
+      { href: "/issue/current", label: "Current Issue" },
+      { href: "/archive", label: "Archive" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/admin/login", label: "Editor Login" },
     ],
   },
 ];
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-rule bg-paper-alt">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div>
-            <Link href="/" className="flex items-center gap-2">
-              <LatticeMark className="h-7 w-7" />
-              <span className="font-serif text-xl text-ink">Lattice</span>
-            </Link>
-            <p className="mt-3 max-w-xs text-sm text-ink-soft">
-              An open-access journal publishing peer-reviewed interdisciplinary
-              research at the intersections of the sciences, humanities, and
-              social sciences.
-            </p>
-          </div>
+    <footer
+      className="bg-ink text-paper"
+      style={{
+        backgroundImage: "radial-gradient(rgba(250,249,244,0.14) 1px, transparent 1.5px)",
+        backgroundSize: "24px 24px",
+      }}
+    >
+      <Container className="py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-ink-soft">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-gold">
                 {col.title}
               </h3>
-              <ul className="mt-3 flex flex-col gap-2">
-                {col.links.map((link) => (
-                  <li key={link.href}>
+              <ul className="mt-4 flex flex-col gap-3">
+                {col.links.map((link, i) => (
+                  <li key={`${link.href}-${i}`}>
                     <Link
                       href={link.href}
-                      className="text-sm text-ink-soft transition-colors hover:text-teal"
+                      className="text-sm text-ink-faint transition-colors hover:text-paper"
                     >
                       {link.label}
                     </Link>
@@ -61,10 +66,21 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-10 flex flex-col gap-2 border-t border-rule pt-6 font-mono text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
-          <span>ISSN 2999-1234 (Online) · ISSN 2999-1226 (Print)</span>
-          <span>&copy; {new Date().getFullYear()} Lattice. Published under an open access license.</span>
-        </div>
+      </Container>
+      <div className="border-t border-white/10">
+        <Container className="flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
+          <Link href="/" className="flex items-center gap-2">
+            <LatticeMark className="h-6 w-6" />
+            <span className="font-serif text-lg font-semibold tracking-tight text-paper">
+              Lattice
+            </span>
+          </Link>
+          <p className="text-center text-xs leading-relaxed text-ink-faint sm:text-right">
+            ISSN {ISSN_ONLINE} (Online) · ISSN {ISSN_PRINT} (Print)
+            <br />
+            &copy; {new Date().getFullYear()} Lattice. Published under an open access license.
+          </p>
+        </Container>
       </div>
     </footer>
   );

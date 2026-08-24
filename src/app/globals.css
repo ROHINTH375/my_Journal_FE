@@ -1,24 +1,28 @@
 @import "tailwindcss";
 
 /*
- * Lattice brand tokens — Elsevier/ScienceDirect-inspired: white/grey corporate
- * ground, light orange primary accent, light blue secondary (links/highlight).
- * Light-only palette, no dark theme. Raw values live on :root as plain custom
- * properties; @theme inline maps them into Tailwind's color/font/radius scale
- * so `bg-paper`, `text-ink-soft`, `font-serif`, `rounded-sm`, etc. all resolve
- * to them.
+ * Lattice brand tokens — our own identity, not borrowed from any publisher.
+ * "Lattice" is a crystallography/network term: a repeating grid of nodes and
+ * connections. That's the actual design system, not just the logo — warm
+ * paper ground, two accents (iris violet = the cross-disciplinary primary,
+ * copper = a warm secondary/highlight), sharp unrounded corners (facets, not
+ * pills). Light-only palette, no dark theme. Raw values live on :root as
+ * plain custom properties; @theme inline maps them into Tailwind's
+ * color/font/radius scale so `bg-paper`, `text-ink-soft`, `font-serif`,
+ * `rounded-sm`, etc. all resolve to them.
  */
 
 :root {
-  --paper: #ffffff;
-  --paper-alt: #f4f5f6;
-  --ink: #1d2226;
-  --ink-soft: #5b6770;
-  --teal: #e57a1f; /* primary accent (light orange) */
-  --teal-soft: #cc6a15; /* hover/active */
-  --burgundy: #d9534f; /* error/alert red */
-  --gold: #2f8fd6; /* secondary accent (light blue) */
-  --rule: #dadfe3;
+  --paper: #faf9f4;
+  --paper-alt: #f2ede1;
+  --ink: #1c1b1f;
+  --ink-soft: #625f68;
+  --ink-faint: #a29dab; /* muted text on dark (ink-background) surfaces */
+  --teal: #5b3a99; /* primary accent — iris violet: links, titles, buttons, active states */
+  --teal-soft: #472d7a; /* hover/active */
+  --burgundy: #a23b32; /* reserved for genuine errors/alerts only */
+  --gold: #b5622a; /* secondary accent — copper: underlines, highlights, Open Access mark */
+  --rule: #e4ddcc;
 }
 
 @theme inline {
@@ -26,6 +30,7 @@
   --color-paper-alt: var(--paper-alt);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
   --color-teal: var(--teal);
   --color-teal-soft: var(--teal-soft);
   --color-burgundy: var(--burgundy);
@@ -33,20 +38,21 @@
   --color-rule: var(--rule);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* font-serif utility (used for all headings) now points at Inter too —
-     Elsevier/ScienceDirect headings are sans, not a separate display face. */
-  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Display face for all headings/wordmark — a serif with real character,
+     used only at heading sizes so it stays a signature, not a body face. */
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  /* Brand rule: sharp/minimal corners only, 2-4px max, no pill buttons. */
+  /* Brand rule: sharp/faceted corners only, 2-4px max, no pill buttons —
+     crystals have facets, not curves. */
   --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 4px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 4px;
-  --radius-full: 4px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --radius-3xl: 3px;
+  --radius-full: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,10 +77,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--gold);
-  /* paper (not ink) against the blue highlight clears 4.5:1 in both themes —
-     light-mode paper is white against a mid-tone blue, dark-mode paper is
-     near-black against the brightened dark-mode blue. */
+  background-color: var(--teal);
   color: var(--paper);
 }
 
