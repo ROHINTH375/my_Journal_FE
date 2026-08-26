@@ -4,7 +4,22 @@ import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const STATIC_ROUTES = ["", "about", "archive", "board", "issue/current", "submit"];
+const STATIC_ROUTES = [
+  "",
+  "about",
+  "archive",
+  "board",
+  "issue/current",
+  "submit",
+  "guidelines",
+  "ethics",
+  "corrections",
+  "complaints",
+  "ai-policy",
+  "archiving",
+  "privacy",
+  "publisher",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({

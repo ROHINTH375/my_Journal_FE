@@ -1,4 +1,4 @@
-export const SITE_URL = "https://rohinth375.github.io/my_Journal_FE";
+export const SITE_URL = "https://journalwebsite1904-one.vercel.app";
 export const SITE_NAME = "Lattice";
 export const SITE_TAGLINE = "A Journal of Interdisciplinary Inquiry";
 export const SITE_DESCRIPTION =
