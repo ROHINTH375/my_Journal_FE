@@ -64,11 +64,14 @@ const REASONS = [
   },
 ];
 
+// Honest state only — never mark one of these until the real application has
+// actually been made and, for "Indexed", actually accepted. Claiming status
+// ahead of the real outcome is exactly what makes a journal look predatory.
 const INDEXES: { name: string; status: string; tone: "done" | "pending" | "planned" }[] = [
-  { name: "Crossref", status: "Indexed", tone: "done" },
-  { name: "DOAJ", status: "Applied", tone: "pending" },
-  { name: "Scopus", status: "Under Review", tone: "pending" },
-  { name: "Web of Science", status: "Planned 2027", tone: "planned" },
+  { name: "Crossref", status: "Not yet registered", tone: "planned" },
+  { name: "DOAJ", status: "Not yet applied", tone: "planned" },
+  { name: "Scopus", status: "Not yet applied", tone: "planned" },
+  { name: "Web of Science", status: "Not yet applied", tone: "planned" },
 ];
 
 const TONE_CLASSES: Record<string, string> = {
@@ -193,7 +196,11 @@ export default async function Home() {
 
       <section className="bg-paper">
         <Container className="py-16">
-          <SectionHeading eyebrow="Discoverability" title="Indexing Roadmap" />
+          <SectionHeading
+            eyebrow="Discoverability"
+            title="Indexing Roadmap"
+            description="We don't claim indexing status ahead of a real application and its actual outcome — here's where things honestly stand."
+          />
           <ul className="mt-8 flex flex-wrap gap-4">
             {INDEXES.map((idx) => (
               <li

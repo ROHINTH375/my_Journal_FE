@@ -9,12 +9,15 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/about", label: "About & Policies" },
       { href: "/board", label: "Editorial Board" },
+      { href: "/publisher", label: "Publisher & Contact" },
+      { href: "/ethics", label: "Publication Ethics" },
     ],
   },
   {
     title: "For Authors",
     links: [
       { href: "/submit", label: "Submit a Manuscript" },
+      { href: "/guidelines", label: "Author Guidelines" },
       { href: "/about", label: "Peer Review Process" },
       { href: "/about", label: "APC & Waivers" },
     ],
@@ -24,12 +27,16 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/issue/current", label: "Current Issue" },
       { href: "/archive", label: "Archive" },
+      { href: "/corrections", label: "Corrections & Retractions" },
+      { href: "/archiving", label: "Preservation Policy" },
     ],
   },
   {
-    title: "Connect",
+    title: "Policies",
     links: [
-      { href: "/", label: "Home" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/complaints", label: "Complaints & Appeals" },
+      { href: "/ai-policy", label: "AI-Use Policy" },
       { href: "/admin/login", label: "Editor Login" },
     ],
   },

@@ -25,6 +25,10 @@ export type Article = {
   issueSlug: string;
   articleNumber?: number;
   pages: string;
+  // Only present on articles published through the real submission
+  // workflow — absent on older seed-data articles.
+  receivedDate?: string | null;
+  acceptedDate?: string | null;
   publishedDate: string;
   fileUrl?: string | null;
 };

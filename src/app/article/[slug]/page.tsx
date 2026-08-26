@@ -107,11 +107,9 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
   const issue = await getIssueBySlug(article.issueSlug);
   const pdfUrl = article.fileUrl ? `${process.env.NEXT_PUBLIC_API_URL ?? ""}${article.fileUrl}` : null;
 
-  const publishedLabel = new Date(article.publishedDate).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const dateLabel = (iso: string) =>
+    new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const publishedLabel = dateLabel(article.publishedDate);
   const url = absoluteUrl(`article/${article.slug}`);
 
   return (
@@ -159,6 +157,8 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
               {article.doi}
             </a>
           </span>
+          {article.receivedDate ? <span>Received {dateLabel(article.receivedDate)}</span> : null}
+          {article.acceptedDate ? <span>Accepted {dateLabel(article.acceptedDate)}</span> : null}
           <span>Published {publishedLabel}</span>
         </div>
 
