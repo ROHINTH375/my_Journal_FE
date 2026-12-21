@@ -37,8 +37,8 @@ export default function PublisherPage() {
           <h2 className="font-serif text-lg text-ink">Editorial Office</h2>
           <p className="mt-3">
             General inquiries:{" "}
-            <a href="mailto:editorial@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
-              editorial@crossfieldjournal.org
+            <a href="mailto:editor@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
+              editor@crossfieldjournal.org
             </a>
           </p>
           <p className="mt-1">

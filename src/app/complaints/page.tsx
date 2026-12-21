@@ -26,8 +26,8 @@ export default function ComplaintsPage() {
             A corresponding author who believes a rejection was based on a
             factual misunderstanding, a procedural error, or reviewer bias
             can submit a written appeal to{" "}
-            <a href="mailto:editorial@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
-              editorial@crossfieldjournal.org
+            <a href="mailto:editor@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
+              editor@crossfieldjournal.org
             </a>{" "}
             within 30 days of the decision, referencing the manuscript
             reference ID and explaining the specific grounds. Appeals based
@@ -46,8 +46,8 @@ export default function ComplaintsPage() {
             Readers, authors, or third parties who believe a published
             article contains an error, undisclosed conflict of interest,
             plagiarism, or other problem can report it to{" "}
-            <a href="mailto:editorial@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
-              editorial@crossfieldjournal.org
+            <a href="mailto:editor@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
+              editor@crossfieldjournal.org
             </a>{" "}
             with as much specific detail as possible. This is handled under
             our{" "}

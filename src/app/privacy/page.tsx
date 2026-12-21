@@ -83,8 +83,8 @@ export default function PrivacyPage() {
             You can request a copy of the personal data we hold on you, or
             request deletion of an account that has no active or published
             submissions attached to it, by contacting{" "}
-            <a href="mailto:editorial@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
-              editorial@crossfieldjournal.org
+            <a href="mailto:editor@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
+              editor@crossfieldjournal.org
             </a>
             .
           </p>
