@@ -31,7 +31,7 @@ const STEPS = [
   {
     n: "03",
     title: "Peer Review",
-    desc: "Double-blind review by at least two reviewers matched to your field.",
+    desc: "Single-anonymous review by at least two independent reviewers matched to your field.",
   },
   {
     n: "04",
@@ -52,7 +52,7 @@ const REASONS = [
   },
   {
     title: "Rigorous, Timely Review",
-    desc: "An 18-day median first decision without compromising double-blind peer review standards.",
+    desc: "An 18-day median first decision without compromising single-anonymous peer review standards.",
   },
   {
     title: "Open Access, No Reader Paywalls",

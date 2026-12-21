@@ -51,9 +51,10 @@ export default function PrivacyPage() {
         <PolicySection title="Who Can See It">
           <p>
             Manuscript content and reviewer identities are kept confidential
-            during peer review — Crossfield uses double-blind review, so
-            authors and reviewers aren&apos;t shown each other&apos;s
-            identities. Editors handling a submission can see full
+            during peer review — Crossfield follows single-anonymous peer
+            review, so reviewers&apos; identities remain confidential to
+            authors while reviewers see the authors&apos; identities. Editors
+            handling a submission can see full
             submission details. Published articles' author names,
             affiliations, and abstracts become public by design, since
             that's what publication means.

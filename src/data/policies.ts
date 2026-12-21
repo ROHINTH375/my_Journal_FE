@@ -22,13 +22,14 @@ export const PUBLICATION_POLICIES: PolicyItem[] = [
     slug: "peer-review-policy",
     title: "Peer Review Policy",
     paragraphs: [
-      "Crossfield Journal follows a double-anonymous peer review process, in which the identities of authors and reviewers are concealed from each other during peer review.",
-      "Each manuscript undergoes preliminary editorial screening followed, where appropriate, by evaluation from at least two independent subject experts.",
+      "Crossfield Journal follows a single-anonymous peer review process to ensure the academic quality, originality, integrity and scientific significance of published research.",
+      "Under this review model, reviewers are aware of the authors' identities and institutional affiliations, while the reviewers' identities remain confidential to the authors.",
+      "Each manuscript undergoes preliminary editorial screening and originality assessment followed, where appropriate, by evaluation from at least two independent reviewers with relevant subject expertise.",
       "Editorial decisions may include:",
     ],
-    bullets: ["Acceptance", "Minor revision", "Major revision", "Rejection"],
+    bullets: ["Accept", "Minor Revision", "Major Revision", "Reject"],
     closingParagraphs: [
-      "The final publication decision rests with the responsible editor or Editor-in-Chief.",
+      "Revised manuscripts may undergo further editorial assessment or peer review. The responsible editor or Editor-in-Chief makes the final publication decision.",
     ],
   },
   {

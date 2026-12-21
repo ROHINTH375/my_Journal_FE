@@ -69,26 +69,20 @@ export default function AboutPage() {
 
         <PolicySection title="Peer Review Process">
           <p>
-            Crossfield uses double-anonymous peer review, in which the
-            identities of authors and reviewers are concealed from each other
-            during peer review. Each manuscript undergoes preliminary
-            editorial screening followed, where appropriate, by evaluation from
-            at least two independent subject experts.
+            Crossfield follows a single-anonymous peer review process, in which
+            reviewers are aware of the authors&apos; identities and
+            institutional affiliations, while the reviewers&apos; identities
+            remain confidential to the authors.
           </p>
           <p>
-            Editorial decisions may include acceptance, minor revision, major
-            revision, or rejection, with the final publication decision resting
-            with the responsible editor or Editor-in-Chief. For how
-            misconduct, authorship disputes, and other ethical matters are
-            handled, see our{" "}
-            <Link href="/policies" className="text-teal hover:text-teal-soft">
-              Publication Policies
-            </Link>{" "}
-            and{" "}
-            <Link href="/ethics" className="text-teal hover:text-teal-soft">
-              Publication Ethics
-            </Link>{" "}
-            pages.
+            Suitable manuscripts undergo initial editorial and originality
+            screening followed by evaluation from at least two independent
+            reviewers, resulting in acceptance, minor revision, major revision,
+            or rejection.{" "}
+            <Link href="/peer-review" className="text-teal hover:text-teal-soft">
+              Read the full Peer Review Policy
+            </Link>
+            .
           </p>
         </PolicySection>
 
@@ -137,6 +131,7 @@ export default function AboutPage() {
         <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           {[
             { href: "/policies", label: "Publication Policies (All 19 Policies)" },
+            { href: "/peer-review", label: "Peer Review Policy" },
             { href: "/waivers", label: "Waiver and Discount Policy" },
             { href: "/refund-policy", label: "Refund and Cancellation Policy" },
             { href: "/terms", label: "Terms and Conditions" },

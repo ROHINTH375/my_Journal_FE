@@ -18,7 +18,7 @@ export default function PoliciesPage() {
       <SectionHeading
         eyebrow="Governance"
         title="Publication Policies"
-        description="Standards governing editorial independence, double-anonymous peer review, publication ethics, open access, and research integrity at Crossfield Journal."
+        description="Standards governing editorial independence, single-anonymous peer review, publication ethics, open access, and research integrity at Crossfield Journal."
       />
 
       <nav

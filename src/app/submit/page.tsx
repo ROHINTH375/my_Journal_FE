@@ -21,7 +21,7 @@ export default function SubmitPage() {
         <SectionHeading
           eyebrow="Authors"
           title="Submit a Manuscript"
-          description="Submissions, revisions, and double-blind peer review are managed directly in our Open Journal Systems (OJS) portal."
+          description="Submissions, revisions, and single-anonymous peer review are managed directly in our Open Journal Systems (OJS) portal."
         />
 
         <div className="mt-10 border border-rule bg-paper-alt p-8">
