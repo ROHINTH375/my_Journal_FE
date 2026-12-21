@@ -7,7 +7,7 @@ import Image from "next/image";
 export default function LatticeMark({ className = "" }: { className?: string }) {
   return (
     <span className={`relative inline-block ${className}`}>
-      <Image src="/logo.png" alt="" fill sizes="64px" className="object-contain" />
+      <Image src="/logo-mark.png" alt="" fill sizes="64px" className="object-contain" />
     </span>
   );
 }

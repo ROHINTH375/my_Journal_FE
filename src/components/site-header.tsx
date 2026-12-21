@@ -1,13 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Container from "./container";
-import LatticeMark from "./lattice-mark";
 import NotificationBell from "./notification-bell";
 import { getEnvOjsLinks } from "@/lib/ojs";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { useUserSession } from "@/lib/user-api";
 import { useEditorSession } from "@/lib/admin-api";
 
@@ -46,16 +45,15 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5">
-        <Link href="/" className="flex items-center gap-3">
-          <LatticeMark className="h-9 w-9 shrink-0" />
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-[1.7rem] font-semibold tracking-tight text-ink">
-              {SITE_NAME}
-            </span>
-            <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
-              {SITE_TAGLINE}
-            </span>
-          </span>
+        <Link href="/" className="flex items-center shrink-0">
+          <Image
+            src="/logo.png"
+            alt="Crossfield — A Journal of Interdisciplinary Research"
+            width={957}
+            height={278}
+            priority
+            className="h-11 w-auto sm:h-14"
+          />
         </Link>
 
         <nav className="hidden lg:flex lg:items-center lg:gap-1" aria-label="Primary">
