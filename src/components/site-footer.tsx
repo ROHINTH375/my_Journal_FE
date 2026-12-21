@@ -8,6 +8,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "About Crossfield",
     links: [
+      { href: "/aim-and-scope", label: "Aim and Scope" },
       { href: "/about", label: "About & Policies" },
       { href: "/board", label: "Editorial Board" },
       { href: "/publisher", label: "Publisher & Contact" },

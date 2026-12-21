@@ -1,0 +1,143 @@
+export const AIM_PARAGRAPHS = [
+  "Crossfield Journal is an international, multidisciplinary, peer-reviewed scholarly journal dedicated to advancing knowledge, scientific innovation and interdisciplinary collaboration across diverse academic and professional disciplines.",
+  "The journal aims to provide a platform for researchers, academicians, scientists, practitioners and industry professionals to disseminate original research, innovative methodologies, theoretical advancements and evidence-based solutions addressing contemporary scientific, technological, environmental, economic and societal challenges.",
+  "Crossfield Journal encourages research that demonstrates scientific rigor, originality, methodological soundness, academic significance and practical relevance. The journal particularly welcomes interdisciplinary contributions that bridge traditional disciplinary boundaries and promote sustainable development, technological advancement and societal well-being.",
+];
+
+export const SCOPE_AREAS: { number: string; title: string; topics: string[] }[] = [
+  {
+    number: "1",
+    title: "Engineering and Technology",
+    topics: [
+      "Civil and Structural Engineering",
+      "Mechanical and Manufacturing Engineering",
+      "Electrical and Electronics Engineering",
+      "Electronics and Communication Engineering",
+      "Automotive and Aerospace Engineering",
+      "Robotics and Automation",
+      "Industrial and Production Engineering",
+      "Materials and Metallurgical Engineering",
+      "Chemical Engineering",
+      "Transportation and Infrastructure Engineering",
+    ],
+  },
+  {
+    number: "2",
+    title: "Computer Science and Artificial Intelligence",
+    topics: [
+      "Artificial Intelligence and Machine Learning",
+      "Deep Learning and Neural Networks",
+      "Data Science and Big Data Analytics",
+      "Computer Vision and Image Processing",
+      "Natural Language Processing",
+      "Internet of Things",
+      "Cybersecurity and Information Security",
+      "Cloud and Edge Computing",
+      "Blockchain Technologies",
+      "Software Engineering",
+      "Quantum Computing",
+      "Human–Computer Interaction",
+    ],
+  },
+  {
+    number: "3",
+    title: "Physical and Mathematical Sciences",
+    topics: [
+      "Applied and Theoretical Physics",
+      "Chemistry and Applied Chemistry",
+      "Pure and Applied Mathematics",
+      "Statistics and Computational Mathematics",
+      "Mathematical Modelling and Optimization",
+      "Materials Science",
+      "Nanoscience and Nanotechnology",
+    ],
+  },
+  {
+    number: "4",
+    title: "Life and Health Sciences",
+    topics: [
+      "Biotechnology",
+      "Biomedical Engineering",
+      "Bioinformatics and Computational Biology",
+      "Microbiology and Biochemistry",
+      "Pharmaceutical Sciences",
+      "Healthcare Technologies",
+      "Medical Imaging and Intelligent Diagnostics",
+      "Public Health",
+      "Biological Sciences",
+    ],
+  },
+  {
+    number: "5",
+    title: "Environmental and Agricultural Sciences",
+    topics: [
+      "Environmental Science and Engineering",
+      "Renewable and Sustainable Energy",
+      "Climate Change and Environmental Management",
+      "Sustainable Development",
+      "Agricultural Engineering",
+      "Agricultural Sciences",
+      "Food Science and Technology",
+      "Water Resource Management",
+      "Waste Management and Circular Economy",
+      "Smart and Precision Agriculture",
+    ],
+  },
+  {
+    number: "6",
+    title: "Business, Management and Economics",
+    topics: [
+      "Business Administration",
+      "Financial Management",
+      "Marketing and Consumer Behaviour",
+      "Human Resource Management",
+      "Entrepreneurship and Innovation",
+      "Economics and Applied Economics",
+      "Operations and Supply Chain Management",
+      "Digital Business and Financial Technology",
+      "Corporate Governance",
+      "Sustainable Business Practices",
+    ],
+  },
+  {
+    number: "7",
+    title: "Social Sciences and Humanities",
+    topics: [
+      "Sociology",
+      "Psychology",
+      "Political Science and Public Administration",
+      "Public Policy",
+      "Language and Linguistics",
+      "Literature and Cultural Studies",
+      "Media and Communication",
+      "Social Development",
+      "Ethics and Philosophy",
+    ],
+  },
+  {
+    number: "8",
+    title: "Education and Learning Technologies",
+    topics: [
+      "Higher Education",
+      "Educational Psychology",
+      "Curriculum Development",
+      "Teaching and Learning Methodologies",
+      "Educational Technology",
+      "Artificial Intelligence in Education",
+      "Digital and Online Learning",
+      "Professional and Technical Education",
+    ],
+  },
+];
+
+export const ARTICLE_TYPES = [
+  "Original Research Articles",
+  "Review Articles",
+  "Perspective Articles",
+];
+
+export const EDITORIAL_STANDARDS_PARAGRAPHS = [
+  "All submitted manuscripts are expected to demonstrate originality, academic relevance, methodological transparency and adherence to applicable research and publication ethics.",
+  "The journal is committed to maintaining editorial independence, constructive peer review, research integrity and transparency throughout the publication process. Submissions involving human participants, animals or sensitive data must comply with applicable ethical approval and informed consent requirements.",
+  "Crossfield Journal welcomes contributions from researchers worldwide and encourages collaboration across disciplines, institutions and geographical boundaries.",
+];

@@ -3,6 +3,12 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
+import {
+  AIM_PARAGRAPHS,
+  ARTICLE_TYPES,
+  EDITORIAL_STANDARDS_PARAGRAPHS,
+  SCOPE_AREAS,
+} from "@/data/aim-scope";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,19 +27,44 @@ export default function AboutPage() {
       />
 
       <div className="mt-10 border-t border-rule">
-        <PolicySection title="Aims & Scope" defaultOpen>
+        <PolicySection title="Aim and Scope" defaultOpen>
+          <h3 className="font-serif text-base text-ink">Aim</h3>
+          {AIM_PARAGRAPHS.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+
+          <h3 className="mt-3 font-serif text-base text-ink">Scope</h3>
           <p>
-            Crossfield publishes original, peer-reviewed research that crosses
-            conventional disciplinary boundaries — work in the sciences,
-            humanities, and social sciences that speaks to more than one
-            field at once. We publish research articles only; we don&apos;t
-            currently accept reviews, commentaries, or editorials.
+            The journal welcomes high-quality submissions in, but not limited to, the following
+            research areas:
           </p>
-          <p>
-            The journal is fully open access, publishes continuously rather
-            than on a fixed issue cycle, and charges authors nothing at
-            submission.
-          </p>
+          <div className="mt-2 grid gap-4 sm:grid-cols-2">
+            {SCOPE_AREAS.map((area) => (
+              <div key={area.number} className="border border-rule bg-paper-alt/40 p-4">
+                <h4 className="font-serif text-sm font-semibold text-ink">
+                  {area.number}. {area.title}
+                </h4>
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-ink-soft">
+                  {area.topics.map((topic) => (
+                    <li key={topic}>{topic}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="mt-3 font-serif text-base text-ink">Types of Articles</h3>
+          <p>Crossfield Journal considers the following manuscript categories:</p>
+          <ul className="list-disc space-y-1 pl-5">
+            {ARTICLE_TYPES.map((type) => (
+              <li key={type}>{type}</li>
+            ))}
+          </ul>
+
+          <h3 className="mt-3 font-serif text-base text-ink">Editorial and Research Standards</h3>
+          {EDITORIAL_STANDARDS_PARAGRAPHS.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
         </PolicySection>
 
         <PolicySection title="Peer Review Process">

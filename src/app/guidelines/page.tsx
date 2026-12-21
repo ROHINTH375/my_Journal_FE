@@ -22,12 +22,20 @@ export default function GuidelinesPage() {
 
       <div className="mt-10 border-t border-rule">
         <PolicySection title="Article Types Accepted" defaultOpen>
+          <p>Crossfield Journal considers the following manuscript categories:</p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Original Research Articles</li>
+            <li>Review Articles</li>
+            <li>Perspective Articles</li>
+          </ul>
           <p>
-            Crossfield publishes original research articles only — we don&apos;t
-            currently accept literature reviews, commentaries, editorials,
-            or case reports. A submission should report original findings
-            with a clear methodology, not summarize or comment on existing
-            work.
+            All submitted manuscripts are expected to demonstrate originality,
+            academic relevance, methodological transparency, and adherence to
+            applicable research and publication ethics. See our{" "}
+            <Link href="/aim-and-scope" className="text-teal hover:text-teal-soft">
+              Aim and Scope
+            </Link>{" "}
+            for covered disciplines.
           </p>
         </PolicySection>
 
