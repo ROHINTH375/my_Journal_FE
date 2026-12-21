@@ -14,29 +14,29 @@ export const metadata: Metadata = {
 const TEMPLATES: {
   title: string;
   guidance: string;
-  href?: string;
-  filename?: string;
-  status: "available" | "pending";
+  href: string;
+  filename: string;
 }[] = [
-  {
-    title: "Perspective Article Template",
-    guidance:
-      "2,000–4,000 words; abstract 150–250 words; 4–6 keywords; APA 7th edition references; CRediT roles and declarations included. Author identities remain visible to reviewers (single-anonymous review).",
-    href: "/templates/Crossfield_Perspective_Article_Template.docx",
-    filename: "Crossfield_Perspective_Article_Template.docx",
-    status: "available",
-  },
   {
     title: "Original Research Article Template",
     guidance:
-      "Standard IMRaD structure (Introduction, Methods, Results, Discussion, Conclusion), declarations, and APA 7th edition references.",
-    status: "pending",
+      "4,000–8,000 words; abstract 200–300 words; 4–8 keywords; Introduction, Background, Materials and methods, Results, Discussion, Conclusion, declarations, and APA 7th edition references. Author identities remain visible to reviewers.",
+    href: "/templates/Crossfield_Original_Research_Article_Template.docx",
+    filename: "Crossfield_Original_Research_Article_Template.docx",
   },
   {
     title: "Review Article Template",
     guidance:
-      "Structured literature synthesis / systematic review sections, methodology/search criteria, declarations, and APA 7th edition references.",
-    status: "pending",
+      "5,000–12,000 words; abstract 200–300 words; 4–8 keywords; Review methodology (PRISMA guidance for systematic reviews), Literature synthesis, Critical discussion, Research gaps, Conclusion, declarations, and APA 7th edition references. Author identities remain visible to reviewers.",
+    href: "/templates/Crossfield_Review_Article_Template.docx",
+    filename: "Crossfield_Review_Article_Template.docx",
+  },
+  {
+    title: "Perspective Article Template",
+    guidance:
+      "2,000–4,000 words; abstract 150–250 words; 4–6 keywords; APA 7th edition references; CRediT roles and declarations included. Author identities remain visible to reviewers.",
+    href: "/templates/Crossfield_Perspective_Article_Template.docx",
+    filename: "Crossfield_Perspective_Article_Template.docx",
   },
 ];
 
@@ -60,19 +60,13 @@ export default function ManuscriptTemplatePage() {
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{tpl.guidance}</p>
             </div>
 
-            {tpl.status === "available" && tpl.href ? (
-              <a
-                href={tpl.href}
-                download={tpl.filename}
-                className="shrink-0 border border-teal bg-teal px-5 py-2.5 text-center text-sm font-medium text-paper transition-colors hover:border-teal-soft hover:bg-teal-soft"
-              >
-                Download .docx
-              </a>
-            ) : (
-              <span className="shrink-0 border border-rule px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-soft">
-                Coming Soon
-              </span>
-            )}
+            <a
+              href={tpl.href}
+              download={tpl.filename}
+              className="shrink-0 border border-teal bg-teal px-5 py-2.5 text-center text-sm font-medium text-paper transition-colors hover:border-teal-soft hover:bg-teal-soft"
+            >
+              Download .docx
+            </a>
           </section>
         ))}
       </div>
