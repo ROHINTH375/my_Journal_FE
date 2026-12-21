@@ -44,6 +44,20 @@ export default function WaiversPage() {
                   ))}
                 </ul>
               ) : null}
+              {section.countryGroups ? (
+                <div className="mt-2 grid gap-4 sm:grid-cols-2">
+                  {section.countryGroups.map((group) => (
+                    <div key={group.label} className="border border-rule bg-paper-alt/40 p-4">
+                      <h3 className="font-serif text-sm font-semibold text-ink">{group.label}</h3>
+                      <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1 text-xs text-ink-soft sm:grid-cols-2">
+                        {group.countries.map((country) => (
+                          <li key={country}>{country}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
               {section.closingParagraphs?.map((paragraph, i) => (
                 <p key={`c-${i}`}>{paragraph}</p>
               ))}
