@@ -138,6 +138,7 @@ export default function AboutPage() {
             { href: "/aim-and-scope", label: "Aim and Scope" },
             { href: "/ethics", label: "Publication Ethics & Malpractice Statement" },
             { href: "/guidelines", label: "Instructions for Authors" },
+            { href: "/manuscript-template", label: "Manuscript Templates" },
             { href: "/corrections", label: "Corrections, Retractions & Expressions of Concern" },
             { href: "/complaints", label: "Complaints & Appeals" },
             { href: "/ai-policy", label: "AI-Use Policy" },

@@ -29,9 +29,11 @@ export default function GuidelinesPage() {
             <li>Perspective Articles</li>
           </ul>
           <p>
-            All submitted manuscripts are expected to demonstrate originality,
-            academic relevance, methodological transparency, and adherence to
-            applicable research and publication ethics. See our{" "}
+            Download our official{" "}
+            <Link href="/manuscript-template" className="text-teal hover:text-teal-soft">
+              Manuscript Templates (.docx)
+            </Link>{" "}
+            and review our{" "}
             <Link href="/aim-and-scope" className="text-teal hover:text-teal-soft">
               Aim and Scope
             </Link>{" "}

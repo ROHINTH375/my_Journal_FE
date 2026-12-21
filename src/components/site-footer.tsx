@@ -20,6 +20,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/submit", label: "Submit a Manuscript" },
       { href: "/guidelines", label: "Author Guidelines" },
+      { href: "/manuscript-template", label: "Manuscript Templates" },
       { href: "/peer-review", label: "Peer Review Policy" },
       { href: "/waivers", label: "Waivers & Discounts" },
     ],
