@@ -111,22 +111,23 @@ export default function AboutPage() {
 
         <PolicySection title="Article Processing Charges & Waivers">
           <p>
-            Crossfield charges a{" "}
-            <span className="font-mono text-ink">$850 USD</span> Article
-            Processing Charge (APC) upon acceptance — never at submission,
-            and never as a condition of peer review.
+            All manuscripts accepted for publication in the{" "}
+            <span className="font-mono text-ink">first two issues</span> receive
+            a <span className="font-mono text-ink">100% inaugural APC waiver</span>.
+            Otherwise, Crossfield charges an Article Processing Charge (APC)
+            upon acceptance — never at submission, and never as a condition of
+            peer review.
           </p>
           <p>
-            Full APC waivers are available for corresponding authors
-            affiliated with institutions in low- and middle-income countries
-            per the World Bank classification. Partial waivers are
-            considered case-by-case for independent researchers and authors
-            without institutional funding.
-          </p>
-          <p>
-            Waiver requests are reviewed by an editor not involved in the
-            manuscript&apos;s peer review, and have no bearing on the
-            editorial decision.
+            Country-based waivers apply per World Bank income classifications
+            (100% for low-income countries; 50% for lower-middle-income
+            countries), alongside financial hardship waivers and a 25% discount
+            for eligible unfunded postgraduate, doctoral, and independent
+            researchers. Requests are assessed independently of peer review.{" "}
+            <Link href="/waivers" className="text-teal hover:text-teal-soft">
+              Read the full Waiver and Discount Policy
+            </Link>
+            .
           </p>
         </PolicySection>
       </div>
@@ -136,6 +137,7 @@ export default function AboutPage() {
         <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           {[
             { href: "/policies", label: "Publication Policies (All 19 Policies)" },
+            { href: "/waivers", label: "Waiver and Discount Policy" },
             { href: "/aim-and-scope", label: "Aim and Scope" },
             { href: "/ethics", label: "Publication Ethics & Malpractice Statement" },
             { href: "/guidelines", label: "Instructions for Authors" },
