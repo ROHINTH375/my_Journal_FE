@@ -36,6 +36,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Policies",
     links: [
+      { href: "/policies", label: "Publication Policies" },
       { href: "/privacy", label: "Privacy Policy" },
       { href: "/complaints", label: "Complaints & Appeals" },
       { href: "/ai-policy", label: "AI-Use Policy" },

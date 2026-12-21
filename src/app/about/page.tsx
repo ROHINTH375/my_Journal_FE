@@ -69,29 +69,26 @@ export default function AboutPage() {
 
         <PolicySection title="Peer Review Process">
           <p>
-            Crossfield uses double-blind peer review. On submission, a handling
-            editor performs an initial desk screening for scope, originality,
-            and basic methodological soundness — manuscripts that don&apos;t
-            pass this stage are returned within five business days without
-            full review.
+            Crossfield uses double-anonymous peer review, in which the
+            identities of authors and reviewers are concealed from each other
+            during peer review. Each manuscript undergoes preliminary
+            editorial screening followed, where appropriate, by evaluation from
+            at least two independent subject experts.
           </p>
           <p>
-            Manuscripts that pass screening are sent to at least two
-            independent reviewers with relevant subject-matter expertise.
-            Reviewers evaluate originality, methodological rigor, clarity of
-            argument, and contribution to interdisciplinary scholarship.
-          </p>
-          <p>
-            Editors issue one of four decisions — accept, minor revisions,
-            major revisions, or reject — typically within a median of 18
-            days of submission. Revised manuscripts may be sent back to the
-            original reviewers for a second round. For how misconduct,
-            authorship disputes, and other ethical matters are handled, see
-            our{" "}
+            Editorial decisions may include acceptance, minor revision, major
+            revision, or rejection, with the final publication decision resting
+            with the responsible editor or Editor-in-Chief. For how
+            misconduct, authorship disputes, and other ethical matters are
+            handled, see our{" "}
+            <Link href="/policies" className="text-teal hover:text-teal-soft">
+              Publication Policies
+            </Link>{" "}
+            and{" "}
             <Link href="/ethics" className="text-teal hover:text-teal-soft">
               Publication Ethics
             </Link>{" "}
-            page.
+            pages.
           </p>
         </PolicySection>
 
@@ -138,6 +135,8 @@ export default function AboutPage() {
         <h2 className="font-serif text-lg text-ink">More policies</h2>
         <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           {[
+            { href: "/policies", label: "Publication Policies (All 19 Policies)" },
+            { href: "/aim-and-scope", label: "Aim and Scope" },
             { href: "/ethics", label: "Publication Ethics & Malpractice Statement" },
             { href: "/guidelines", label: "Instructions for Authors" },
             { href: "/corrections", label: "Corrections, Retractions & Expressions of Concern" },
