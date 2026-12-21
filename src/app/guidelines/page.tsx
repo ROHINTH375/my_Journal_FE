@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Instructions for Authors",
-  description: "Manuscript structure, formatting, citation style, and submission procedure for Lattice.",
+  description: "Manuscript structure, formatting, citation style, and submission procedure for Crossfield.",
   alternates: { canonical: absoluteUrl("guidelines") },
 };
 
@@ -23,7 +23,7 @@ export default function GuidelinesPage() {
       <div className="mt-10 border-t border-rule">
         <PolicySection title="Article Types Accepted" defaultOpen>
           <p>
-            Lattice publishes original research articles only — we don&apos;t
+            Crossfield publishes original research articles only — we don&apos;t
             currently accept literature reviews, commentaries, editorials,
             or case reports. A submission should report original findings
             with a clear methodology, not summarize or comment on existing

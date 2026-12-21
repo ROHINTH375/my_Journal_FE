@@ -1,11 +1,12 @@
 import Link from "next/link";
 import LatticeMark from "./lattice-mark";
 import Container from "./container";
+import { getEnvOjsLinks } from "@/lib/ojs";
 import { ISSN_ONLINE, ISSN_PRINT } from "@/lib/site";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "About Lattice",
+    title: "About Crossfield",
     links: [
       { href: "/about", label: "About & Policies" },
       { href: "/board", label: "Editorial Board" },
@@ -37,12 +38,13 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/privacy", label: "Privacy Policy" },
       { href: "/complaints", label: "Complaints & Appeals" },
       { href: "/ai-policy", label: "AI-Use Policy" },
-      { href: "/admin/login", label: "Editor Login" },
+      { href: "/admin/login", label: "Sync Admin" },
     ],
   },
 ];
 
 export default function SiteFooter() {
+  const ojs = getEnvOjsLinks();
   return (
     <footer
       className="bg-ink text-paper"
@@ -69,6 +71,18 @@ export default function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                {col.title === "Policies" && ojs.editorialUrl ? (
+                  <li>
+                    <a
+                      href={ojs.editorialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-ink-faint transition-colors hover:text-paper"
+                    >
+                      OJS Editorial Manager
+                    </a>
+                  </li>
+                ) : null}
               </ul>
             </div>
           ))}
@@ -79,13 +93,13 @@ export default function SiteFooter() {
           <Link href="/" className="flex items-center gap-2">
             <LatticeMark className="h-6 w-6" />
             <span className="font-serif text-lg font-semibold tracking-tight text-paper">
-              Lattice
+              Crossfield
             </span>
           </Link>
           <p className="text-center text-xs leading-relaxed text-ink-faint sm:text-right">
             ISSN {ISSN_ONLINE} (Online) · ISSN {ISSN_PRINT} (Print)
             <br />
-            &copy; {new Date().getFullYear()} Lattice. Published under an open access license.
+            &copy; {new Date().getFullYear()} Crossfield. Published under an open access license.
           </p>
         </Container>
       </div>

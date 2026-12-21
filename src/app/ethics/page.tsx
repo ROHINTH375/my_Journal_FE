@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Publication Ethics",
-  description: "Lattice's publication ethics and malpractice statement — misconduct, authorship, conflicts of interest, and research ethics.",
+  description: "Crossfield's publication ethics and malpractice statement — misconduct, authorship, conflicts of interest, and research ethics.",
   alternates: { canonical: absoluteUrl("ethics") },
 };
 
@@ -16,7 +16,7 @@ export default function EthicsPage() {
       <SectionHeading
         eyebrow="Policies"
         title="Publication Ethics & Malpractice Statement"
-        description="Lattice follows the Committee on Publication Ethics (COPE) Core Practices. This page sets out how we handle misconduct, authorship, conflicts of interest, and research ethics."
+        description="Crossfield follows the Committee on Publication Ethics (COPE) Core Practices. This page sets out how we handle misconduct, authorship, conflicts of interest, and research ethics."
       />
 
       <div className="mt-10 border-t border-rule">

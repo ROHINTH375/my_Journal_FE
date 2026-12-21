@@ -18,7 +18,7 @@ function bibtexAuthorName(fullName: string): string {
 }
 
 function bibtexKey(article: Article, year: number): string {
-  const parts = article.authors[0]?.name.trim().split(/\s+/) ?? ["lattice"];
+  const parts = article.authors[0]?.name.trim().split(/\s+/) ?? ["crossfield"];
   const surname = parts[parts.length - 1].toLowerCase().replace(/[^a-z]/g, "");
   const firstWord = article.title.split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "");
   return `${surname}${year}${firstWord}`;
@@ -32,7 +32,7 @@ export function formatAPA(article: Article, issue?: Issue): string {
       ? `${authorList.slice(0, -1).join(", ")}, & ${authorList[authorList.length - 1]}`
       : authorList[0];
   const volumeInfo = issue ? `${issue.volume}(${issue.number})` : "";
-  return `${authors} (${year}). ${article.title}. Lattice, ${volumeInfo}, ${article.pages}. https://doi.org/${article.doi}`;
+  return `${authors} (${year}). ${article.title}. Crossfield, ${volumeInfo}, ${article.pages}. https://doi.org/${article.doi}`;
 }
 
 export function formatBibTeX(article: Article, issue?: Issue): string {
@@ -43,7 +43,7 @@ export function formatBibTeX(article: Article, issue?: Issue): string {
     `@article{${key},`,
     `  author  = {${authors}},`,
     `  title   = {${article.title}},`,
-    `  journal = {Lattice},`,
+    `  journal = {Crossfield},`,
     `  year    = {${year}},`,
   ];
   if (issue) {

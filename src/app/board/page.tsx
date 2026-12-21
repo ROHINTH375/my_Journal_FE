@@ -7,7 +7,7 @@ import type { BoardRole } from "@/data/types";
 
 export const metadata: Metadata = {
   title: "Editorial Board",
-  description: "Meet the editors and board members who guide Lattice's peer review process.",
+  description: "Meet the editors and board members who guide Crossfield's peer review process.",
   alternates: { canonical: absoluteUrl("board") },
 };
 
@@ -25,7 +25,7 @@ export default function BoardPage() {
       <SectionHeading
         eyebrow="People"
         title="Editorial Board"
-        description="Lattice is guided by researchers working across the sciences, humanities, and social sciences."
+        description="Crossfield is guided by researchers working across the sciences, humanities, and social sciences."
       />
 
       <div className="mt-12 flex flex-col gap-14">

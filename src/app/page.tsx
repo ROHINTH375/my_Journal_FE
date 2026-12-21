@@ -96,7 +96,7 @@ export default async function Home() {
               Where disciplines meet, research gets sharper.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-ink-soft">
-              Lattice publishes rigorously peer-reviewed research that crosses
+              Crossfield publishes rigorously peer-reviewed research that crosses
               conventional disciplinary boundaries — open access, globally
               reviewed, with no reader paywalls.
             </p>

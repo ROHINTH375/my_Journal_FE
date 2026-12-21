@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AI-Use Policy",
-  description: "Lattice's policy on AI-assisted writing, research, and review — for authors, reviewers, and editors.",
+  description: "Crossfield's policy on AI-assisted writing, research, and review — for authors, reviewers, and editors.",
   alternates: { canonical: absoluteUrl("ai-policy") },
 };
 

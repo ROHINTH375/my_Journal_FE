@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What data Lattice collects from authors, reviewers, and editors, and why.",
+  description: "What data Crossfield collects from authors, reviewers, and editors, and why.",
   alternates: { canonical: absoluteUrl("privacy") },
 };
 
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
         <PolicySection title="Who Can See It">
           <p>
             Manuscript content and reviewer identities are kept confidential
-            during peer review — Lattice uses double-blind review, so
+            during peer review — Crossfield uses double-blind review, so
             authors and reviewers aren&apos;t shown each other&apos;s
             identities. Editors handling a submission can see full
             submission details. Published articles' author names,
@@ -83,8 +83,8 @@ export default function PrivacyPage() {
             You can request a copy of the personal data we hold on you, or
             request deletion of an account that has no active or published
             submissions attached to it, by contacting{" "}
-            <a href="mailto:editors@lattice.example" className="text-teal hover:text-teal-soft">
-              editors@lattice.example
+            <a href="mailto:editorial@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
+              editorial@crossfieldjournal.org
             </a>
             .
           </p>

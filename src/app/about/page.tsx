@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About & Policies",
-  description: "Aims and scope, peer review process, open access license, and APC waiver policy for Lattice.",
+  description: "Aims and scope, peer review process, open access license, and APC waiver policy for Crossfield.",
   alternates: { canonical: absoluteUrl("about") },
 };
 
@@ -17,13 +17,13 @@ export default function AboutPage() {
       <SectionHeading
         eyebrow="About"
         title="About & Policies"
-        description="What Lattice is, how manuscripts are reviewed, and the terms under which we publish."
+        description="What Crossfield is, how manuscripts are reviewed, and the terms under which we publish."
       />
 
       <div className="mt-10 border-t border-rule">
         <PolicySection title="Aims & Scope" defaultOpen>
           <p>
-            Lattice publishes original, peer-reviewed research that crosses
+            Crossfield publishes original, peer-reviewed research that crosses
             conventional disciplinary boundaries — work in the sciences,
             humanities, and social sciences that speaks to more than one
             field at once. We publish research articles only; we don&apos;t
@@ -38,7 +38,7 @@ export default function AboutPage() {
 
         <PolicySection title="Peer Review Process">
           <p>
-            Lattice uses double-blind peer review. On submission, a handling
+            Crossfield uses double-blind peer review. On submission, a handling
             editor performs an initial desk screening for scope, originality,
             and basic methodological soundness — manuscripts that don&apos;t
             pass this stage are returned within five business days without
@@ -66,7 +66,7 @@ export default function AboutPage() {
 
         <PolicySection title="Open Access License">
           <p>
-            Every article Lattice publishes is immediately and permanently
+            Every article Crossfield publishes is immediately and permanently
             open access — there is no subscription, paywall, or embargo
             period for readers.
           </p>
@@ -83,7 +83,7 @@ export default function AboutPage() {
 
         <PolicySection title="Article Processing Charges & Waivers">
           <p>
-            Lattice charges a{" "}
+            Crossfield charges a{" "}
             <span className="font-mono text-ink">$850 USD</span> Article
             Processing Charge (APC) upon acceptance — never at submission,
             and never as a condition of peer review.

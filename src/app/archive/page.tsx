@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Archive",
-  description: "Browse every issue Lattice has published, filterable by keyword, author, or issue.",
+  description: "Browse every issue Crossfield has published, filterable by keyword, author, or issue.",
   alternates: { canonical: absoluteUrl("archive") },
 };
 
@@ -20,7 +20,7 @@ export default async function ArchivePage() {
       <SectionHeading
         eyebrow="Browse"
         title="Archive"
-        description="Search and browse every issue Lattice has published, filterable by keyword, author, or issue."
+        description="Search and browse every issue Crossfield has published, filterable by keyword, author, or issue."
       />
       <div className="mt-10">
         <ArchiveBrowser articles={articles} issues={issues} />

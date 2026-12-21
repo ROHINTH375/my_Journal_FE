@@ -5,7 +5,7 @@ import Container from "@/components/container";
 import ReadingProgress from "@/components/reading-progress";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
-import { ISSN_ONLINE, SITE_NAME, absoluteUrl } from "@/lib/site";
+import { ISSN_ONLINE, SITE_NAME, absoluteUrl, resolveApiFileUrl } from "@/lib/site";
 import type { Article, Issue } from "@/data/types";
 
 export async function generateStaticParams() {
@@ -57,7 +57,7 @@ export async function generateMetadata({
       ...(issue ? { citation_volume: String(issue.volume), citation_issue: String(issue.number) } : {}),
       ...(firstPage ? { citation_firstpage: firstPage } : {}),
       ...(lastPage ? { citation_lastpage: lastPage } : {}),
-      ...(article.fileUrl ? { citation_pdf_url: `${process.env.NEXT_PUBLIC_API_URL ?? ""}${article.fileUrl}` } : {}),
+      ...(resolveApiFileUrl(article.fileUrl) ? { citation_pdf_url: resolveApiFileUrl(article.fileUrl) as string } : {}),
     },
   };
 }
@@ -105,7 +105,7 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
   const issue = await getIssueBySlug(article.issueSlug);
-  const pdfUrl = article.fileUrl ? `${process.env.NEXT_PUBLIC_API_URL ?? ""}${article.fileUrl}` : null;
+  const pdfUrl = resolveApiFileUrl(article.fileUrl);
 
   const dateLabel = (iso: string) =>
     new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });

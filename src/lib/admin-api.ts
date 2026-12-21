@@ -22,6 +22,8 @@ export type Submission = {
   assignedEditor: { _id: string; name: string; email: string } | null;
   articleId: string | { slug: string } | null;
   submittedDate: string;
+  ojsSubmissionId?: number | null;
+  ojsUrl?: string | null;
 };
 
 export type Reviewer = { _id: string; name: string; email: string; affiliation: string; keywords: string[] };

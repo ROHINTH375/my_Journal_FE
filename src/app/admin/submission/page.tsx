@@ -184,14 +184,26 @@ function SubmissionReview() {
       <section className="mt-6 border border-rule p-5">
         <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Abstract</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{submission.abstract}</p>
-        <a
-          href={`${API_URL}/api/files/${submission.manuscriptFileId}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-block border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal"
-        >
-          Open manuscript file
-        </a>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a
+            href={`${API_URL}/api/files/${submission.manuscriptFileId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal"
+          >
+            Open manuscript file
+          </a>
+          {submission.ojsUrl ? (
+            <a
+              href={submission.ojsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block border border-teal px-4 py-2 text-sm text-teal hover:bg-teal hover:text-paper"
+            >
+              Open in OJS Editorial Manager
+            </a>
+          ) : null}
+        </div>
       </section>
 
       <section className="mt-6 border border-rule p-5">

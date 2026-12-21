@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FieldWrapper, fieldBaseClasses, fieldBorderClasses } from "./form-field";
 import { useUserSession } from "@/lib/user-api";
+import { fetchOjsStatus } from "@/lib/ojs";
 
 type Author = { name: string; affiliation: string; email: string };
 
@@ -33,6 +34,16 @@ export default function SubmissionForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState<string | null>(null);
+  const [ojsSubmissionUrl, setOjsSubmissionUrl] = useState<string | null>(null);
+  const [ojsWizardUrl, setOjsWizardUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchOjsStatus()
+      .then((s) => {
+        if (s.submitUrl) setOjsWizardUrl(s.submitUrl);
+      })
+      .catch(() => {});
+  }, []);
 
   const fileInputId = useId();
 
@@ -180,6 +191,7 @@ export default function SubmissionForm() {
         return;
       }
       setReferenceId(data.referenceId);
+      setOjsSubmissionUrl(data.ojsUrl || null);
       setSubmitting(false);
       setSubmitted(true);
     } catch {
@@ -208,7 +220,7 @@ export default function SubmissionForm() {
     return (
       <div className="border border-rule bg-paper-alt p-8 text-center sm:p-12" role="status">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">Submission Received</p>
-        <h2 className="mt-3 font-serif text-2xl text-ink sm:text-3xl">Thank you for submitting to Lattice.</h2>
+        <h2 className="mt-3 font-serif text-2xl text-ink sm:text-3xl">Thank you for submitting to Crossfield.</h2>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ink-soft">
           Your manuscript, <span className="text-ink">&ldquo;{title}&rdquo;</span>, has been
           recorded under reference{" "}
@@ -216,12 +228,39 @@ export default function SubmissionForm() {
           normally be emailed to the corresponding author. Editorial screening typically begins
           within five business days.
         </p>
+        {ojsSubmissionUrl ? (
+          <p className="mt-4 text-sm text-ink-soft">
+            Forwarded to OJS Editorial Manager:{" "}
+            <a
+              href={ojsSubmissionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-teal hover:text-teal-soft"
+            >
+              View submission in OJS
+            </a>
+          </p>
+        ) : null}
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate>
+      {ojsWizardUrl ? (
+        <div className="mb-8 border border-rule bg-paper-alt px-4 py-3 text-xs text-ink-soft">
+          Editorial review is managed with Open Journal Systems. Submit here or{" "}
+          <a
+            href={ojsWizardUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-teal hover:text-teal-soft"
+          >
+            open the OJS submission wizard
+          </a>
+          .
+        </div>
+      ) : null}
       <p aria-live="polite" className="sr-only">
         Step {step + 1} of {STEP_LABELS.length}: {STEP_LABELS[step]}
       </p>

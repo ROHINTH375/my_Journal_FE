@@ -6,7 +6,7 @@ import { ISSN_ONLINE, ISSN_PRINT, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Publisher Information & Contact",
-  description: "Who publishes Lattice, and how to reach the editorial office.",
+  description: "Who publishes Crossfield, and how to reach the editorial office.",
   alternates: { canonical: absoluteUrl("publisher") },
 };
 
@@ -26,7 +26,7 @@ export default function PublisherPage() {
             <span className="rounded-sm bg-paper-alt px-1.5 py-0.5 font-mono text-xs text-burgundy">
               TO BE CONFIRMED
             </span>{" "}
-            — Lattice does not yet have a registered publisher entity. This
+            — Crossfield does not yet have a registered publisher entity. This
             page will name the legal publishing organization and its
             registered address once one is established; we&apos;re not
             inventing a placeholder that looks real.
@@ -37,8 +37,8 @@ export default function PublisherPage() {
           <h2 className="font-serif text-lg text-ink">Editorial Office</h2>
           <p className="mt-3">
             General inquiries:{" "}
-            <a href="mailto:editors@lattice.example" className="text-teal hover:text-teal-soft">
-              editors@lattice.example
+            <a href="mailto:editorial@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
+              editorial@crossfieldjournal.org
             </a>
           </p>
           <p className="mt-1">
@@ -54,7 +54,7 @@ export default function PublisherPage() {
           <h2 className="font-serif text-lg text-ink">Journal Identifiers</h2>
           <dl className="mt-3 flex flex-col gap-1 font-mono text-xs">
             <div>Online ISSN: {ISSN_ONLINE} (not yet registered with the ISSN International Centre)</div>
-            <div>Print ISSN: {ISSN_PRINT} (not applicable — Lattice is online-only; this should be removed once confirmed)</div>
+            <div>Print ISSN: {ISSN_PRINT} (not applicable — Crossfield is online-only; this should be removed once confirmed)</div>
           </dl>
         </section>
 
@@ -67,7 +67,7 @@ export default function PublisherPage() {
               Editorial Board
             </Link>{" "}
             page, without influence from commercial or advertising
-            interests. Lattice does not sell advertising.
+            interests. Crossfield does not sell advertising.
           </p>
         </section>
       </div>

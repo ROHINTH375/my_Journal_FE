@@ -1,8 +1,12 @@
-export const SITE_URL = "https://journalwebsite1904-one.vercel.app";
-export const SITE_NAME = "Lattice";
-export const SITE_TAGLINE = "A Journal of Interdisciplinary Inquiry";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://crossfieldjournal.org").replace(
+  /\/+$/,
+  ""
+);
+export const SITE_NAME = "Crossfield";
+export const SITE_TAGLINE = "A Journal of Interdisciplinary Research";
+export const CONTACT_EMAIL = "editorial@crossfieldjournal.org";
 export const SITE_DESCRIPTION =
-  "Lattice is an open-access journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.";
+  "Crossfield is an open-access journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.";
 export const ISSN_ONLINE = "2999-1234";
 export const ISSN_PRINT = "2999-1226";
 
@@ -12,4 +16,15 @@ export const ISSN_PRINT = "2999-1226";
 export function absoluteUrl(path: string = ""): string {
   const trimmed = path.replace(/^\/+|\/+$/g, "");
   return trimmed ? `${SITE_URL}/${trimmed}/` : `${SITE_URL}/`;
+}
+
+/**
+ * Resolve a backend-returned fileUrl (either relative like `/api/files/...`
+ * or an absolute OJS galley URL like `https://...`).
+ */
+export function resolveApiFileUrl(fileUrl?: string | null): string | null {
+  if (!fileUrl) return null;
+  if (/^https?:\/\//i.test(fileUrl)) return fileUrl;
+  const base = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
+  return `${base}${fileUrl.startsWith("/") ? "" : "/"}${fileUrl}`;
 }

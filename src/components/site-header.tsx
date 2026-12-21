@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Container from "./container";
 import LatticeMark from "./lattice-mark";
 import NotificationBell from "./notification-bell";
+import { getEnvOjsLinks } from "@/lib/ojs";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { useUserSession } from "@/lib/user-api";
 import { useEditorSession } from "@/lib/admin-api";
@@ -22,6 +23,8 @@ const NAV_LINKS = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const ojs = getEnvOjsLinks();
+  const useOjsPortal = Boolean(ojs.loginUrl && ojs.editorialUrl);
   const user = useUserSession();
   const editor = useEditorSession();
 
@@ -80,16 +83,36 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-5">
-          <NotificationBell active={Boolean(user || editor)} />
+          {!useOjsPortal ? <NotificationBell active={Boolean(user || editor)} /> : null}
 
-          <Link
-            href="/admin/login"
-            className="hidden text-sm font-medium text-ink-soft hover:text-teal sm:inline"
-          >
-            Editor Login
-          </Link>
+          {useOjsPortal && ojs.editorialUrl ? (
+            <a
+              href={ojs.editorialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden text-sm font-medium text-ink-soft hover:text-teal sm:inline"
+            >
+              Editor Login
+            </a>
+          ) : (
+            <Link
+              href="/admin/login"
+              className="hidden text-sm font-medium text-ink-soft hover:text-teal sm:inline"
+            >
+              Editor Login
+            </Link>
+          )}
 
-          {user === undefined ? null : user ? (
+          {useOjsPortal && ojs.loginUrl ? (
+            <a
+              href={ojs.loginUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden text-sm font-medium text-teal hover:text-teal-soft sm:inline"
+            >
+              Log In
+            </a>
+          ) : user === undefined ? null : user ? (
             <Link
               href="/dashboard"
               className="hidden text-sm font-medium text-teal hover:text-teal-soft sm:inline"
@@ -156,10 +179,33 @@ export default function SiteHeader() {
               );
             })}
             <li className="border-b border-rule last:border-b-0">
-              <Link href="/admin/login" className="block py-3 text-base text-ink">
-                Editor Login
-              </Link>
+              {useOjsPortal && ojs.editorialUrl ? (
+                <a
+                  href={ojs.editorialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block py-3 text-base text-ink"
+                >
+                  Editor Login (OJS)
+                </a>
+              ) : (
+                <Link href="/admin/login" className="block py-3 text-base text-ink">
+                  Editor Login
+                </Link>
+              )}
             </li>
+            {useOjsPortal && ojs.loginUrl ? (
+              <li className="border-b border-rule last:border-b-0">
+                <a
+                  href={ojs.loginUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block py-3 text-base font-medium text-teal"
+                >
+                  Author / Reviewer Log In (OJS)
+                </a>
+              </li>
+            ) : null}
           </ul>
         </div>
       </nav>

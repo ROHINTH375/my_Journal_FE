@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Corrections & Retractions",
-  description: "How Lattice handles corrections, retractions, and expressions of concern on published articles.",
+  description: "How Crossfield handles corrections, retractions, and expressions of concern on published articles.",
   alternates: { canonical: absoluteUrl("corrections") },
 };
 

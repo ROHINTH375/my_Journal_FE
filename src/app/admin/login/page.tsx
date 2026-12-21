@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { adminFetch } from "@/lib/admin-api";
+import { fetchOjsStatus } from "@/lib/ojs";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -10,6 +11,15 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [ojsEditorialUrl, setOjsEditorialUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchOjsStatus()
+      .then((s) => {
+        if (s.editorialUrl) setOjsEditorialUrl(s.editorialUrl);
+      })
+      .catch(() => {});
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -36,7 +46,7 @@ export default function AdminLoginPage() {
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-sm flex-col justify-center px-4 py-16">
       <h1 className="font-serif text-2xl text-ink">Editor Login</h1>
-      <p className="mt-1 text-sm text-ink-soft">Lattice editorial manager</p>
+      <p className="mt-1 text-sm text-ink-soft">Crossfield editorial manager</p>
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
         <div>
@@ -80,6 +90,20 @@ export default function AdminLoginPage() {
           {submitting ? "Signing in…" : "Sign in"}
         </button>
       </form>
+
+      {ojsEditorialUrl ? (
+        <div className="mt-6 border-t border-rule pt-5 text-center">
+          <p className="text-xs text-ink-soft">Managing peer review in Open Journal Systems?</p>
+          <a
+            href={ojsEditorialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block text-sm font-medium text-teal hover:text-teal-soft"
+          >
+            Open OJS Editorial Manager &rarr;
+          </a>
+        </div>
+      ) : null}
     </main>
   );
 }

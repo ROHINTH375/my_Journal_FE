@@ -31,6 +31,8 @@ export type Article = {
   acceptedDate?: string | null;
   publishedDate: string;
   fileUrl?: string | null;
+  ojsSubmissionId?: number | null;
+  ojsUrl?: string | null;
 };
 
 export type BoardRole = "editor-in-chief" | "associate-editor" | "board-member";

@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Preservation & Archiving",
-  description: "Lattice's plan for long-term preservation of published content.",
+  description: "Crossfield's plan for long-term preservation of published content.",
   alternates: { canonical: absoluteUrl("archiving") },
 };
 
@@ -22,7 +22,7 @@ export default function ArchivingPage() {
       <div className="mt-10 border-t border-rule">
         <PolicySection title="Current Status" defaultOpen>
           <p>
-            Lattice is an early-stage journal. We have not yet enrolled in a
+            Crossfield is an early-stage journal. We have not yet enrolled in a
             third-party preservation service — we&apos;re stating that
             plainly rather than claiming coverage we don&apos;t have.
             Published articles are currently preserved through routine
@@ -35,7 +35,7 @@ export default function ArchivingPage() {
             As the journal establishes a sustained publication history, we
             intend to enroll in a recognized digital preservation service —
             such as CLOCKSS, LOCKSS, or Portico — so that published articles
-            remain accessible even if Lattice itself someday stops
+            remain accessible even if Crossfield itself someday stops
             publishing. Most preservation services require a minimum
             publication history before a new journal can enroll, which is
             part of why this is a near-term goal rather than something

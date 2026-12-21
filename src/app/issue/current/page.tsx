@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Current Issue",
-  description: "Full table of contents for the current issue of Lattice.",
+  description: "Full table of contents for the current issue of Crossfield.",
   alternates: { canonical: absoluteUrl("issue/current") },
 };
 
