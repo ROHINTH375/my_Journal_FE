@@ -138,6 +138,7 @@ export default function AboutPage() {
           {[
             { href: "/policies", label: "Publication Policies (All 19 Policies)" },
             { href: "/waivers", label: "Waiver and Discount Policy" },
+            { href: "/refund-policy", label: "Refund and Cancellation Policy" },
             { href: "/terms", label: "Terms and Conditions" },
             { href: "/aim-and-scope", label: "Aim and Scope" },
             { href: "/ethics", label: "Publication Ethics & Malpractice Statement" },
