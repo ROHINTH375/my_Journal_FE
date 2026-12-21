@@ -4,7 +4,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://crossfield
 );
 export const SITE_NAME = "Crossfield";
 export const SITE_TAGLINE = "A Journal of Interdisciplinary Research";
-export const CONTACT_EMAIL = "editorial@crossfieldjournal.org";
+export const CONTACT_EMAIL = "editor@crossfieldjournal.org";
 export const SITE_DESCRIPTION =
   "Crossfield is an open-access journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.";
 export const ISSN_ONLINE = "2999-1234";
