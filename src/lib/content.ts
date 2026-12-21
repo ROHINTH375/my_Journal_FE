@@ -34,8 +34,8 @@ export async function getIssues(): Promise<Issue[]> {
   return [...issues].sort((a, b) => b.year - a.year || b.number - a.number);
 }
 
-export async function getCurrentIssue(): Promise<Issue> {
-  return apiFetch<Issue>("/api/issues/current");
+export async function getCurrentIssue(): Promise<Issue | null> {
+  return apiFetchOrNull<Issue>("/api/issues/current");
 }
 
 export async function getIssueBySlug(slug: string): Promise<Issue | undefined> {

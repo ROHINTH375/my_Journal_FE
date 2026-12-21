@@ -10,6 +10,9 @@ import type { Article, Issue } from "@/data/types";
 
 export async function generateStaticParams() {
   const articles = await getArticles();
+  if (articles.length === 0) {
+    return [{ slug: "_none" }];
+  }
   return articles.map((article) => ({ slug: article.slug }));
 }
 
@@ -102,6 +105,17 @@ function articleJsonLd(article: Article, issue: Issue | undefined, url: string) 
 
 export default async function ArticlePage({ params }: PageProps<"/article/[slug]">) {
   const { slug } = await params;
+  if (slug === "_none") {
+    return (
+      <Container className="max-w-2xl py-24 text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">Articles</p>
+        <h1 className="mt-3 font-serif text-3xl text-ink">No articles published yet</h1>
+        <p className="mt-4 text-sm text-ink-soft">
+          Crossfield Journal is currently open for inaugural submissions.
+        </p>
+      </Container>
+    );
+  }
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
   const issue = await getIssueBySlug(article.issueSlug);

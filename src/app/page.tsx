@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: "38", label: "Countries Represented" },
   { value: "18 days", label: "Median First Decision" },
   { value: "100%", label: "Open Access" },
   { value: "2024", label: "Founded" },
@@ -82,7 +81,7 @@ const TONE_CLASSES: Record<string, string> = {
 
 export default async function Home() {
   const currentIssue = await getCurrentIssue();
-  const currentArticles = await getArticlesByIssue(currentIssue.slug);
+  const currentArticles = currentIssue ? await getArticlesByIssue(currentIssue.slug) : [];
 
   return (
     <>
@@ -90,7 +89,7 @@ export default async function Home() {
         <Container className="grid gap-10 py-16 lg:grid-cols-[3fr_2fr] lg:items-start lg:py-24">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">
-              {currentIssue.label}
+              {currentIssue ? currentIssue.label : "Inaugural Issue · Open for Submissions"}
             </p>
             <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-6xl">
               Where disciplines meet, research gets sharper.
@@ -108,10 +107,10 @@ export default async function Home() {
                 Submit a Manuscript
               </Link>
               <Link
-                href="/issue/current"
+                href={currentIssue ? "/issue/current" : "/aim-and-scope"}
                 className="border border-ink-soft px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
               >
-                Read the Current Issue
+                {currentIssue ? "Read the Current Issue" : "Explore Aim & Scope"}
               </Link>
             </div>
           </div>
@@ -119,37 +118,68 @@ export default async function Home() {
           <div className="border border-rule bg-paper-alt">
             <div className="flex items-baseline justify-between gap-2 bg-teal px-6 py-3">
               <h2 className="font-serif text-lg font-semibold text-paper">Current Issue</h2>
-              <span className="font-mono text-xs text-paper/80">{currentIssue.label}</span>
+              <span className="font-mono text-xs text-paper/80">
+                {currentIssue ? currentIssue.label : "Upcoming"}
+              </span>
             </div>
-            <ul className="flex flex-col divide-y divide-rule px-6">
-              {currentArticles.slice(0, 3).map((article) => (
-                <li key={article.slug} className="py-4 first:pt-5">
-                  <OpenAccessBadge className="text-[11px]" />
-                  <Link href={`/article/${article.slug}`} className="group mt-1 block">
-                    <p className="font-serif text-base font-bold text-teal transition-colors group-hover:text-teal-soft">
-                      {article.title}
-                    </p>
+            {currentIssue && currentArticles.length > 0 ? (
+              <>
+                <ul className="flex flex-col divide-y divide-rule px-6">
+                  {currentArticles.slice(0, 3).map((article) => (
+                    <li key={article.slug} className="py-4 first:pt-5">
+                      <OpenAccessBadge className="text-[11px]" />
+                      <Link href={`/article/${article.slug}`} className="group mt-1 block">
+                        <p className="font-serif text-base font-bold text-teal transition-colors group-hover:text-teal-soft">
+                          {article.title}
+                        </p>
+                      </Link>
+                      <p className="mt-1 text-xs text-ink-soft">
+                        {article.authors.map((a) => a.name).join(", ")}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-ink-soft">DOI: {article.doi}</p>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/issue/current"
+                  className="block px-6 py-4 text-sm font-medium text-teal hover:text-teal-soft"
+                >
+                  View full issue &rarr;
+                </Link>
+              </>
+            ) : (
+              <div className="px-6 py-6 text-sm leading-relaxed text-ink-soft">
+                <p className="font-serif text-base font-semibold text-ink">
+                  Inaugural Issue Open for Submissions
+                </p>
+                <p className="mt-2">
+                  Crossfield Journal is currently accepting Original Research, Review, and
+                  Perspective manuscripts. All manuscripts accepted in the first two issues receive
+                  a 100% APC waiver.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-4">
+                  <Link
+                    href="/manuscript-template"
+                    className="text-sm font-medium text-teal hover:text-teal-soft"
+                  >
+                    Manuscript templates &rarr;
                   </Link>
-                  <p className="mt-1 text-xs text-ink-soft">
-                    {article.authors.map((a) => a.name).join(", ")}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-ink-soft">DOI: {article.doi}</p>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/issue/current"
-              className="block px-6 py-4 text-sm font-medium text-teal hover:text-teal-soft"
-            >
-              View full issue &rarr;
-            </Link>
+                  <Link
+                    href="/waivers"
+                    className="text-sm font-medium text-ink-soft hover:text-teal"
+                  >
+                    Waiver policy
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         </Container>
       </section>
 
       <section className="border-b border-rule bg-paper-alt">
         <Container>
-          <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-8 py-10 sm:grid-cols-3">
             {STATS.map((stat) => (
               <div key={stat.label}>
                 <p className="inline-block border-b-2 border-gold font-mono text-3xl text-ink">

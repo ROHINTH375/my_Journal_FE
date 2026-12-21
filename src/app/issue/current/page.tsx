@@ -14,6 +14,38 @@ export const metadata: Metadata = {
 
 export default async function CurrentIssuePage() {
   const issue = await getCurrentIssue();
+  if (!issue) {
+    return (
+      <Container className="max-w-3xl py-16">
+        <SectionHeading
+          eyebrow="Current Issue"
+          title="Inaugural Issue Upcoming"
+          description="No issues have been published yet. Crossfield Journal is open for submissions across all covered disciplines."
+        />
+        <div className="mt-8 border border-rule bg-paper-alt p-8 text-sm leading-relaxed text-ink-soft">
+          <p>
+            All manuscripts accepted for publication in the first two issues receive a{" "}
+            <strong className="text-ink">100% inaugural APC waiver</strong>.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link
+              href="/submit"
+              className="border border-teal bg-teal px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-teal-soft hover:bg-teal-soft"
+            >
+              Submit a Manuscript
+            </Link>
+            <Link
+              href="/manuscript-template"
+              className="border border-ink-soft px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+            >
+              Download Templates
+            </Link>
+          </div>
+        </div>
+      </Container>
+    );
+  }
+
   const articles = await getArticlesByIssue(issue.slug);
 
   return (
