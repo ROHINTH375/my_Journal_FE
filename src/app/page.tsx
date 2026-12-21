@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: "18 days", label: "Median First Decision" },
+  { value: "45 days", label: "Median First Decision" },
   { value: "100%", label: "Open Access" },
-  { value: "2024", label: "Founded" },
+  { value: "2027", label: "Founded" },
 ];
 
 const STEPS = [
@@ -51,7 +51,7 @@ const REASONS = [
   },
   {
     title: "Rigorous, Timely Review",
-    desc: "An 18-day median first decision without compromising single-anonymous peer review standards.",
+    desc: "A 45-day median first decision without compromising single-anonymous peer review standards.",
   },
   {
     title: "Open Access, No Reader Paywalls",
