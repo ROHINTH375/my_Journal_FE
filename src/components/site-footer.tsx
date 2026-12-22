@@ -2,7 +2,7 @@ import Link from "next/link";
 import LatticeMark from "./lattice-mark";
 import Container from "./container";
 import { getEnvOjsLinks } from "@/lib/ojs";
-import { ISSN_ONLINE, PUBLISHER_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, ISSN_ONLINE, PUBLISHER_NAME } from "@/lib/site";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
@@ -92,6 +92,23 @@ export default function SiteFooter() {
               </ul>
             </div>
           ))}
+        </div>
+        <div className="mt-10 border-t border-white/10 pt-6 text-xs leading-relaxed text-ink-faint">
+          <p>
+            <strong className="font-medium text-paper">Author Services:</strong>{" "}
+            Manuscript analysis services and template formatting services are also available.{" "}
+            <Link href="/manuscript-template" className="text-gold transition-colors hover:text-paper">
+              View templates
+            </Link>{" "}
+            or contact{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-gold transition-colors hover:text-paper"
+            >
+              {CONTACT_EMAIL}
+            </a>{" "}
+            (independent of peer review and editorial decisions).
+          </p>
         </div>
       </Container>
       <div className="border-t border-white/10">
