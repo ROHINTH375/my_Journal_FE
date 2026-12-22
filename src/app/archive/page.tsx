@@ -3,13 +3,13 @@ import ArchiveBrowser from "@/components/archive-browser";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getArticles, getIssues } from "@/lib/content";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Archive",
   description: "Browse every issue Crossfield has published, filterable by keyword, author, or issue.",
-  alternates: { canonical: absoluteUrl("archive") },
-};
+  path: "archive",
+});
 
 export default async function ArchivePage() {
   const articles = await getArticles();
@@ -18,6 +18,7 @@ export default async function ArchivePage() {
   return (
     <Container className="py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Browse"
         title="Archive"
         description="Search and browse every issue Crossfield has published, filterable by keyword, author, or issue."

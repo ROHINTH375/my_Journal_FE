@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Publication Ethics",
   description: "Crossfield's publication ethics and malpractice statement — misconduct, authorship, conflicts of interest, and research ethics.",
-  alternates: { canonical: absoluteUrl("ethics") },
-};
+  path: "ethics",
+});
 
 export default function EthicsPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Policies"
         title="Publication Ethics & Malpractice Statement"
         description="Crossfield follows the Committee on Publication Ethics (COPE) Core Practices. This page sets out how we handle misconduct, authorship, conflicts of interest, and research ethics."

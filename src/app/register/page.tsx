@@ -4,10 +4,14 @@ import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getEnvOjsLinks } from "@/lib/ojs";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Register",
   description: "Create an author or reviewer account in Open Journal Systems (OJS).",
-};
+  path: "register",
+  noIndex: true,
+});
 
 export default function RegisterPage() {
   const ojs = getEnvOjsLinks();
@@ -15,6 +19,7 @@ export default function RegisterPage() {
   return (
     <Container className="max-w-lg py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Get Started"
         title="Create an OJS Account"
         description="Authors and reviewers register directly in our Open Journal Systems (OJS) portal."

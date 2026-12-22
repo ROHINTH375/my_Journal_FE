@@ -3,18 +3,19 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description: "What data Crossfield collects from authors, reviewers, and editors, and why.",
-  alternates: { canonical: absoluteUrl("privacy") },
-};
+  path: "privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Policies"
         title="Privacy Policy"
         description="What we collect, why we collect it, and how long we keep it."

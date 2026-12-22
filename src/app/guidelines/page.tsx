@@ -3,18 +3,19 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Instructions for Authors",
   description: "Manuscript structure, formatting, citation style, and submission procedure for Crossfield.",
-  alternates: { canonical: absoluteUrl("guidelines") },
-};
+  path: "guidelines",
+});
 
 export default function GuidelinesPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="For Authors"
         title="Instructions for Authors"
         description="What we accept, how to structure a manuscript, and what happens after you submit. Read this before you start the submission form."

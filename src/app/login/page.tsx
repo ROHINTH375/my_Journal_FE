@@ -4,10 +4,14 @@ import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getEnvOjsLinks } from "@/lib/ojs";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Log In",
   description: "Author, reviewer, and editor login via Open Journal Systems (OJS).",
-};
+  path: "login",
+  noIndex: true,
+});
 
 export default function LoginPage() {
   const ojs = getEnvOjsLinks();
@@ -15,6 +19,7 @@ export default function LoginPage() {
   return (
     <Container className="max-w-lg py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Portal"
         title="Log In via OJS"
         description="Author submissions, peer reviews, and editorial management all run in Open Journal Systems (OJS)."

@@ -9,18 +9,19 @@ import {
   EDITORIAL_STANDARDS_PARAGRAPHS,
   SCOPE_AREAS,
 } from "@/data/aim-scope";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About & Policies",
   description: "Aims and scope, peer review process, open access license, and APC waiver policy for Crossfield.",
-  alternates: { canonical: absoluteUrl("about") },
-};
+  path: "about",
+});
 
 export default function AboutPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="About"
         title="About & Policies"
         description="What Crossfield is, how manuscripts are reviewed, and the terms under which we publish."

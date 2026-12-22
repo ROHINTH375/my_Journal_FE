@@ -3,18 +3,19 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Corrections & Retractions",
   description: "How Crossfield handles corrections, retractions, and expressions of concern on published articles.",
-  alternates: { canonical: absoluteUrl("corrections") },
-};
+  path: "corrections",
+});
 
 export default function CorrectionsPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Policies"
         title="Corrections, Retractions & Expressions of Concern"
         description="The published record isn't static — this is how we fix it when something needs fixing, following COPE's retraction guidelines."

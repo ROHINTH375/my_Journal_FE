@@ -4,13 +4,13 @@ import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import SubmissionForm from "@/components/submission-form";
 import { getEnvOjsLinks } from "@/lib/ojs";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Submit a Manuscript",
   description: "Submit a manuscript through our Open Journal Systems (OJS) editorial portal.",
-  alternates: { canonical: absoluteUrl("submit") },
-};
+  path: "submit",
+});
 
 export default function SubmitPage() {
   const ojs = getEnvOjsLinks();
@@ -19,6 +19,7 @@ export default function SubmitPage() {
     return (
       <Container className="max-w-3xl py-16">
         <SectionHeading
+          as="h1"
           eyebrow="Authors"
           title="Submit a Manuscript"
           description="Submissions, revisions, and single-anonymous peer review are managed directly in our Open Journal Systems (OJS) portal."
@@ -86,6 +87,7 @@ export default function SubmitPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Authors"
         title="Submit a Manuscript"
         description="Four short steps: manuscript details, authors, corresponding author contact, and a final review before you submit."

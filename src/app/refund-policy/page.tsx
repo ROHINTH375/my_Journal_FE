@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { CONTACT_EMAIL, absoluteUrl } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Refund and Cancellation Policy",
   description:
     "Refund eligibility, withdrawal evaluation, processing timelines, and APC cancellation terms for Crossfield Journal.",
-  alternates: { canonical: absoluteUrl("refund-policy") },
-};
+  path: "refund-policy",
+});
 
 const REFUND_CONDITIONS = [
   "Duplicate or erroneous payments are eligible for a full refund.",
@@ -23,6 +24,7 @@ export default function RefundPolicyPage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Legal & Governance"
         title="Refund and Cancellation Policy"
         description="Transparent conditions governing article processing charge refunds, cancellations, and administrative processing timelines."

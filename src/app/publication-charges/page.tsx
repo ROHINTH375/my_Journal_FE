@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { CONTACT_EMAIL, absoluteUrl } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Publication Charges (APC)",
   description:
     "Article Processing Charges (APC), zero submission fees, inaugural 100% APC waiver, and waiver/refund policies for Crossfield Journal.",
-  alternates: { canonical: absoluteUrl("publication-charges") },
-};
+  path: "publication-charges",
+});
 
 export default function PublicationChargesPage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="For Authors"
         title="Article Processing Charges (APC)"
         description="Transparent publication charges, zero submission or peer-review fees, and 100% inaugural APC waivers for our first two issues."

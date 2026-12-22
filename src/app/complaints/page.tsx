@@ -3,18 +3,19 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Complaints & Appeals",
   description: "How to raise a complaint or appeal an editorial decision at Crossfield.",
-  alternates: { canonical: absoluteUrl("complaints") },
-};
+  path: "complaints",
+});
 
 export default function ComplaintsPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Policies"
         title="Complaints & Appeals"
         description="For disagreeing with an editorial decision, raising a concern about a published article, or reporting a problem with how a submission was handled."

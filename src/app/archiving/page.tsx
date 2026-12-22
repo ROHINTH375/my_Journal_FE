@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Preservation & Archiving",
   description: "Crossfield's plan for long-term preservation of published content.",
-  alternates: { canonical: absoluteUrl("archiving") },
-};
+  path: "archiving",
+});
 
 export default function ArchivingPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Policies"
         title="Preservation & Archiving"
         description="Open access shouldn't mean fragile. Here's where our preservation strategy honestly stands."

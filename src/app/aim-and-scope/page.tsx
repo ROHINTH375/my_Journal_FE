@@ -8,19 +8,20 @@ import {
   EDITORIAL_STANDARDS_PARAGRAPHS,
   SCOPE_AREAS,
 } from "@/data/aim-scope";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Aim and Scope",
   description:
     "Aim, multidisciplinary scope, accepted article types, and editorial standards for Crossfield Journal.",
-  alternates: { canonical: absoluteUrl("aim-and-scope") },
-};
+  path: "aim-and-scope",
+});
 
 export default function AimAndScopePage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="The Journal"
         title="Aim and Scope"
         description="Crossfield Journal is an international, multidisciplinary, peer-reviewed scholarly journal advancing research across disciplines."

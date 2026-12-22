@@ -4,13 +4,13 @@ import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Current Issue",
   description: "Full table of contents for the current issue of Crossfield.",
-  alternates: { canonical: absoluteUrl("issue/current") },
-};
+  path: "issue/current",
+});
 
 export default async function CurrentIssuePage() {
   const issue = await getCurrentIssue();
@@ -18,6 +18,7 @@ export default async function CurrentIssuePage() {
     return (
       <Container className="max-w-3xl py-16">
         <SectionHeading
+          as="h1"
           eyebrow="Current Issue"
           title="Inaugural Issue Upcoming"
           description="No issues have been published yet. Crossfield Journal is open for submissions across all covered disciplines."
@@ -51,6 +52,7 @@ export default async function CurrentIssuePage() {
   return (
     <Container className="py-16">
       <SectionHeading
+        as="h1"
         eyebrow={issue.label}
         title="Table of Contents"
         description={`${articles.length} articles in this issue.`}

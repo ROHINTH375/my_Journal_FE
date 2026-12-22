@@ -3,19 +3,21 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { WAIVER_INTRO_PARAGRAPHS, WAIVER_SECTIONS } from "@/data/waivers";
-import { CONTACT_EMAIL, absoluteUrl } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Waiver and Discount Policy",
   description:
     "Inaugural 100% APC waiver, financial hardship waivers, and student/independent researcher discounts at Crossfield Journal.",
-  alternates: { canonical: absoluteUrl("waivers") },
-};
+  path: "waivers",
+});
 
 export default function WaiversPage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="For Authors"
         title="Waiver and Discount Policy"
         description="Article processing charge waivers and discounts to ensure financial limitations never prevent publication of high-quality scholarly work."

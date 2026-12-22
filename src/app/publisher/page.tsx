@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { CONTACT_EMAIL, ISSN_ONLINE, PUBLISHER_NAME, absoluteUrl } from "@/lib/site";
+import { CONTACT_EMAIL, ISSN_ONLINE, PUBLISHER_NAME } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Publisher Information & Contact",
   description: "Who publishes Crossfield, and how to reach the editorial office.",
-  alternates: { canonical: absoluteUrl("publisher") },
-};
+  path: "publisher",
+});
 
 export default function PublisherPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="About"
         title="Publisher Information & Contact"
         description="Who publishes this journal, and how to reach us."

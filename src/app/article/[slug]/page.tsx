@@ -6,6 +6,7 @@ import ReadingProgress from "@/components/reading-progress";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
 import { ISSN_ONLINE, PUBLISHER_NAME, SITE_NAME, absoluteUrl, resolveApiFileUrl } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, OG_IMAGE_URL } from "@/lib/seo";
 import type { Article, Issue } from "@/data/types";
 
 export async function generateStaticParams() {
@@ -23,6 +24,12 @@ export async function generateMetadata({
   params,
 }: PageProps<"/article/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "_none") {
+    return {
+      title: "Articles",
+      robots: { index: false, follow: false },
+    };
+  }
   const article = await getArticleBySlug(slug);
   if (!article) return {};
   const issue = await getIssueBySlug(article.issueSlug);
@@ -45,6 +52,13 @@ export async function generateMetadata({
       url,
       publishedTime: article.publishedDate,
       authors: article.authors.map((a) => a.name),
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.abstractExcerpt,
+      images: [OG_IMAGE_URL],
     },
     other: {
       citation_title: article.title,

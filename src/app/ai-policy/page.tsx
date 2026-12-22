@@ -3,18 +3,19 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import PolicySection from "@/components/policy-section";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "AI-Use Policy",
   description: "Crossfield's policy on AI-assisted writing, research, and review — for authors, reviewers, and editors.",
-  alternates: { canonical: absoluteUrl("ai-policy") },
-};
+  path: "ai-policy",
+});
 
 export default function AiPolicyPage() {
   return (
     <Container className="max-w-3xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Policies"
         title="AI-Use Policy"
         description="Generative AI tools are now part of how research gets written and reviewed. This is what we require to be disclosed, and where the line sits."

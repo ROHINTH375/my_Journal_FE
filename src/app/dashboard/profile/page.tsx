@@ -94,7 +94,7 @@ export default function ProfilePage() {
 
   return (
     <Container className="max-w-xl py-12">
-      <SectionHeading eyebrow="Account" title="Edit Profile" />
+      <SectionHeading as="h1" eyebrow="Account" title="Edit Profile" />
 
       <form onSubmit={handleProfileSubmit} className="mt-10 flex flex-col gap-6">
         <FieldWrapper label="Full Name" htmlFor="name" required>

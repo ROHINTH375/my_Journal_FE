@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Manuscript Templates",
   description:
     "Official Microsoft Word (.docx) manuscript templates and formatting guidance for Crossfield Journal submissions.",
-  alternates: { canonical: absoluteUrl("manuscript-template") },
-};
+  path: "manuscript-template",
+});
 
 const TEMPLATES: {
   title: string;
@@ -44,6 +44,7 @@ export default function ManuscriptTemplatePage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="For Authors"
         title="Manuscript Templates"
         description="Use our official Microsoft Word (.docx) templates to prepare your submission. Replace all bracketed instructions, use editable tables and equations, and cite all figures and tables."

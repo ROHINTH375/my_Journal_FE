@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { getBoardByRole } from "@/lib/content";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 import type { BoardRole } from "@/data/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Editorial Board",
   description: "Meet the editors and board members who guide Crossfield's peer review process.",
-  alternates: { canonical: absoluteUrl("board") },
-};
+  path: "board",
+});
 
 const ROLE_ORDER: BoardRole[] = ["editor-in-chief", "associate-editor", "board-member"];
 
@@ -23,6 +23,7 @@ export default function BoardPage() {
   return (
     <Container className="py-16">
       <SectionHeading
+        as="h1"
         eyebrow="People"
         title="Editorial Board"
         description="Crossfield is guided by researchers working across the sciences, humanities, and social sciences."

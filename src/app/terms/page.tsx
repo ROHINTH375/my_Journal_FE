@@ -3,19 +3,21 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { TERMS_SECTIONS } from "@/data/terms";
-import { CONTACT_EMAIL, SITE_URL, absoluteUrl } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms and Conditions",
   description:
     "Terms and conditions governing website usage, manuscript submission, intellectual property, and editorial authority at Crossfield Journal.",
-  alternates: { canonical: absoluteUrl("terms") },
-};
+  path: "terms",
+});
 
 export default function TermsPage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Legal & Governance"
         title="Terms and Conditions"
         description="Terms governing access to Crossfield Journal, account registration, manuscript submission, and use of published content."

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Peer Review Policy",
   description:
     "Single-anonymous peer review process, editorial screening, reviewer assignment, and editorial independence at Crossfield Journal.",
-  alternates: { canonical: absoluteUrl("peer-review") },
-};
+  path: "peer-review",
+});
 
 const PROCESS_STEPS: { number: string; title: string; body: string; bullets?: string[] }[] = [
   {
@@ -54,6 +54,7 @@ export default function PeerReviewPage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Journal Policies"
         title="Peer Review Policy"
         description="Crossfield Journal follows a single-anonymous peer review process to ensure the academic quality, originality, integrity and scientific significance of published research."

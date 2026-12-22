@@ -3,19 +3,20 @@ import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import { PUBLICATION_POLICIES } from "@/data/policies";
-import { absoluteUrl } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Publication Policies",
   description:
     "Editorial, peer review, ethics, AI usage, open access, copyright, preservation, and governance policies for Crossfield Journal.",
-  alternates: { canonical: absoluteUrl("policies") },
-};
+  path: "policies",
+});
 
 export default function PoliciesPage() {
   return (
     <Container className="max-w-4xl py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Governance"
         title="Publication Policies"
         description="Standards governing editorial independence, single-anonymous peer review, publication ethics, open access, and research integrity at Crossfield Journal."
