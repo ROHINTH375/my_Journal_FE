@@ -48,7 +48,7 @@ export default function PublicationChargesPage() {
           </p>
           <p className="mt-3 font-serif text-3xl text-ink">After Acceptance</p>
           <p className="mt-2 text-sm text-ink-soft">
-            Payable only after formal editorial acceptance; subject to country, hardship, and
+            Payable only after formal editorial acceptance; subject to financial hardship waivers and
             student/independent discounts.
           </p>
         </div>
@@ -79,10 +79,8 @@ export default function PublicationChargesPage() {
           <h2 className="font-serif text-xl text-ink">3. Waivers &amp; Discounts</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
             <li>
-              <strong>Low-income countries:</strong> 100% APC waiver (World Bank classification).
-            </li>
-            <li>
-              <strong>Lower-middle-income countries (GDP below $200B USD):</strong> 50% APC waiver.
+              <strong>Inaugural waiver:</strong> 100% APC waiver for all manuscripts accepted in the
+              first two issues.
             </li>
             <li>
               <strong>Financial hardship waiver:</strong> Partial or full waiver for unfunded
@@ -98,7 +96,7 @@ export default function PublicationChargesPage() {
             <Link href="/waivers" className="text-teal hover:text-teal-soft">
               Waiver and Discount Policy
             </Link>{" "}
-            for eligible country lists and application instructions.
+            for eligibility conditions and application instructions.
           </p>
         </section>
 

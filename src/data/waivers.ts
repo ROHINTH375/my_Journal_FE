@@ -1,15 +1,9 @@
-export interface CountryGroup {
-  label: string;
-  countries: string[];
-}
-
 export interface WaiverSection {
   number: string;
   slug: string;
   title: string;
   paragraphs?: string[];
   bullets?: string[];
-  countryGroups?: CountryGroup[];
   closingParagraphs?: string[];
 }
 
@@ -29,97 +23,6 @@ export const WAIVER_SECTIONS: WaiverSection[] = [
   },
   {
     number: "2",
-    slug: "country-based-waiver",
-    title: "Country-Based Waiver",
-    bullets: [
-      "Low-income countries: 100% waiver.",
-      "Lower-middle-income countries (with GDP below $200 billion USD): 50% waiver.",
-    ],
-    countryGroups: [
-      {
-        label: "Low-income locations — 100% APC waiver (25 locations)",
-        countries: [
-          "Afghanistan",
-          "Burkina Faso",
-          "Burundi",
-          "Central African Republic",
-          "Chad",
-          "DR Congo",
-          "Eritrea",
-          "Ethiopia",
-          "Gambia",
-          "Guinea-Bissau",
-          "Liberia",
-          "Madagascar",
-          "Malawi",
-          "Mali",
-          "Mozambique",
-          "Niger",
-          "Rwanda",
-          "Sierra Leone",
-          "Somalia",
-          "South Sudan",
-          "Sudan",
-          "Syria",
-          "Uganda",
-          "Ukraine*",
-          "Yemen",
-        ],
-      },
-      {
-        label: "Lower-middle-income locations (GDP below $200B USD) — 50% APC waiver (42 locations)",
-        countries: [
-          "Angola",
-          "Benin",
-          "Bhutan",
-          "Bolivia",
-          "Cambodia",
-          "Cameroon",
-          "Comoros",
-          "Congo (Republic)",
-          "Djibouti",
-          "Eswatini",
-          "Ghana",
-          "Guinea",
-          "Haiti",
-          "Honduras",
-          "Ivory Coast",
-          "Kenya",
-          "Kiribati",
-          "Kyrgyzstan",
-          "Laos",
-          "Lebanon",
-          "Lesotho",
-          "Mauritania",
-          "Morocco",
-          "Myanmar",
-          "Namibia",
-          "Nepal",
-          "Nicaragua",
-          "Palestine",
-          "Papua New Guinea",
-          "São Tomé and Príncipe",
-          "Senegal",
-          "Solomon Islands",
-          "Tajikistan",
-          "Tanzania",
-          "Timor-Leste",
-          "Togo",
-          "Tunisia",
-          "Uzbekistan",
-          "Vanuatu",
-          "Venezuela",
-          "Zambia",
-          "Zimbabwe",
-        ],
-      },
-    ],
-    closingParagraphs: [
-      "Country classifications follow World Bank income classifications (July 2026) and 2025 GDP below $200 billion USD for lower-middle-income economies. *Ukraine receives a 100% temporary waiver.",
-    ],
-  },
-  {
-    number: "3",
     slug: "financial-hardship-waiver",
     title: "Financial Hardship Waiver",
     paragraphs: [
@@ -127,7 +30,7 @@ export const WAIVER_SECTIONS: WaiverSection[] = [
     ],
   },
   {
-    number: "4",
+    number: "3",
     slug: "student-and-independent-researcher-discount",
     title: "Student and Independent Researcher Discount",
     paragraphs: [
@@ -135,7 +38,7 @@ export const WAIVER_SECTIONS: WaiverSection[] = [
     ],
   },
   {
-    number: "5",
+    number: "4",
     slug: "eligibility-conditions",
     title: "Eligibility Conditions",
     bullets: [
@@ -147,7 +50,7 @@ export const WAIVER_SECTIONS: WaiverSection[] = [
     ],
   },
   {
-    number: "6",
+    number: "5",
     slug: "application-procedure",
     title: "Application Procedure",
     paragraphs: [
@@ -156,7 +59,7 @@ export const WAIVER_SECTIONS: WaiverSection[] = [
     ],
   },
   {
-    number: "7",
+    number: "6",
     slug: "editorial-independence",
     title: "Editorial Independence",
     paragraphs: [
@@ -165,7 +68,7 @@ export const WAIVER_SECTIONS: WaiverSection[] = [
     ],
   },
   {
-    number: "8",
+    number: "7",
     slug: "policy-amendments",
     title: "Policy Amendments",
     paragraphs: [

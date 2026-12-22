@@ -113,11 +113,9 @@ export default function AboutPage() {
             peer review.
           </p>
           <p>
-            Country-based waivers apply per World Bank income classifications
-            (100% for low-income countries; 50% for lower-middle-income
-            countries), alongside financial hardship waivers and a 25% discount
-            for eligible unfunded postgraduate, doctoral, and independent
-            researchers. Requests are assessed independently of peer review.{" "}
+            Financial hardship waivers (partial or full) and a 25% discount for
+            eligible unfunded postgraduate, doctoral, and independent researchers
+            are available. Requests are assessed independently of peer review.{" "}
             <Link href="/waivers" className="text-teal hover:text-teal-soft">
               Read the full Waiver and Discount Policy
             </Link>

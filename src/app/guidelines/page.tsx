@@ -165,9 +165,8 @@ export default function GuidelinesPage() {
           <p>
             Where Article Processing Charges apply in subsequent issues, fees
             become payable only after formal acceptance and never influence
-            editorial decisions. Country-based waivers (100% low-income, 50%
-            lower-middle-income), financial hardship waivers, and 25% student
-            or independent researcher discounts are available. See{" "}
+            editorial decisions. Financial hardship waivers and 25% student or
+            independent researcher discounts are available. See{" "}
             <Link href="/publication-charges" className="text-teal hover:text-teal-soft">
               Publication Charges
             </Link>
