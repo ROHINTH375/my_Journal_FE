@@ -5,9 +5,10 @@ import Container from "@/components/container";
 import ReadingProgress from "@/components/reading-progress";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
-import { ISSN_ONLINE, PUBLISHER_NAME, SITE_NAME, absoluteUrl, resolveApiFileUrl } from "@/lib/site";
+import { ISSN_ONLINE, LICENSE_NAME, LICENSE_URL, absoluteUrl, resolveApiFileUrl } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, OG_IMAGE_URL } from "@/lib/seo";
-import type { Article, Issue } from "@/data/types";
+import { buildArticleJsonLd, buildArticleScholarMeta } from "@/lib/scholar";
+import { formatArticleType } from "@/data/types";
 
 export async function generateStaticParams() {
   const articles = await getArticles();
@@ -34,11 +35,8 @@ export async function generateMetadata({
   if (!article) return {};
   const issue = await getIssueBySlug(article.issueSlug);
   const url = absoluteUrl(`article/${article.slug}`);
-  const [firstPage, lastPage] = article.pages.split(/[–-]/);
+  const pdfUrl = resolveApiFileUrl(article.fileUrl);
 
-  // Highwire Press tags — the scheme Google Scholar documents for indexing
-  // journal articles. Repeated `other` values render as repeated <meta> tags,
-  // which is what the citation_author / citation_keywords convention needs.
   return {
     title: article.title,
     description: article.abstractExcerpt,
@@ -52,6 +50,8 @@ export async function generateMetadata({
       url,
       publishedTime: article.publishedDate,
       authors: article.authors.map((a) => a.name),
+      section: formatArticleType(article.articleType),
+      tags: article.keywords,
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
@@ -60,60 +60,7 @@ export async function generateMetadata({
       description: article.abstractExcerpt,
       images: [OG_IMAGE_URL],
     },
-    other: {
-      citation_title: article.title,
-      citation_author: article.authors.map((a) => a.name),
-      citation_author_institution: article.authors.map((a) => a.affiliation),
-      citation_publication_date: article.publishedDate,
-      citation_journal_title: SITE_NAME,
-      ...(ISSN_ONLINE ? { citation_issn: ISSN_ONLINE } : {}),
-      citation_doi: article.doi,
-      citation_abstract_html_url: url,
-      citation_language: "en",
-      citation_keywords: article.keywords,
-      ...(issue ? { citation_volume: String(issue.volume), citation_issue: String(issue.number) } : {}),
-      ...(firstPage ? { citation_firstpage: firstPage } : {}),
-      ...(lastPage ? { citation_lastpage: lastPage } : {}),
-      ...(resolveApiFileUrl(article.fileUrl) ? { citation_pdf_url: resolveApiFileUrl(article.fileUrl) as string } : {}),
-    },
-  };
-}
-
-function articleJsonLd(article: Article, issue: Issue | undefined, url: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    headline: article.title,
-    name: article.title,
-    url,
-    mainEntityOfPage: url,
-    description: article.abstractExcerpt,
-    abstract: article.abstract,
-    datePublished: article.publishedDate,
-    identifier: `https://doi.org/${article.doi}`,
-    sameAs: `https://doi.org/${article.doi}`,
-    keywords: article.keywords.join(", "),
-    pageStart: article.pages.split(/[–-]/)[0],
-    pageEnd: article.pages.split(/[–-]/)[1],
-    author: article.authors.map((a) => ({
-      "@type": "Person",
-      name: a.name,
-      affiliation: { "@type": "Organization", name: a.affiliation },
-    })),
-    isPartOf: {
-      "@type": "PublicationIssue",
-      issueNumber: issue?.number,
-      volumeNumber: issue?.volume,
-      isPartOf: {
-        "@type": "Periodical",
-        name: SITE_NAME,
-        ...(ISSN_ONLINE ? { issn: ISSN_ONLINE } : {}),
-      },
-    },
-    publisher: {
-      "@type": "Organization",
-      name: PUBLISHER_NAME,
-    },
+    other: buildArticleScholarMeta(article, issue, url, pdfUrl),
   };
 }
 
@@ -139,27 +86,45 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
     new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   const publishedLabel = dateLabel(article.publishedDate);
   const url = absoluteUrl(`article/${article.slug}`);
+  const vol = issue?.volume ?? article.volume;
+  const issueNum = issue?.number ?? article.issueNumber;
+  const pubYear = issue?.year ?? article.year ?? new Date(article.publishedDate).getUTCFullYear();
+  const articleTypeLabel = formatArticleType(article.articleType);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article, issue, url)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildArticleJsonLd(article, issue, url)) }}
       />
       <ReadingProgress />
       <Container className="max-w-3xl py-16">
         <p className="flex flex-wrap items-center gap-x-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-soft">
-          <span>Research Article</span>
+          <span>{articleTypeLabel}</span>
           <span aria-hidden="true" className="text-rule">
             |
           </span>
           <OpenAccessBadge />
+          <span aria-hidden="true" className="text-rule">
+            |
+          </span>
+          <a
+            href={article.licenseUrl || LICENSE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ink-soft hover:text-teal"
+          >
+            {article.license || LICENSE_NAME}
+          </a>
         </p>
         <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
           {article.title}
         </h1>
         <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-teal">
-          {issue ? `${issue.label} · ` : ""}pp. {article.pages}
+          {vol && issueNum ? `Vol. ${vol}, No. ${issueNum} (${pubYear}) · ` : ""}
+          {issue ? `${issue.label} · ` : ""}
+          {article.articleNumber ? `Article ${article.articleNumber} · ` : ""}
+          pp. {article.pages}
         </p>
 
         <div className="mt-6 flex flex-col gap-3 border-y border-rule py-5">
@@ -174,17 +139,20 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
         </div>
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-ink-soft">
-          <span>
-            DOI:{" "}
-            <a
-              href={`https://doi.org/${article.doi}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-teal hover:text-teal-soft"
-            >
-              {article.doi}
-            </a>
-          </span>
+          {article.doi ? (
+            <span>
+              DOI:{" "}
+              <a
+                href={`https://doi.org/${article.doi}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-teal hover:text-teal-soft"
+              >
+                {article.doi}
+              </a>
+            </span>
+          ) : null}
+          {ISSN_ONLINE ? <span>e-ISSN: {ISSN_ONLINE}</span> : null}
           {article.receivedDate ? <span>Received {dateLabel(article.receivedDate)}</span> : null}
           {article.acceptedDate ? <span>Accepted {dateLabel(article.acceptedDate)}</span> : null}
           <span>Published {publishedLabel}</span>

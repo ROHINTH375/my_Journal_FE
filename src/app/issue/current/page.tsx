@@ -4,6 +4,7 @@ import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
+import { formatArticleType } from "@/data/types";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -53,16 +54,16 @@ export default async function CurrentIssuePage() {
     <Container className="py-16">
       <SectionHeading
         as="h1"
-        eyebrow={issue.label}
+        eyebrow={`Vol. ${issue.volume}, No. ${issue.number} (${issue.year}) · ${issue.label}`}
         title="Table of Contents"
-        description={`${articles.length} articles in this issue.`}
+        description={`${articles.length} open-access peer-reviewed ${articles.length === 1 ? "article" : "articles"} in this issue.`}
       />
 
       <ol className="mt-10 flex flex-col divide-y divide-rule border-y border-rule">
         {articles.map((article) => (
           <li key={article.slug} className="py-7">
             <p className="flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-wide text-ink-soft">
-              <span>Research Article</span>
+              <span>{formatArticleType(article.articleType)}</span>
               <span aria-hidden="true" className="text-rule">
                 |
               </span>
@@ -115,7 +116,8 @@ export default async function CurrentIssuePage() {
                 </span>
               )}
               <span className="font-mono text-[11px] text-ink-soft">
-                pp. {article.pages} · DOI: {article.doi}
+                Vol. {issue.volume}, No. {issue.number} · pp. {article.pages}
+                {article.doi ? ` · DOI: ${article.doi}` : ""}
               </span>
             </div>
           </li>

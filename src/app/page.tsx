@@ -4,6 +4,7 @@ import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
+import { formatArticleType } from "@/data/types";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -127,7 +128,13 @@ export default async function Home() {
                 <ul className="flex flex-col divide-y divide-rule px-6">
                   {currentArticles.slice(0, 3).map((article) => (
                     <li key={article.slug} className="py-4 first:pt-5">
-                      <OpenAccessBadge className="text-[11px]" />
+                      <div className="flex flex-wrap items-center gap-x-2 text-[11px] uppercase tracking-wide text-ink-soft">
+                        <span>{formatArticleType(article.articleType)}</span>
+                        <span aria-hidden="true" className="text-rule">
+                          |
+                        </span>
+                        <OpenAccessBadge className="text-[11px]" />
+                      </div>
                       <Link href={`/article/${article.slug}`} className="group mt-1 block">
                         <p className="font-serif text-base font-bold text-teal transition-colors group-hover:text-teal-soft">
                           {article.title}
@@ -136,7 +143,11 @@ export default async function Home() {
                       <p className="mt-1 text-xs text-ink-soft">
                         {article.authors.map((a) => a.name).join(", ")}
                       </p>
-                      <p className="mt-1 font-mono text-[11px] text-ink-soft">DOI: {article.doi}</p>
+                      <p className="mt-1 font-mono text-[11px] text-ink-soft">
+                        Vol. {currentIssue.volume}, No. {currentIssue.number} ({currentIssue.year}) · pp.{" "}
+                        {article.pages}
+                        {article.doi ? ` · DOI: ${article.doi}` : ""}
+                      </p>
                     </li>
                   ))}
                 </ul>

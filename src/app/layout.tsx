@@ -5,7 +5,10 @@ import SiteFooter from "@/components/site-footer";
 import NotificationToast from "@/components/notification-toast";
 import {
   CONTACT_EMAIL,
+  ISSN_ONLINE,
   ISSNS,
+  JOURNAL_FULL_TITLE,
+  LICENSE_URL,
   PUBLISHER_NAME,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -106,7 +109,16 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE_URL],
   },
-  ...(ISSNS.length ? { other: { citation_issn: ISSNS } } : {}),
+  other: {
+    citation_journal_title: JOURNAL_FULL_TITLE,
+    citation_publisher: PUBLISHER_NAME,
+    "DC.Title": JOURNAL_FULL_TITLE,
+    "DC.Publisher": PUBLISHER_NAME,
+    "DC.Language": "en",
+    "DC.Rights": LICENSE_URL,
+    ...(ISSNS.length ? { citation_issn: ISSNS } : {}),
+    ...(ISSN_ONLINE ? { citation_online_issn: ISSN_ONLINE } : {}),
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
