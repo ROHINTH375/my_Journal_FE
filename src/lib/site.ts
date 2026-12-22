@@ -8,8 +8,9 @@ export const SITE_TAGLINE = "A Journal of Interdisciplinary Research";
 export const CONTACT_EMAIL = "editor@crossfieldjournal.org";
 export const SITE_DESCRIPTION =
   "Crossfield is an open-access journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.";
-export const ISSN_ONLINE = "2999-1234";
-export const ISSN_PRINT = "2999-1226";
+export const ISSN_ONLINE: string = "";
+export const ISSN_PRINT: string = "";
+export const ISSNS: string[] = [ISSN_ONLINE, ISSN_PRINT].filter(Boolean);
 
 // Absolute canonical URL for a site-relative path. trailingSlash is on for
 // every route (next.config.ts), so callers pass paths without a leading

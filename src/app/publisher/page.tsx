@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { CONTACT_EMAIL, ISSN_ONLINE, ISSN_PRINT, PUBLISHER_NAME, absoluteUrl } from "@/lib/site";
+import { CONTACT_EMAIL, ISSN_ONLINE, PUBLISHER_NAME, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Publisher Information & Contact",
@@ -42,8 +42,9 @@ export default function PublisherPage() {
         <section>
           <h2 className="font-serif text-lg text-ink">Journal Identifiers</h2>
           <dl className="mt-3 flex flex-col gap-1 font-mono text-xs">
-            <div>Online ISSN: {ISSN_ONLINE} (not yet registered with the ISSN International Centre)</div>
-            <div>Print ISSN: {ISSN_PRINT} (not applicable — Crossfield is online-only; this should be removed once confirmed)</div>
+            <div>
+              e-ISSN: {ISSN_ONLINE || "Not yet received (online-only journal)"}
+            </div>
           </dl>
         </section>
 

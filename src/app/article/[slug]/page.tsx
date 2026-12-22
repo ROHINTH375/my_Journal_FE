@@ -52,7 +52,7 @@ export async function generateMetadata({
       citation_author_institution: article.authors.map((a) => a.affiliation),
       citation_publication_date: article.publishedDate,
       citation_journal_title: SITE_NAME,
-      citation_issn: ISSN_ONLINE,
+      ...(ISSN_ONLINE ? { citation_issn: ISSN_ONLINE } : {}),
       citation_doi: article.doi,
       citation_abstract_html_url: url,
       citation_language: "en",
@@ -93,7 +93,7 @@ function articleJsonLd(article: Article, issue: Issue | undefined, url: string) 
       isPartOf: {
         "@type": "Periodical",
         name: SITE_NAME,
-        issn: ISSN_ONLINE,
+        ...(ISSN_ONLINE ? { issn: ISSN_ONLINE } : {}),
       },
     },
     publisher: {

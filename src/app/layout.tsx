@@ -4,8 +4,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import NotificationToast from "@/components/notification-toast";
 import {
-  ISSN_ONLINE,
-  ISSN_PRINT,
+  ISSNS,
   PUBLISHER_NAME,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -25,7 +24,7 @@ const PERIODICAL_JSON_LD = {
   alternateName: `${SITE_NAME}: ${SITE_TAGLINE}`,
   url: SITE_URL,
   description: SITE_DESCRIPTION,
-  issn: [ISSN_ONLINE, ISSN_PRINT],
+  ...(ISSNS.length ? { issn: ISSNS } : {}),
   publisher: {
     "@type": "Organization",
     name: PUBLISHER_NAME,
@@ -73,9 +72,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: absoluteUrl(),
   },
-  other: {
-    "citation_issn": [ISSN_ONLINE, ISSN_PRINT],
-  },
+  ...(ISSNS.length ? { other: { citation_issn: ISSNS } } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
