@@ -6,6 +6,7 @@ import NotificationToast from "@/components/notification-toast";
 import {
   ISSN_ONLINE,
   ISSN_PRINT,
+  PUBLISHER_NAME,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
@@ -27,7 +28,7 @@ const PERIODICAL_JSON_LD = {
   issn: [ISSN_ONLINE, ISSN_PRINT],
   publisher: {
     "@type": "Organization",
-    name: SITE_NAME,
+    name: PUBLISHER_NAME,
     url: SITE_URL,
   },
 };

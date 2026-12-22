@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { ISSN_ONLINE, ISSN_PRINT, absoluteUrl } from "@/lib/site";
+import { CONTACT_EMAIL, ISSN_ONLINE, ISSN_PRINT, PUBLISHER_NAME, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Publisher Information & Contact",
@@ -22,31 +22,20 @@ export default function PublisherPage() {
       <div className="mt-10 flex flex-col gap-8 border-t border-rule pt-8 text-sm leading-relaxed text-ink-soft">
         <section>
           <h2 className="font-serif text-lg text-ink">Publisher</h2>
-          <p className="mt-3">
-            <span className="rounded-sm bg-paper-alt px-1.5 py-0.5 font-mono text-xs text-burgundy">
-              TO BE CONFIRMED
-            </span>{" "}
-            — Crossfield does not yet have a registered publisher entity. This
-            page will name the legal publishing organization and its
-            registered address once one is established; we&apos;re not
-            inventing a placeholder that looks real.
+          <p className="mt-3 font-medium text-ink">{PUBLISHER_NAME}</p>
+          <p className="mt-1">
+            Crossfield: A Journal of Interdisciplinary Research is published by{" "}
+            {PUBLISHER_NAME} (India).
           </p>
         </section>
 
         <section>
           <h2 className="font-serif text-lg text-ink">Editorial Office</h2>
           <p className="mt-3">
-            General inquiries:{" "}
-            <a href="mailto:editor@crossfieldjournal.org" className="text-teal hover:text-teal-soft">
-              editor@crossfieldjournal.org
+            General and editorial inquiries:{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal hover:text-teal-soft">
+              {CONTACT_EMAIL}
             </a>
-          </p>
-          <p className="mt-1">
-            <span className="rounded-sm bg-paper-alt px-1.5 py-0.5 font-mono text-xs text-burgundy">
-              TO BE CONFIRMED
-            </span>{" "}
-            — a real, monitored inbox and mailing address will replace the
-            placeholder above.
           </p>
         </section>
 

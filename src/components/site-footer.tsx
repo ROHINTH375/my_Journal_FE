@@ -2,7 +2,7 @@ import Link from "next/link";
 import LatticeMark from "./lattice-mark";
 import Container from "./container";
 import { getEnvOjsLinks } from "@/lib/ojs";
-import { ISSN_ONLINE, ISSN_PRINT } from "@/lib/site";
+import { ISSN_ONLINE, ISSN_PRINT, PUBLISHER_NAME } from "@/lib/site";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
@@ -104,7 +104,7 @@ export default function SiteFooter() {
           <p className="text-center text-xs leading-relaxed text-ink-faint sm:text-right">
             ISSN {ISSN_ONLINE} (Online) · ISSN {ISSN_PRINT} (Print)
             <br />
-            &copy; {new Date().getFullYear()} Crossfield. Published under an open access license.
+            &copy; {new Date().getFullYear()} {PUBLISHER_NAME}. Published under an open access license.
           </p>
         </Container>
       </div>

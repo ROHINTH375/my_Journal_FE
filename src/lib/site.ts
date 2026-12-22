@@ -3,6 +3,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://crossfield
   ""
 );
 export const SITE_NAME = "Crossfield";
+export const PUBLISHER_NAME = "CrossField Publishers";
 export const SITE_TAGLINE = "A Journal of Interdisciplinary Research";
 export const CONTACT_EMAIL = "editor@crossfieldjournal.org";
 export const SITE_DESCRIPTION =

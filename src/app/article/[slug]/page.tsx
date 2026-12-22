@@ -5,7 +5,7 @@ import Container from "@/components/container";
 import ReadingProgress from "@/components/reading-progress";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
-import { ISSN_ONLINE, SITE_NAME, absoluteUrl, resolveApiFileUrl } from "@/lib/site";
+import { ISSN_ONLINE, PUBLISHER_NAME, SITE_NAME, absoluteUrl, resolveApiFileUrl } from "@/lib/site";
 import type { Article, Issue } from "@/data/types";
 
 export async function generateStaticParams() {
@@ -98,7 +98,7 @@ function articleJsonLd(article: Article, issue: Issue | undefined, url: string) 
     },
     publisher: {
       "@type": "Organization",
-      name: SITE_NAME,
+      name: PUBLISHER_NAME,
     },
   };
 }
