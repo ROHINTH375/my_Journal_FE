@@ -21,6 +21,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/submit", label: "Submit a Manuscript" },
       { href: "/guidelines", label: "Author Guidelines" },
       { href: "/manuscript-template", label: "Manuscript Templates" },
+      { href: "/publication-charges", label: "Publication Charges (APC)" },
       { href: "/peer-review", label: "Peer Review Policy" },
       { href: "/waivers", label: "Waivers & Discounts" },
     ],

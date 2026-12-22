@@ -52,24 +52,39 @@ export default function GuidelinesPage() {
           </p>
         </PolicySection>
 
-        <PolicySection title="Title, Abstract & Keywords">
+        <PolicySection title="Title, Abstract &amp; Keywords">
           <p>
-            Titles should be specific and under 200 characters. Abstracts
-            must be 150–2,500 characters, self-contained (no citations or
-            undefined abbreviations), and state the question, method, and
-            key finding. Choose 3–6 keywords that would help a reader
-            actually find the article by search.
+            Titles should be concise and descriptive. Abstracts must be
+            self-contained (no citations or undefined abbreviations):{" "}
+            <strong>200–300 words</strong> for Original Research and Review
+            Articles, and <strong>150–250 words</strong> for Perspective
+            Articles. Include <strong>4–8 keywords</strong> (<strong>4–6
+            keywords</strong> for Perspective Articles) to aid indexing and
+            search discovery.
           </p>
         </PolicySection>
 
-        <PolicySection title="Word Limits & Formatting">
+        <PolicySection title="Word Limits &amp; Formatting">
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              <strong>Original Research Articles:</strong> 4,000–8,000 words
+            </li>
+            <li>
+              <strong>Review Articles:</strong> 5,000–12,000 words (use
+              applicable PRISMA guidance for systematic reviews)
+            </li>
+            <li>
+              <strong>Perspective Articles:</strong> 2,000–4,000 words
+            </li>
+          </ul>
           <p>
-            Research articles should generally run 4,000–10,000 words
-            including references. Longer manuscripts are considered case by
-            case — contact the editors before submitting if you&apos;re
-            significantly over. Submit as PDF, DOC, or DOCX, double-spaced,
-            with numbered pages and line numbers to make review comments
-            easier to reference.
+            Prepare submissions using our{" "}
+            <Link href="/manuscript-template" className="text-teal hover:text-teal-soft">
+              official Word (.docx) templates
+            </Link>
+            , replace all bracketed instructions, use editable tables and
+            equations, and keep author identities visible (Crossfield uses
+            single-anonymous peer review).
           </p>
         </PolicySection>
 
@@ -84,14 +99,12 @@ export default function GuidelinesPage() {
           </p>
         </PolicySection>
 
-        <PolicySection title="References & Citation Style">
+        <PolicySection title="References &amp; Citation Style">
           <p>
-            Use APA style (author-date in-text citations, alphabetized
-            reference list) unless your subfield has a strongly established
-            alternative convention — note this in your cover letter if so.
-            Every in-text citation must appear in the reference list and
-            vice versa; mismatches are one of the most common desk-reject
-            reasons.
+            Use <strong>APA 7th edition</strong> style and include verified DOI
+            links wherever available. Every in-text citation must appear in
+            the reference list and vice versa; mismatches are one of the most
+            common desk-reject reasons.
           </p>
         </PolicySection>
 
@@ -126,20 +139,47 @@ export default function GuidelinesPage() {
           </p>
         </PolicySection>
 
-        <PolicySection title="Submission & Revision Procedure">
+        <PolicySection title="Submission &amp; Revision Procedure">
           <p>
-            Submission requires an author account — register, then submit
-            through your dashboard. You&apos;ll receive a reference ID
-            immediately and status updates as the manuscript moves through
-            desk screening, review, and decision. If revisions are
-            requested, resubmit through the same submission with a
-            point-by-point response to reviewer comments; revised
-            manuscripts are typically returned to the original reviewers.
-            See{" "}
-            <Link href="/about" className="text-teal hover:text-teal-soft">
-              Peer Review Process
+            Submission requires an account in our{" "}
+            <Link href="/submit" className="text-teal hover:text-teal-soft">
+              OJS Editorial Portal
             </Link>{" "}
-            for the full review timeline.
+            (you can register with email or Sign in with Google). You&apos;ll
+            receive a manuscript ID upon submission and automated email
+            updates as your paper progresses. Revised manuscripts must include a
+            point-by-point response to reviewer comments. See our{" "}
+            <Link href="/peer-review" className="text-teal hover:text-teal-soft">
+              Peer Review Policy
+            </Link>{" "}
+            for full review stages.
+          </p>
+        </PolicySection>
+
+        <PolicySection title="Article Processing Charges (APC) &amp; Waivers">
+          <p>
+            Crossfield Journal charges <strong>no submission or peer review fees</strong>.
+            All manuscripts accepted for publication in the{" "}
+            <strong>first two issues receive a 100% inaugural APC waiver</strong>.
+          </p>
+          <p>
+            Where Article Processing Charges apply in subsequent issues, fees
+            become payable only after formal acceptance and never influence
+            editorial decisions. Country-based waivers (100% low-income, 50%
+            lower-middle-income), financial hardship waivers, and 25% student
+            or independent researcher discounts are available. See{" "}
+            <Link href="/publication-charges" className="text-teal hover:text-teal-soft">
+              Publication Charges
+            </Link>
+            ,{" "}
+            <Link href="/waivers" className="text-teal hover:text-teal-soft">
+              Waiver and Discount Policy
+            </Link>
+            , and{" "}
+            <Link href="/refund-policy" className="text-teal hover:text-teal-soft">
+              Refund and Cancellation Policy
+            </Link>
+            .
           </p>
         </PolicySection>
       </div>

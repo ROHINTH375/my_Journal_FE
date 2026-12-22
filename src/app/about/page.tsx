@@ -139,6 +139,7 @@ export default function AboutPage() {
             { href: "/ethics", label: "Publication Ethics & Malpractice Statement" },
             { href: "/guidelines", label: "Instructions for Authors" },
             { href: "/manuscript-template", label: "Manuscript Templates" },
+            { href: "/publication-charges", label: "Publication Charges (APC)" },
             { href: "/corrections", label: "Corrections, Retractions & Expressions of Concern" },
             { href: "/complaints", label: "Complaints & Appeals" },
             { href: "/ai-policy", label: "AI-Use Policy" },

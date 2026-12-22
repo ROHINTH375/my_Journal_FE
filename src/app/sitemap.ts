@@ -14,6 +14,7 @@ const STATIC_ROUTES = [
   "submit",
   "guidelines",
   "manuscript-template",
+  "publication-charges",
   "peer-review",
   "policies",
   "waivers",
