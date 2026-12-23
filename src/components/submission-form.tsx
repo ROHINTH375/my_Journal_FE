@@ -4,6 +4,8 @@ import { useEffect, useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FieldWrapper, fieldBaseClasses, fieldBorderClasses } from "./form-field";
+import KeywordPicker from "./keyword-picker";
+import { ARTICLE_TYPES } from "@/data/types";
 import { useUserSession } from "@/lib/user-api";
 import { fetchOjsStatus } from "@/lib/ojs";
 
@@ -23,8 +25,10 @@ export default function SubmissionForm() {
   const router = useRouter();
   const user = useUserSession();
   const [step, setStep] = useState(0);
+  const [articleType, setArticleType] = useState<string>(ARTICLE_TYPES[0]);
   const [title, setTitle] = useState("");
   const [abstract, setAbstract] = useState("");
+  const [keywords, setKeywords] = useState<string[]>([]);
   const [authors, setAuthors] = useState<Author[]>([emptyAuthor()]);
   const [correspondingIndex, setCorrespondingIndex] = useState(0);
   const [correspondingPhone, setCorrespondingPhone] = useState("");
@@ -71,6 +75,8 @@ export default function SubmissionForm() {
     if (abstractLen === 0) e.abstract = "Abstract is required.";
     else if (abstractLen < 150) e.abstract = `Abstract must be at least 150 characters (currently ${abstractLen}).`;
     else if (abstractLen > 2500) e.abstract = `Abstract must be under 2500 characters (currently ${abstractLen}).`;
+
+    if (keywords.length < 1) e.keywords = "Select at least 1 keyword for reviewer matching.";
     return e;
   }
 
@@ -166,8 +172,10 @@ export default function SubmissionForm() {
 
     const corresponding = authors[correspondingIndex];
     const formData = new FormData();
+    formData.append("articleType", articleType);
     formData.append("title", title);
     formData.append("abstract", abstract);
+    formData.append("keywords", JSON.stringify(keywords));
     formData.append(
       "authors",
       JSON.stringify(authors.map((a) => ({ name: a.name, affiliation: a.affiliation, email: a.email })))
@@ -313,6 +321,21 @@ export default function SubmissionForm() {
       <div className="mt-10">
         {step === 0 ? (
           <div className="flex flex-col gap-6">
+            <FieldWrapper label="Article Type" htmlFor="article-type" required>
+              <select
+                id="article-type"
+                value={articleType}
+                onChange={(e) => setArticleType(e.target.value)}
+                className={`${fieldBaseClasses} ${fieldBorderClasses(false)}`}
+              >
+                {ARTICLE_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </FieldWrapper>
+
             <FieldWrapper label="Manuscript Title" htmlFor="title" required error={errors.title}>
               <input
                 id="title"
@@ -348,6 +371,21 @@ export default function SubmissionForm() {
                 className={`${fieldBaseClasses} ${fieldBorderClasses(Boolean(errors.abstract))} resize-y`}
               />
             </FieldWrapper>
+
+            <div>
+              <KeywordPicker
+                selected={keywords}
+                onChange={(next) => {
+                  setKeywords(next);
+                  if (next.length > 0) clearError("keywords");
+                }}
+              />
+              {errors.keywords ? (
+                <p role="alert" className="mt-1.5 text-xs text-burgundy">
+                  {errors.keywords}
+                </p>
+              ) : null}
+            </div>
           </div>
         ) : null}
 
@@ -524,8 +562,14 @@ export default function SubmissionForm() {
           <div className="flex flex-col gap-6">
             <div className="border border-rule p-5">
               <h3 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Manuscript</h3>
-              <p className="mt-2 font-serif text-lg text-ink">{title}</p>
+              <p className="mt-2 font-mono text-xs uppercase tracking-wide text-teal">{articleType}</p>
+              <p className="mt-1 font-serif text-lg text-ink">{title}</p>
               <p className="mt-2 text-sm text-ink-soft">{abstract}</p>
+              {keywords.length > 0 ? (
+                <p className="mt-3 font-mono text-xs text-ink-soft">
+                  Keywords: {keywords.join(", ")}
+                </p>
+              ) : null}
             </div>
             <div className="border border-rule p-5">
               <h3 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Authors</h3>

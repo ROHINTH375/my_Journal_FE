@@ -30,8 +30,11 @@ export type MySubmission = {
   title: string;
   abstract: string;
   keywords: string[];
+  articleType?: string;
+  revisionCount?: number;
   status: SubmissionStatus;
   referenceId: string;
+  notes?: { by: string; text: string; date: string }[];
   submittedDate: string;
 };
 
@@ -40,11 +43,16 @@ export type ReviewAssignment = {
   status: "invited" | "accepted" | "declined" | "completed";
   recommendation: "accept" | "minor_revisions" | "major_revisions" | "reject" | null;
   comments: string;
+  declineReason?: string;
   assignedDate: string;
+  respondedDate?: string | null;
   submission: {
     _id: string;
     title: string;
     abstract: string;
+    keywords?: string[];
+    articleType?: string;
+    manuscriptFileId?: string;
     referenceId: string;
     status: SubmissionStatus;
   };

@@ -13,9 +13,12 @@ export type Submission = {
   title: string;
   abstract: string;
   keywords: string[];
+  articleType?: string;
   authors: Author[];
   correspondingAuthor: { name: string; email: string; phone?: string };
   manuscriptFileId: string;
+  revisionCount?: number;
+  revisionHistory?: { fileId: string; uploadedAt: string; note: string }[];
   status: "submitted" | "under_review" | "revision_requested" | "accepted" | "rejected" | "published";
   referenceId: string;
   notes: { by: string; text: string; date: string }[];
@@ -26,15 +29,34 @@ export type Submission = {
   ojsUrl?: string | null;
 };
 
-export type Reviewer = { _id: string; name: string; email: string; affiliation: string; keywords: string[] };
+export type Reviewer = {
+  _id: string;
+  name: string;
+  email: string;
+  affiliation: string;
+  country?: string;
+  keywords: string[];
+  activeAssignments?: number;
+  completedReviews?: number;
+  matchedKeywords?: string[];
+  matchCount?: number;
+};
+
+export type ReviewerMatchSummary = {
+  totalReviewers: number;
+  availableMatchedReviewers: number;
+  paperKeywords: string[];
+};
 
 export type ReviewAssignment = {
   _id: string;
   status: "invited" | "accepted" | "declined" | "completed";
   recommendation: "accept" | "minor_revisions" | "major_revisions" | "reject" | null;
   comments: string;
+  declineReason?: string;
   assignedDate: string;
-  reviewer: { _id: string; name: string; email: string; affiliation: string };
+  respondedDate?: string | null;
+  reviewer: { _id: string; name: string; email: string; affiliation: string; keywords?: string[] };
 };
 
 export type Issue = {

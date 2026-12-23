@@ -10,8 +10,10 @@ import {
   type Issue,
   type Submission,
   type Reviewer,
+  type ReviewerMatchSummary,
   type ReviewAssignment,
 } from "@/lib/admin-api";
+import { ARTICLE_TYPES, formatArticleType } from "@/data/types";
 
 const STATUS_OPTIONS = ["submitted", "under_review", "revision_requested", "accepted", "rejected"];
 
@@ -29,6 +31,7 @@ function SubmissionReview() {
   const [savingStatus, setSavingStatus] = useState(false);
 
   const [publishForm, setPublishForm] = useState({
+    articleType: "Original Research Article",
     issueId: "",
     articleNumber: "",
     pages: "",
@@ -41,6 +44,7 @@ function SubmissionReview() {
   const [rebuildMsg, setRebuildMsg] = useState<string | null>(null);
 
   const [reviewers, setReviewers] = useState<Reviewer[]>([]);
+  const [reviewerSummary, setReviewerSummary] = useState<ReviewerMatchSummary | null>(null);
   const [assignments, setAssignments] = useState<ReviewAssignment[]>([]);
   const [selectedReviewer, setSelectedReviewer] = useState("");
   const [assigning, setAssigning] = useState(false);
@@ -58,24 +62,43 @@ function SubmissionReview() {
       .catch(() => {});
   }
 
-  useEffect(() => {
-    if (!editor || !id) return;
+  function loadSubmission() {
+    if (!id) return;
     adminFetch(`/api/admin/submissions/${id}`)
       .then(async (res) => {
         if (!res.ok) throw new Error();
         const data: Submission = await res.json();
         setSubmission(data);
         setStatusValue(data.status);
+        setPublishForm((f) => ({ ...f, articleType: formatArticleType(data.articleType) }));
       })
       .catch(() => setError("Couldn't load this submission."));
+  }
+
+  function loadReviewers() {
+    if (!id) return;
+    adminFetch(`/api/admin/reviewers?submissionId=${encodeURIComponent(id)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setReviewers(data);
+          setReviewerSummary(null);
+        } else {
+          setReviewers(data.reviewers || []);
+          setReviewerSummary(data.summary || null);
+        }
+      })
+      .catch(() => {});
+  }
+
+  useEffect(() => {
+    if (!editor || !id) return;
+    loadSubmission();
     fetch(`${API_URL}/api/issues`)
       .then((res) => res.json())
       .then(setIssues)
       .catch(() => {});
-    adminFetch("/api/admin/reviewers")
-      .then((res) => res.json())
-      .then(setReviewers)
-      .catch(() => {});
+    loadReviewers();
     loadAssignments();
   }, [editor, id]);
 
@@ -95,6 +118,8 @@ function SubmissionReview() {
     }
     setSelectedReviewer("");
     loadAssignments();
+    loadSubmission();
+    loadReviewers();
   }
 
   async function saveStatus() {
@@ -123,6 +148,7 @@ function SubmissionReview() {
     const res = await adminFetch(`/api/admin/submissions/${submission._id}/publish`, {
       method: "POST",
       body: JSON.stringify({
+        articleType: publishForm.articleType,
         issueId: publishForm.issueId,
         articleNumber: Number(publishForm.articleNumber),
         pages: publishForm.pages,
@@ -163,7 +189,19 @@ function SubmissionReview() {
       </Link>
 
       <h1 className="mt-4 font-serif text-2xl text-ink">{submission.title}</h1>
-      <p className="mt-1 font-mono text-xs text-ink-soft">{submission.referenceId}</p>
+      <p className="mt-1 font-mono text-xs text-ink-soft">
+        {submission.referenceId} · {formatArticleType(submission.articleType)}
+        {submission.revisionCount ? ` · Revision #${submission.revisionCount}` : ""}
+      </p>
+      {submission.keywords?.length ? (
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {submission.keywords.map((kw) => (
+            <li key={kw} className="border border-rule px-2 py-0.5 font-mono text-[11px] text-ink-soft">
+              {kw}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <section className="mt-6 border border-rule p-5">
         <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Authors</h2>
@@ -259,18 +297,42 @@ function SubmissionReview() {
       </section>
 
       <section className="mt-6 border border-rule p-5">
-        <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Reviewers</h2>
+        <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">
+          Reviewers &amp; Keyword Matching
+        </h2>
+
+        {reviewerSummary ? (
+          <p className="mt-2 border border-rule bg-paper-alt px-3 py-2 text-xs text-ink-soft">
+            <strong className="text-ink">{reviewerSummary.availableMatchedReviewers}</strong>{" "}
+            {reviewerSummary.availableMatchedReviewers === 1 ? "reviewer matches" : "reviewers match"}{" "}
+            this paper&apos;s keywords ({reviewerSummary.totalReviewers} total registered{" "}
+            {reviewerSummary.totalReviewers === 1 ? "reviewer" : "reviewers"}).
+          </p>
+        ) : null}
 
         {assignments.length > 0 ? (
-          <ul className="mt-3 flex flex-col gap-2 text-sm text-ink">
+          <ul className="mt-3 flex flex-col gap-3 text-sm text-ink">
             {assignments.map((a) => (
-              <li key={a._id} className="flex items-center justify-between border-b border-rule pb-2 last:border-b-0">
-                <span>
-                  {a.reviewer.name} <span className="text-ink-soft">({a.reviewer.affiliation})</span>
-                </span>
-                <span className="font-mono text-xs uppercase tracking-wide text-teal">
-                  {a.status === "completed" ? `${a.status}: ${a.recommendation?.replace("_", " ")}` : a.status}
-                </span>
+              <li key={a._id} className="border-b border-rule pb-3 last:border-b-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    {a.reviewer.name}{" "}
+                    <span className="text-ink-soft">({a.reviewer.affiliation || "No affiliation"})</span>
+                  </span>
+                  <span className="font-mono text-xs uppercase tracking-wide text-teal">
+                    {a.status === "completed"
+                      ? `Completed: ${a.recommendation?.replace(/_/g, " ")}`
+                      : a.status}
+                  </span>
+                </div>
+                {a.status === "declined" && a.declineReason ? (
+                  <p className="mt-1 text-xs text-burgundy">Decline reason: {a.declineReason}</p>
+                ) : null}
+                {a.comments ? (
+                  <p className="mt-2 border-l-2 border-rule pl-3 text-xs leading-relaxed text-ink-soft">
+                    {a.comments}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -281,20 +343,23 @@ function SubmissionReview() {
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <div>
             <label htmlFor="reviewer" className="block text-xs text-ink-soft">
-              Assign a reviewer
+              Assign a reviewer (sorted by keyword match)
             </label>
             <select
               id="reviewer"
               value={selectedReviewer}
               onChange={(e) => setSelectedReviewer(e.target.value)}
-              className="mt-1 min-w-56 border border-rule bg-paper px-3 py-2 text-sm text-ink"
+              className="mt-1 min-w-64 border border-rule bg-paper px-3 py-2 text-sm text-ink"
             >
               <option value="">Select a reviewer…</option>
               {reviewers
                 .filter((r) => !assignments.some((a) => a.reviewer._id === r._id))
                 .map((r) => (
                   <option key={r._id} value={r._id}>
-                    {r.name} — {r.affiliation}
+                    {r.name} — {r.affiliation || "Independent"}
+                    {typeof r.matchCount === "number" ? ` · ${r.matchCount} keyword match` : ""}
+                    {r.matchedKeywords?.length ? ` [${r.matchedKeywords.join(", ")}]` : ""}
+                    {typeof r.activeAssignments === "number" ? ` · ${r.activeAssignments} active` : ""}
                   </option>
                 ))}
             </select>
@@ -313,7 +378,9 @@ function SubmissionReview() {
 
       {submission.status === "accepted" || submission.status === "published" ? (
         <section className="mt-6 border border-rule p-5">
-          <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Publish</h2>
+          <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">
+            Publishing Department
+          </h2>
           {submission.status === "published" || publishedSlug ? (
             <div className="mt-3 text-sm text-ink">
               Published.{" "}
@@ -340,6 +407,23 @@ function SubmissionReview() {
             </div>
           ) : (
             <form onSubmit={handlePublish} className="mt-3 flex flex-col gap-3">
+              <div>
+                <label htmlFor="pub-article-type" className="block text-xs text-ink-soft">
+                  Article Type
+                </label>
+                <select
+                  id="pub-article-type"
+                  value={publishForm.articleType}
+                  onChange={(e) => setPublishForm((f) => ({ ...f, articleType: e.target.value }))}
+                  className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+                >
+                  {ARTICLE_TYPES.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div>
                 <label htmlFor="issue" className="block text-xs text-ink-soft">
                   Issue
