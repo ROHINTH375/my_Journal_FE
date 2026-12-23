@@ -11,7 +11,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/aim-and-scope", label: "Aim and Scope" },
       { href: "/about", label: "About & Policies" },
       { href: "/board", label: "Editorial Board" },
-      { href: "/publisher", label: "Publisher & Contact" },
+      { href: "/publisher", label: "CrossField Publishers" },
       { href: "/ethics", label: "Publication Ethics" },
     ],
   },

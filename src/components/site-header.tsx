@@ -13,6 +13,7 @@ import { useEditorSession } from "@/lib/admin-api";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/publisher", label: "Publisher" },
   { href: "/board", label: "Editorial Board" },
   { href: "/issue/current", label: "Current Issue" },
   { href: "/archive", label: "Archive" },
