@@ -30,10 +30,6 @@ const CORPORATE_FACTS: { label: string; value: string }[] = [
       "Sole proprietorship established 21 December 2026; Udyam Micro Enterprise registration issued 22 December 2026.",
   },
   {
-    label: "Founder & Proprietor",
-    value: "Rohinth S",
-  },
-  {
     label: "Location",
     value: "Salem district, Tamil Nadu, India",
   },
@@ -134,10 +130,6 @@ const ORGANIZATION_JSON_LD = {
   email: CONTACT_EMAIL,
   logo: `${SITE_URL}/logo-mark.png`,
   foundingDate: "2026-12-21",
-  founder: {
-    "@type": "Person",
-    name: "Rohinth S",
-  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Salem",
@@ -339,7 +331,6 @@ export default function PublisherPage() {
             <div className="border border-rule bg-paper p-5 text-xs leading-relaxed text-ink-soft">
               <p className="font-mono uppercase tracking-[0.12em] text-ink">Registered Office</p>
               <p className="mt-2 font-medium text-ink">{PUBLISHER_NAME}</p>
-              <p className="mt-1">Founder &amp; Proprietor: Rohinth S</p>
               <p className="mt-1">Salem district, Tamil Nadu, India</p>
               <p className="mt-3 font-mono text-ink">{CONTACT_EMAIL}</p>
               <p className="mt-1 font-mono">{SITE_URL}</p>
