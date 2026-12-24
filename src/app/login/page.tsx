@@ -43,7 +43,7 @@ export default function LoginPage() {
             rel="noopener noreferrer"
             className="border border-ink-soft px-5 py-2.5 text-center text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
           >
-            Editor / Admin Login (OJS)
+            Editor Login (OJS)
           </a>
         ) : null}
         {ojs.registerUrl ? (
@@ -57,9 +57,9 @@ export default function LoginPage() {
           </a>
         ) : null}
         <p className="mt-2 text-center text-xs text-ink-soft">
-          Looking for the site sync panel?{" "}
-          <Link href="/admin/login" className="font-medium text-teal hover:text-teal-soft">
-            Catalog Sync Admin
+          Return to{" "}
+          <Link href="/" className="font-medium text-teal hover:text-teal-soft">
+            Home
           </Link>
         </p>
       </div>

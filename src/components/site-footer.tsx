@@ -45,7 +45,6 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/privacy", label: "Privacy Policy" },
       { href: "/complaints", label: "Complaints & Appeals" },
       { href: "/ai-policy", label: "AI-Use Policy" },
-      { href: "/admin/login", label: "Sync Admin" },
     ],
   },
 ];
