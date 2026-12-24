@@ -14,6 +14,7 @@ import {
   type ReviewAssignment,
 } from "@/lib/admin-api";
 import { ARTICLE_TYPES, formatArticleType } from "@/data/types";
+import { PageLoadingSkeleton } from "@/components/loading-skeleton";
 
 const STATUS_OPTIONS = ["submitted", "under_review", "revision_requested", "accepted", "rejected"];
 
@@ -174,7 +175,11 @@ function SubmissionReview() {
   }
 
   if (editor === undefined || (editor && !submission && !error)) {
-    return <main className="mx-auto max-w-3xl px-4 py-16 text-sm text-ink-soft">Loading…</main>;
+    return (
+      <main className="mx-auto max-w-3xl px-4">
+        <PageLoadingSkeleton rows={3} />
+      </main>
+    );
   }
   if (!editor) return null;
   if (error && !submission) {
@@ -515,7 +520,13 @@ function SubmissionReview() {
 
 export default function AdminSubmissionPage() {
   return (
-    <Suspense fallback={<main className="mx-auto max-w-3xl px-4 py-16 text-sm text-ink-soft">Loading…</main>}>
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-3xl px-4">
+          <PageLoadingSkeleton rows={3} />
+        </main>
+      }
+    >
       <SubmissionReview />
     </Suspense>
   );

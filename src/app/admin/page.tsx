@@ -6,6 +6,7 @@ import Link from "next/link";
 import SubmissionOverviewPanel from "@/components/admin/submission-overview-panel";
 import EditorialBoardManager from "@/components/admin/editorial-board-manager";
 import ReviewerWorkloadPanel from "@/components/admin/reviewer-workload-panel";
+import { LoadingSpinner, PageLoadingSkeleton } from "@/components/loading-skeleton";
 import {
   adminFetch,
   setStoredEditorToken,
@@ -199,7 +200,11 @@ export default function AdminDashboardPage() {
   }
 
   if (editor === undefined) {
-    return <main className="mx-auto max-w-6xl px-4 py-16 text-sm text-ink-soft">Loading…</main>;
+    return (
+      <main className="mx-auto max-w-6xl px-4">
+        <PageLoadingSkeleton />
+      </main>
+    );
   }
   if (!editor) return null;
 
@@ -311,8 +316,8 @@ export default function AdminDashboardPage() {
                 <tbody>
                   {submissions === null ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-6 text-center text-ink-soft">
-                        Loading…
+                      <td colSpan={5} className="px-4 py-8 text-center">
+                        <LoadingSpinner label="Loading submissions…" />
                       </td>
                     </tr>
                   ) : submissions.length === 0 ? (
@@ -375,7 +380,7 @@ export default function AdminDashboardPage() {
           {overview ? (
             <ReviewerWorkloadPanel stats={overview.reviewerStats} onUpdated={refreshOverview} />
           ) : (
-            <p className="text-sm text-ink-soft">Loading reviewer analytics…</p>
+            <PageLoadingSkeleton rows={3} />
           )}
         </div>
       ) : null}

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Container from "@/components/container";
 import StatusTracker from "@/components/status-tracker";
+import { ListLoadingSkeleton, PageLoadingSkeleton } from "@/components/loading-skeleton";
 import { API_URL, userFetch, useUserSession, type MySubmission, type ReviewAssignment } from "@/lib/user-api";
 import { formatArticleType } from "@/data/types";
 import { disconnectSocket } from "@/lib/socket";
@@ -77,7 +78,7 @@ function AuthorDashboard() {
       {error ? <p className="mt-6 text-sm text-burgundy">{error}</p> : null}
 
       {submissions === null ? (
-        <p className="mt-6 text-sm text-ink-soft">Loading…</p>
+        <ListLoadingSkeleton rows={3} />
       ) : submissions.length === 0 ? (
         <p className="mt-6 border border-dashed border-rule p-8 text-center text-sm text-ink-soft">
           No submissions yet.
@@ -237,7 +238,7 @@ function ReviewerDashboard() {
       {error ? <p className="mt-6 text-sm text-burgundy">{error}</p> : null}
 
       {assignments === null ? (
-        <p className="mt-6 text-sm text-ink-soft">Loading…</p>
+        <ListLoadingSkeleton rows={3} />
       ) : assignments.length === 0 ? (
         <p className="mt-6 border border-dashed border-rule p-8 text-center text-sm text-ink-soft">
           No manuscripts assigned to you yet.
@@ -425,7 +426,11 @@ export default function DashboardPage() {
   }
 
   if (user === undefined) {
-    return <Container className="py-16 text-sm text-ink-soft">Loading…</Container>;
+    return (
+      <Container>
+        <PageLoadingSkeleton rows={3} />
+      </Container>
+    );
   }
   if (!user) return null;
 

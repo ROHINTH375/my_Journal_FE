@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
+import { PageLoadingSkeleton } from "@/components/loading-skeleton";
 import KeywordPicker from "@/components/keyword-picker";
 import { FieldWrapper, fieldBaseClasses, fieldBorderClasses } from "@/components/form-field";
 import { userFetch, useUserSession } from "@/lib/user-api";
@@ -89,7 +90,11 @@ export default function ProfilePage() {
   }
 
   if (user === undefined || !user) {
-    return <Container className="py-16 text-sm text-ink-soft">Loading…</Container>;
+    return (
+      <Container className="max-w-xl">
+        <PageLoadingSkeleton rows={2} />
+      </Container>
+    );
   }
 
   return (
