@@ -43,11 +43,13 @@ export default function EthicsPage() {
         <PolicySection title="Similarity Screening">
           <p>
             Submissions are run through similarity-detection software before
-            being sent for review. A similarity score is a starting point for
-            editorial judgment, not proof of plagiarism on its own — quoted
-            material, standard methodology language, and reference lists all
-            inflate a raw score. An editor reviews the report and decides
-            whether it warrants further inquiry.
+            being sent for review in alignment with COPE guidance and
+            University Grants Commission (UGC) academic integrity principles.
+            A similarity score is a starting point for editorial judgment,
+            not proof of plagiarism on its own — quoted material, standard
+            methodology language, and reference lists all inflate a raw
+            score. An editor reviews the report and decides whether it
+            warrants further inquiry.
           </p>
         </PolicySection>
 

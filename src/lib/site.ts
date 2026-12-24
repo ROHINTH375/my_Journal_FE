@@ -9,8 +9,15 @@ export const JOURNAL_FULL_TITLE = `${SITE_NAME}: ${SITE_TAGLINE}`;
 export const LICENSE_NAME = "CC BY 4.0";
 export const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 export const CONTACT_EMAIL = "editor@crossfieldjournal.org";
+export const PUBLISHER_URL = "https://publishers.crossfieldjournal.org";
+export const PUBLISHER_ADDRESS = "Salem district, Tamil Nadu, India";
+export const JOURNAL_FREQUENCY = "Quarterly (4 issues per year)";
+export const JOURNAL_FORMAT = "Online (Open Access)";
+export const JOURNAL_LANGUAGE = "English";
+export const JOURNAL_STARTING_YEAR = "2027";
+export const JOURNAL_SUBJECT = "Multidisciplinary / Interdisciplinary Research";
 export const SITE_DESCRIPTION =
-  "Crossfield is an open-access journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.";
+  "Crossfield: A Journal of Interdisciplinary Research is an open-access quarterly journal publishing peer-reviewed interdisciplinary research at the intersections of the sciences, humanities, and social sciences.";
 export const ISSN_ONLINE: string = "";
 export const ISSN_PRINT: string = "";
 export const ISSNS: string[] = [ISSN_ONLINE, ISSN_PRINT].filter(Boolean);

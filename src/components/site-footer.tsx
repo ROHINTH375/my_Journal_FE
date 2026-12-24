@@ -12,6 +12,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/about", label: "About & Policies" },
       { href: "/board", label: "Editorial Board" },
       { href: "/publisher", label: "CrossField Publishers" },
+      { href: "/contact", label: "Contact Us" },
       { href: "/ethics", label: "Publication Ethics" },
     ],
   },

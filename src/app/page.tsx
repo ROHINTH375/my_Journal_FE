@@ -5,7 +5,20 @@ import SectionHeading from "@/components/section-heading";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticlesByIssue, getCurrentIssue } from "@/lib/content";
 import { formatArticleType } from "@/data/types";
-import { absoluteUrl } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  ISSN_ONLINE,
+  JOURNAL_FORMAT,
+  JOURNAL_FREQUENCY,
+  JOURNAL_FULL_TITLE,
+  JOURNAL_LANGUAGE,
+  JOURNAL_STARTING_YEAR,
+  JOURNAL_SUBJECT,
+  PUBLISHER_ADDRESS,
+  PUBLISHER_NAME,
+  PUBLISHER_URL,
+  absoluteUrl,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl() },
@@ -41,7 +54,7 @@ const STEPS = [
   {
     n: "05",
     title: "Publication",
-    desc: "Accepted articles are copyedited, assigned a DOI, and published continuously.",
+    desc: "Accepted articles are copyedited and published in quarterly issues (four issues per year) under CC BY 4.0 open access.",
   },
 ];
 
@@ -231,6 +244,68 @@ export default async function Home() {
                 <p className="mt-2 text-sm text-ink-soft">{reason.desc}</p>
               </div>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-rule bg-paper-alt/60">
+        <Container className="py-16">
+          <SectionHeading
+            eyebrow="Journal Particulars"
+            title="About the Journal"
+            description={`${JOURNAL_FULL_TITLE} is a quarterly, single-anonymous peer-reviewed open-access scholarly journal published by ${PUBLISHER_NAME}.`}
+          />
+
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+            <div className="space-y-4 text-sm leading-relaxed text-ink-soft">
+              <p>
+                Crossfield provides an international forum for original empirical research, critical
+                reviews, and interdisciplinary perspectives bridging the sciences, engineering,
+                health, humanities, business, and social sciences.
+              </p>
+              <p>
+                All submissions undergo editorial screening, originality/similarity checks aligned
+                with COPE and UGC integrity principles, and independent single-anonymous peer review
+                before publication.
+              </p>
+              <div className="flex flex-wrap gap-4 pt-2 text-sm font-medium">
+                <Link href="/aim-and-scope" className="text-teal hover:text-teal-soft">
+                  Aim &amp; Scope &rarr;
+                </Link>
+                <Link href="/guidelines" className="text-teal hover:text-teal-soft">
+                  Author Guidelines &rarr;
+                </Link>
+                <Link href="/peer-review" className="text-teal hover:text-teal-soft">
+                  Peer Review Policy &rarr;
+                </Link>
+                <Link href="/ethics" className="text-teal hover:text-teal-soft">
+                  Plagiarism &amp; Ethics &rarr;
+                </Link>
+                <Link href="/board" className="text-teal hover:text-teal-soft">
+                  Editorial Board &rarr;
+                </Link>
+              </div>
+            </div>
+
+            <dl className="divide-y divide-rule border border-rule bg-paper text-xs">
+              {[
+                { label: "Title", value: JOURNAL_FULL_TITLE },
+                { label: "Frequency", value: JOURNAL_FREQUENCY },
+                { label: "e-ISSN", value: ISSN_ONLINE || "Not yet received" },
+                { label: "Publisher Name", value: `${PUBLISHER_NAME} (${PUBLISHER_URL}/)` },
+                { label: "Publisher Address", value: PUBLISHER_ADDRESS },
+                { label: "Starting Year", value: JOURNAL_STARTING_YEAR },
+                { label: "Subject", value: JOURNAL_SUBJECT },
+                { label: "Language", value: JOURNAL_LANGUAGE },
+                { label: "Publication Format", value: JOURNAL_FORMAT },
+                { label: "Email ID", value: CONTACT_EMAIL },
+              ].map((row) => (
+                <div key={row.label} className="grid grid-cols-[140px_1fr] gap-3 px-4 py-2.5">
+                  <dt className="font-mono uppercase tracking-wide text-ink-soft">{row.label}</dt>
+                  <dd className="break-words text-ink">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>

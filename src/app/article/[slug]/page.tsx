@@ -5,7 +5,14 @@ import Container from "@/components/container";
 import ReadingProgress from "@/components/reading-progress";
 import OpenAccessBadge from "@/components/open-access-badge";
 import { getArticleBySlug, getArticles, getIssueBySlug } from "@/lib/content";
-import { ISSN_ONLINE, LICENSE_NAME, LICENSE_URL, absoluteUrl, resolveApiFileUrl } from "@/lib/site";
+import {
+  ISSN_ONLINE,
+  JOURNAL_FULL_TITLE,
+  LICENSE_NAME,
+  LICENSE_URL,
+  absoluteUrl,
+  resolveApiFileUrl,
+} from "@/lib/site";
 import { DEFAULT_OG_IMAGE, OG_IMAGE_URL } from "@/lib/seo";
 import { buildArticleJsonLd, buildArticleScholarMeta } from "@/lib/scholar";
 import { formatArticleType } from "@/data/types";
@@ -121,6 +128,7 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
           {article.title}
         </h1>
         <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-teal">
+          {JOURNAL_FULL_TITLE} ·{" "}
           {vol && issueNum ? `Vol. ${vol}, No. ${issueNum} (${pubYear}) · ` : ""}
           {issue ? `${issue.label} · ` : ""}
           {article.articleNumber ? `Article ${article.articleNumber} · ` : ""}

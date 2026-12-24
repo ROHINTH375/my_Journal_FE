@@ -70,7 +70,11 @@ export type BoardRole = "editor-in-chief" | "associate-editor" | "board-member";
 export type BoardMember = {
   name: string;
   role: BoardRole;
+  designation: string;
+  department?: string;
   field: string;
   affiliation: string;
   country: string;
+  email: string;
+  profileUrl: string;
 };

@@ -27,6 +27,7 @@ const STATIC_ROUTES = [
   "archiving",
   "privacy",
   "publisher",
+  "contact",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

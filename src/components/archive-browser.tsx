@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ARTICLE_TYPES, formatArticleType, type Article, type Issue } from "@/data/types";
+import { resolveApiFileUrl } from "@/lib/site";
 import OpenAccessBadge from "./open-access-badge";
 
 export default function ArchiveBrowser({
@@ -32,7 +33,7 @@ export default function ArchiveBrowser({
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [articles, query, issueFilter]);
+  }, [articles, query, issueFilter, typeFilter]);
 
   const grouped = useMemo(() => {
     const map = new Map<string, Article[]>();
@@ -43,7 +44,11 @@ export default function ArchiveBrowser({
     return map;
   }, [filtered, issues]);
 
-  const issueLabel = (slug: string) => issues.find((i) => i.slug === slug)?.label ?? slug;
+  const issueHeading = (slug: string) => {
+    const issue = issues.find((i) => i.slug === slug);
+    if (!issue) return slug;
+    return `Vol. ${issue.volume}, No. ${issue.number} · ${issue.season ? `${issue.season} ` : ""}${issue.year} (${issue.label})`;
+  };
 
   return (
     <div>
@@ -112,11 +117,12 @@ export default function ArchiveBrowser({
           {Array.from(grouped.entries()).map(([issueSlug, items]) => (
             <div key={issueSlug}>
               <h2 className="border-b border-rule pb-2 font-serif text-xl font-semibold text-ink">
-                {issueLabel(issueSlug)}
+                {issueHeading(issueSlug)}
               </h2>
               <ul className="mt-4 flex flex-col divide-y divide-rule">
                 {items.map((article) => {
                   const issue = issues.find((i) => i.slug === article.issueSlug);
+                  const pdfHref = resolveApiFileUrl(article.fileUrl);
                   return (
                     <li key={article.slug} className="py-5">
                       <p className="flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-wide text-ink-soft">
@@ -150,8 +156,18 @@ export default function ArchiveBrowser({
                         >
                           Full text
                         </Link>
+                        {pdfHref ? (
+                          <a
+                            href={pdfHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-semibold text-teal hover:text-teal-soft"
+                          >
+                            Full-Text PDF
+                          </a>
+                        ) : null}
                         <span className="font-mono text-[11px] text-ink-soft">
-                          {issue ? `Vol. ${issue.volume}, No. ${issue.number} · ` : ""}pp. {article.pages}
+                          {issue ? `Vol. ${issue.volume}, No. ${issue.number} (${issue.year}) · ` : ""}pp. {article.pages}
                           {article.doi ? ` · DOI: ${article.doi}` : ""}
                         </span>
                       </div>

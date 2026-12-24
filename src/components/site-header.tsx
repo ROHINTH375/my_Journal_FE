@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { href: "/issue/current", label: "Current Issue" },
   { href: "/archive", label: "Archive" },
   { href: "/submit", label: "Submit" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function SiteHeader() {
