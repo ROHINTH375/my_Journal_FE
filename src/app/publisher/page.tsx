@@ -246,7 +246,7 @@ export default function PublisherPage() {
                   </ul>
                 </div>
 
-                <div className="mt-6 border-t border-rule pt-4">
+                <div className="mt-6 flex flex-wrap gap-4 border-t border-rule pt-4">
                   {division.cta.href.startsWith("mailto:") ? (
                     <a
                       href={division.cta.href}
@@ -262,6 +262,16 @@ export default function PublisherPage() {
                       {division.cta.label} &rarr;
                     </Link>
                   )}
+                  {division.number === "2" ? (
+                    <a
+                      href="https://publishers.crossfieldjournal.org/books/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-ink-soft hover:text-teal"
+                    >
+                      CrossField Books Catalog &rarr;
+                    </a>
+                  ) : null}
                 </div>
               </div>
             ))}
@@ -308,14 +318,22 @@ export default function PublisherPage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href="https://publishers.crossfieldjournal.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="border border-teal bg-teal px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-teal-soft hover:bg-teal-soft"
+                >
+                  Publisher Website (Subdomain) &rarr;
+                </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="border border-ink-soft px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
                 >
                   Contact {CONTACT_EMAIL}
                 </a>
                 <Link
                   href="/policies"
-                  className="border border-ink-soft px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+                  className="border border-rule bg-paper px-5 py-2.5 text-sm text-ink-soft transition-colors hover:border-teal hover:text-teal"
                 >
                   Publication Policies
                 </Link>
