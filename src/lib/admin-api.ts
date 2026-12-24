@@ -70,15 +70,104 @@ export type Issue = {
   isCurrent: boolean;
 };
 
-// Every admin request needs credentials:'include' so the httpOnly JWT cookie
-// set by /api/auth/login rides along cross-origin (GitHub Pages -> Render).
+export type ReviewerAssignmentDetail = {
+  _id: string;
+  submissionId: string | null;
+  referenceId: string;
+  submissionTitle: string;
+  submissionStatus: string;
+  status: "invited" | "accepted" | "completed" | "declined";
+  recommendation: string | null;
+  assignedDate: string;
+  respondedDate: string | null;
+  dueDate: string;
+  daysRemaining: number;
+  isOverdue: boolean;
+};
+
+export type ReviewerWorkload = {
+  _id: string;
+  name: string;
+  email: string;
+  affiliation: string;
+  country: string;
+  keywords: string[];
+  memberSince: string;
+  activeAssignments: number;
+  invitedCount: number;
+  acceptedCount: number;
+  completedReviews: number;
+  declinedCount: number;
+  overdueCount: number;
+  earliestActiveAssignedDate: string | null;
+  nextDeadline: string | null;
+  assignments: ReviewerAssignmentDetail[];
+};
+
+export type AdminOverview = {
+  submissionStats: {
+    total: number;
+    activePipeline: number;
+    byStatus: Record<Submission["status"], number>;
+    byArticleType: Record<string, number>;
+    acceptanceRate: number | null;
+    avgDecisionDays: number | null;
+    monthlyTrend: { month: string; count: number }[];
+  };
+  reviewerStats: {
+    totalReviewers: number;
+    activeAssignmentsTotal: number;
+    completedReviewsTotal: number;
+    overdueTotal: number;
+    reviewers: ReviewerWorkload[];
+  };
+  boardSummary: {
+    total: number;
+    activeCount: number;
+    byRole: Record<"editor-in-chief" | "associate-editor" | "board-member", number>;
+    meetsIssnMinimum: boolean;
+  };
+};
+
+export type EditorialBoardRecord = {
+  _id: string;
+  name: string;
+  role: "editor-in-chief" | "associate-editor" | "board-member";
+  designation: string;
+  department: string;
+  field: string;
+  affiliation: string;
+  country: string;
+  email: string;
+  profileUrl: string;
+  joinedDate: string;
+  active: boolean;
+};
+
+const EDITOR_TOKEN_KEY = "cf_journal_editor_token";
+
+export function getStoredEditorToken(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.sessionStorage.getItem(EDITOR_TOKEN_KEY);
+}
+
+export function setStoredEditorToken(token: string | null) {
+  if (typeof window === "undefined") return;
+  if (token) window.sessionStorage.setItem(EDITOR_TOKEN_KEY, token);
+  else window.sessionStorage.removeItem(EDITOR_TOKEN_KEY);
+}
+
+// Every admin request needs credentials:'include' and falls back to x-auth-token
+// so Brave / strict third-party cookie settings never drop admin auth.
 export async function adminFetch(path: string, options: RequestInit = {}): Promise<Response> {
   const isFormData = options.body instanceof FormData;
+  const token = getStoredEditorToken();
   return fetch(`${API_URL}${path}`, {
     ...options,
     credentials: "include",
     headers: {
       ...(isFormData ? {} : { "Content-Type": "application/json" }),
+      ...(token ? { "x-auth-token": token } : {}),
       ...options.headers,
     },
   });

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { adminFetch } from "@/lib/admin-api";
+import { adminFetch, setStoredEditorToken } from "@/lib/admin-api";
 import { fetchOjsStatus } from "@/lib/ojs";
 
 export default function AdminLoginPage() {
@@ -35,6 +35,9 @@ export default function AdminLoginPage() {
         setError(data.msg || "Login failed.");
         setSubmitting(false);
         return;
+      }
+      if (data.token) {
+        setStoredEditorToken(data.token);
       }
       router.push("/admin");
     } catch {
