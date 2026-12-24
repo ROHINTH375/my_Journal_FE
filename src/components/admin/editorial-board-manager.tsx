@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { adminFetch, type EditorialBoardRecord } from "@/lib/admin-api";
+import { safeExternalUrl } from "@/lib/site";
 
 const ROLE_LABELS: Record<EditorialBoardRecord["role"], string> = {
   "editor-in-chief": "Editor-in-Chief",
@@ -402,14 +403,19 @@ export default function EditorialBoardManager({
                   <a href={`mailto:${m.email}`} className="text-ink hover:text-teal">
                     {m.email}
                   </a>
-                  <a
-                    href={m.profileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-teal hover:underline"
-                  >
-                    Institutional Profile &rarr;
-                  </a>
+                  {(() => {
+                    const safeProfile = safeExternalUrl(m.profileUrl);
+                    return safeProfile ? (
+                      <a
+                        href={safeProfile}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-teal hover:underline"
+                      >
+                        Institutional Profile &rarr;
+                      </a>
+                    ) : null;
+                  })()}
                 </div>
               </div>
 

@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
 import SectionHeading from "@/components/section-heading";
-import { CONTACT_EMAIL, ISSN_ONLINE, PUBLISHER_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  ISSN_ONLINE,
+  PUBLISHER_NAME,
+  SITE_URL,
+  absoluteUrl,
+  safeJsonLd,
+} from "@/lib/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -156,7 +163,7 @@ export default function PublisherPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ORGANIZATION_JSON_LD) }}
       />
 
       <section className="border-b border-rule bg-paper-alt/60">

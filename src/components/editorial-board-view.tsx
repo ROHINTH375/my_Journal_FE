@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL, JOURNAL_FULL_TITLE, PUBLISHER_NAME } from "@/lib/site";
+import { LoadingSpinner } from "@/components/loading-skeleton";
+import { CONTACT_EMAIL, JOURNAL_FULL_TITLE, PUBLISHER_NAME, safeExternalUrl } from "@/lib/site";
 import type { BoardMember, BoardRole } from "@/data/types";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
@@ -21,6 +22,7 @@ export default function EditorialBoardView({
   initialMembers: BoardMember[];
 }) {
   const [members, setMembers] = useState<BoardMember[]>(initialMembers);
+  const [loadingLive, setLoadingLive] = useState(Boolean(API_URL) && initialMembers.length === 0);
 
   useEffect(() => {
     if (!API_URL) return;
@@ -33,7 +35,10 @@ export default function EditorialBoardView({
           setMembers(data);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingLive(false);
+      });
     return () => {
       active = false;
     };
@@ -42,6 +47,11 @@ export default function EditorialBoardView({
   if (members.length === 0) {
     return (
       <div className="mt-10 border border-rule bg-paper-alt/40 p-8">
+        {loadingLive ? (
+          <div className="mb-4">
+            <LoadingSpinner label="Checking live Editorial Board directory…" />
+          </div>
+        ) : null}
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-teal">
           Founding Board Constitution in Progress
         </p>
@@ -138,16 +148,21 @@ export default function EditorialBoardView({
                         {member.email}
                       </a>
                     </p>
-                    <p className="mt-1">
-                      <a
-                        href={member.profileUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-teal hover:text-teal-soft"
-                      >
-                        Institutional Profile &rarr;
-                      </a>
-                    </p>
+                    {(() => {
+                      const safeProfile = safeExternalUrl(member.profileUrl);
+                      return safeProfile ? (
+                        <p className="mt-1">
+                          <a
+                            href={safeProfile}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-teal hover:text-teal-soft"
+                          >
+                            Institutional Profile &rarr;
+                          </a>
+                        </p>
+                      ) : null;
+                    })()}
                   </div>
                 </article>
               ))}

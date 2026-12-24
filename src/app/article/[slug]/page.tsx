@@ -12,6 +12,8 @@ import {
   LICENSE_URL,
   absoluteUrl,
   resolveApiFileUrl,
+  safeExternalUrl,
+  safeJsonLd,
 } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, OG_IMAGE_URL } from "@/lib/seo";
 import { buildArticleJsonLd, buildArticleScholarMeta } from "@/lib/scholar";
@@ -102,7 +104,7 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildArticleJsonLd(article, issue, url)) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildArticleJsonLd(article, issue, url)) }}
       />
       <ReadingProgress />
       <Container className="max-w-3xl py-16">
@@ -116,7 +118,7 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
             |
           </span>
           <a
-            href={article.licenseUrl || LICENSE_URL}
+            href={safeExternalUrl(article.licenseUrl) || LICENSE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-ink-soft hover:text-teal"

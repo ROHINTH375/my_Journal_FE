@@ -15,6 +15,7 @@ import {
   SITE_TAGLINE,
   SITE_URL,
   absoluteUrl,
+  safeJsonLd,
 } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, OG_IMAGE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -130,11 +131,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERIODICAL_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(PERIODICAL_JSON_LD) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(WEBSITE_JSON_LD) }}
         />
         <SiteHeader />
         <main className="flex-1">{children}</main>
