@@ -65,6 +65,19 @@ export default function ReviewerWorkloadPanel({
     }
   }
 
+  async function removeAssignment(assignmentId: string) {
+    if (!window.confirm("Withdraw/remove this reviewer assignment?")) return;
+    setSavingId(assignmentId);
+    try {
+      const res = await adminFetch(`/api/admin/review-assignments/${assignmentId}`, {
+        method: "DELETE",
+      });
+      if (res.ok) await onUpdated();
+    } finally {
+      setSavingId(null);
+    }
+  }
+
   return (
     <section className="space-y-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -277,18 +290,28 @@ export default function ReviewerWorkloadPanel({
                                             </button>
                                           </div>
                                         ) : (
-                                          <button
-                                            type="button"
-                                            onClick={() => {
-                                              setEditingDeadlineId(a._id);
-                                              setDeadlineInput(
-                                                a.dueDate ? a.dueDate.slice(0, 10) : ""
-                                              );
-                                            }}
-                                            className="font-mono text-[11px] text-teal hover:underline"
-                                          >
-                                            Change deadline
-                                          </button>
+                                          <div className="flex items-center gap-3">
+                                            <button
+                                              type="button"
+                                              onClick={() => {
+                                                setEditingDeadlineId(a._id);
+                                                setDeadlineInput(
+                                                  a.dueDate ? a.dueDate.slice(0, 10) : ""
+                                                );
+                                              }}
+                                              className="font-mono text-[11px] text-teal hover:underline"
+                                            >
+                                              Change deadline
+                                            </button>
+                                            <button
+                                              type="button"
+                                              disabled={savingId === a._id}
+                                              onClick={() => removeAssignment(a._id)}
+                                              className="font-mono text-[11px] text-burgundy hover:underline disabled:opacity-50"
+                                            >
+                                              Remove
+                                            </button>
+                                          </div>
                                         )}
                                       </td>
                                     </tr>

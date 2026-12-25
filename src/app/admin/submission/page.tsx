@@ -202,13 +202,23 @@ function SubmissionReview() {
     }
   }
 
-  async function assignReviewer() {
+  async function assignReviewer(allowFlagged = false) {
     if (!submission || !selectedReviewer) return;
+    if (
+      submission.similarityCheck?.status === "flagged" &&
+      !allowFlagged &&
+      !window.confirm("This manuscript is flagged for similarity. Proceed with assigning a reviewer anyway?")
+    ) {
+      return;
+    }
     setAssigning(true);
     setAssignError(null);
     const res = await adminFetch(`/api/admin/submissions/${submission._id}/reviewers`, {
       method: "POST",
-      body: JSON.stringify({ reviewerId: selectedReviewer }),
+      body: JSON.stringify({
+        reviewerId: selectedReviewer,
+        allowFlagged: submission.similarityCheck?.status === "flagged",
+      }),
     });
     const data = await res.json().catch(() => ({}));
     setAssigning(false);
@@ -220,6 +230,37 @@ function SubmissionReview() {
     loadAssignments();
     loadSubmission();
     loadReviewers();
+  }
+
+  async function removeAssignment(assignmentId: string) {
+    if (!window.confirm("Withdraw/remove this reviewer assignment?")) return;
+    const res = await adminFetch(`/api/admin/review-assignments/${assignmentId}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      loadAssignments();
+      loadReviewers();
+    }
+  }
+
+  async function deleteSubmission() {
+    if (!submission) return;
+    if (
+      !window.confirm(
+        `Delete unpublished submission ${submission.referenceId} and its uploaded manuscript permanently?`
+      )
+    ) {
+      return;
+    }
+    const res = await adminFetch(`/api/admin/submissions/${submission._id}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      router.push("/admin");
+    } else {
+      const data = await res.json().catch(() => ({}));
+      setError(data.msg || "Could not delete submission.");
+    }
   }
 
   async function saveStatus() {
@@ -288,9 +329,20 @@ function SubmissionReview() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <Link href="/admin" className="text-sm text-ink-soft hover:text-teal">
-        &larr; Back to dashboard
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/admin" className="text-sm text-ink-soft hover:text-teal">
+          &larr; Back to dashboard
+        </Link>
+        {submission.status !== "published" ? (
+          <button
+            type="button"
+            onClick={deleteSubmission}
+            className="border border-rule px-3 py-1 font-mono text-xs text-burgundy hover:border-burgundy"
+          >
+            Delete Submission
+          </button>
+        ) : null}
+      </div>
 
       <h1 className="mt-4 font-serif text-2xl text-ink">{submission.title}</h1>
       <p className="mt-1 font-mono text-xs text-ink-soft">
@@ -563,11 +615,20 @@ function SubmissionReview() {
                     {a.reviewer.name}{" "}
                     <span className="text-ink-soft">({a.reviewer.affiliation || "No affiliation"})</span>
                   </span>
-                  <span className="font-mono text-xs uppercase tracking-wide text-teal">
-                    {a.status === "completed"
-                      ? `Completed: ${a.recommendation?.replace(/_/g, " ")}`
-                      : a.status}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs uppercase tracking-wide text-teal">
+                      {a.status === "completed"
+                        ? `Completed: ${a.recommendation?.replace(/_/g, " ")}`
+                        : a.status}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeAssignment(a._id)}
+                      className="font-mono text-[11px] text-burgundy hover:underline"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
                 {a.status === "declined" && a.declineReason ? (
                   <p className="mt-1 text-xs text-burgundy">Decline reason: {a.declineReason}</p>
@@ -610,7 +671,7 @@ function SubmissionReview() {
           </div>
           <button
             type="button"
-            onClick={assignReviewer}
+            onClick={() => assignReviewer()}
             disabled={assigning || !selectedReviewer}
             className="border border-teal bg-teal px-4 py-2 text-sm font-medium text-paper hover:bg-teal-soft disabled:cursor-not-allowed disabled:opacity-50"
           >

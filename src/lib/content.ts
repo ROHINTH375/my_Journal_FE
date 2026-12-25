@@ -56,10 +56,17 @@ export async function getArticlesByIssue(issueSlug: string): Promise<Article[]> 
   return apiFetch<Article[]>(`/api/articles?issue=${encodeURIComponent(issueSlug)}`);
 }
 
-export function getBoard(): BoardMember[] {
-  return board;
+export async function getBoard(): Promise<BoardMember[]> {
+  if (!API_URL) return board;
+  try {
+    const members = await apiFetch<BoardMember[]>("/api/board");
+    return Array.isArray(members) ? members : board;
+  } catch {
+    return board;
+  }
 }
 
-export function getBoardByRole(role: BoardRole): BoardMember[] {
-  return board.filter((member) => member.role === role);
+export async function getBoardByRole(role: BoardRole): Promise<BoardMember[]> {
+  const members = await getBoard();
+  return members.filter((member) => member.role === role);
 }

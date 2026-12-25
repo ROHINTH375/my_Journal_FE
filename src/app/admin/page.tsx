@@ -126,6 +126,23 @@ export default function AdminDashboardPage() {
   const [exportingCrossref, setExportingCrossref] = useState(false);
   const [crossrefMsg, setCrossrefMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
+  const [showPwModal, setShowPwModal] = useState(false);
+  const [pwForm, setPwForm] = useState({ currentPassword: "", newPassword: "" });
+  const [pwMsg, setPwMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [savingPw, setSavingPw] = useState(false);
+
+  const [issueForm, setIssueForm] = useState({
+    slug: "",
+    volume: "",
+    number: "",
+    year: String(new Date().getUTCFullYear()),
+    season: "Winter",
+    label: "",
+    isCurrent: true,
+  });
+  const [savingIssue, setSavingIssue] = useState(false);
+  const [issueMsg, setIssueMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
   async function refreshOverview() {
     const res = await adminFetch("/api/admin/overview");
     if (res.ok) setOverview(await res.json());
@@ -276,6 +293,109 @@ export default function AdminDashboardPage() {
     router.push("/admin/login");
   }
 
+  async function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setPwMsg(null);
+    if (pwForm.newPassword.length < 10) {
+      setPwMsg({ ok: false, text: "Admin password must be at least 10 characters." });
+      return;
+    }
+    setSavingPw(true);
+    try {
+      const res = await adminFetch("/api/auth/me/password", {
+        method: "PATCH",
+        body: JSON.stringify(pwForm),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setPwMsg({ ok: false, text: data.msg || "Could not update password." });
+        return;
+      }
+      if (data.token) setStoredEditorToken(data.token);
+      setPwForm({ currentPassword: "", newPassword: "" });
+      setPwMsg({ ok: true, text: "Password updated cleanly (older sessions signed out)." });
+    } catch {
+      setPwMsg({ ok: false, text: "Network error while changing password." });
+    } finally {
+      setSavingPw(false);
+    }
+  }
+
+  async function refreshIssues() {
+    const res = await adminFetch("/api/issues");
+    if (res.ok) {
+      const list: Issue[] = await res.json();
+      setIssues(list);
+      const current = list.find((i) => i.isCurrent) ?? list[0];
+      if (current && !crossrefIssueSlug) setCrossrefIssueSlug(current.slug);
+    }
+  }
+
+  async function handleCreateIssue(e: React.FormEvent) {
+    e.preventDefault();
+    setIssueMsg(null);
+    setSavingIssue(true);
+    try {
+      const res = await adminFetch("/api/admin/issues", {
+        method: "POST",
+        body: JSON.stringify({
+          slug: issueForm.slug.trim(),
+          volume: Number(issueForm.volume),
+          number: Number(issueForm.number),
+          year: Number(issueForm.year),
+          season: issueForm.season.trim(),
+          label: issueForm.label.trim(),
+          isCurrent: issueForm.isCurrent,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setIssueMsg({ ok: false, text: data.msg || "Could not create issue." });
+        return;
+      }
+      setIssueMsg({ ok: true, text: `Issue "${data.label}" created.` });
+      setIssueForm({
+        slug: "",
+        volume: "",
+        number: "",
+        year: String(new Date().getUTCFullYear()),
+        season: "Winter",
+        label: "",
+        isCurrent: false,
+      });
+      await refreshIssues();
+    } catch {
+      setIssueMsg({ ok: false, text: "Network error creating issue." });
+    } finally {
+      setSavingIssue(false);
+    }
+  }
+
+  async function setIssueCurrent(issueId: string) {
+    setIssueMsg(null);
+    const res = await adminFetch(`/api/admin/issues/${issueId}`, {
+      method: "PUT",
+      body: JSON.stringify({ isCurrent: true }),
+    });
+    if (res.ok) {
+      setIssueMsg({ ok: true, text: "Updated current issue." });
+      await refreshIssues();
+    }
+  }
+
+  async function deleteIssue(issue: Issue) {
+    if (!window.confirm(`Delete empty issue "${issue.label}"?`)) return;
+    setIssueMsg(null);
+    const res = await adminFetch(`/api/admin/issues/${issue._id}`, { method: "DELETE" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setIssueMsg({ ok: false, text: data.msg || "Could not delete issue." });
+      return;
+    }
+    setIssueMsg({ ok: true, text: `Deleted "${issue.label}".` });
+    await refreshIssues();
+  }
+
   if (editor === undefined) {
     return (
       <main className="mx-auto max-w-6xl px-4">
@@ -316,14 +436,71 @@ export default function AdminDashboardPage() {
             Signed in as {editor.name} ({editor.role})
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="border border-ink-soft px-4 py-2 text-sm text-ink transition-colors hover:border-teal hover:text-teal"
-        >
-          Log out
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setShowPwModal((v) => !v);
+              setPwMsg(null);
+            }}
+            className="border border-rule bg-paper-alt px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal"
+          >
+            {showPwModal ? "Close Password" : "Change Password"}
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="border border-ink-soft px-4 py-2 text-sm text-ink transition-colors hover:border-teal hover:text-teal"
+          >
+            Log out
+          </button>
+        </div>
       </div>
+
+      {showPwModal ? (
+        <form
+          onSubmit={handleChangePassword}
+          className="mt-6 grid gap-3 border border-rule bg-paper-alt/50 p-5 sm:grid-cols-3 sm:items-end"
+        >
+          <div>
+            <label className="block font-mono text-[11px] uppercase text-ink-soft">
+              Current Password
+            </label>
+            <input
+              type="password"
+              required
+              value={pwForm.currentPassword}
+              onChange={(e) => setPwForm((f) => ({ ...f, currentPassword: e.target.value }))}
+              className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] uppercase text-ink-soft">
+              New Password (min. 10 chars)
+            </label>
+            <input
+              type="password"
+              required
+              minLength={10}
+              value={pwForm.newPassword}
+              onChange={(e) => setPwForm((f) => ({ ...f, newPassword: e.target.value }))}
+              className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={savingPw}
+            className="border border-teal bg-teal px-4 py-2 text-xs font-medium text-paper hover:bg-teal-soft disabled:opacity-60"
+          >
+            {savingPw ? "Updating…" : "Update Admin Password"}
+          </button>
+          {pwMsg ? (
+            <p className={`sm:col-span-3 text-xs ${pwMsg.ok ? "text-teal" : "text-burgundy"}`}>
+              {pwMsg.text}
+            </p>
+          ) : null}
+        </form>
+      ) : null}
 
       {/* Dashboard section switcher */}
       <nav aria-label="Dashboard sections" className="mt-6 flex flex-wrap gap-2 border-b border-rule pb-4">
@@ -713,6 +890,120 @@ export default function AdminDashboardPage() {
             {crossrefMsg ? (
               <p className={`mt-2 text-xs ${crossrefMsg.ok ? "text-teal" : "text-burgundy"}`}>
                 {crossrefMsg.text}
+              </p>
+            ) : null}
+          </section>
+
+          <section className="border border-rule bg-paper p-5">
+            <p className="font-mono text-xs uppercase tracking-wide text-teal">
+              Issues Management
+            </p>
+            <p className="mt-1 text-xs text-ink-soft">
+              Create upcoming quarterly issues, switch the active Current Issue, or remove empty issues.
+            </p>
+
+            {issues.length > 0 ? (
+              <ul className="mt-4 divide-y divide-rule border border-rule text-xs">
+                {issues.map((iss) => (
+                  <li key={iss._id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+                    <div>
+                      <span className="font-medium text-ink">{iss.label}</span>{" "}
+                      <span className="font-mono text-[11px] text-ink-soft">({iss.slug})</span>
+                      {iss.isCurrent ? (
+                        <span className="ml-2 bg-teal px-2 py-0.5 font-mono text-[10px] uppercase text-paper">
+                          Current
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="flex gap-3">
+                      {!iss.isCurrent ? (
+                        <button
+                          type="button"
+                          onClick={() => setIssueCurrent(iss._id)}
+                          className="font-mono text-[11px] text-teal hover:underline"
+                        >
+                          Set Current
+                        </button>
+                      ) : null}
+                      <button
+                        type="button"
+                        onClick={() => deleteIssue(iss)}
+                        className="font-mono text-[11px] text-burgundy hover:underline"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            <form onSubmit={handleCreateIssue} className="mt-4 grid gap-3 sm:grid-cols-6 sm:items-end">
+              <div>
+                <label className="block font-mono text-[11px] uppercase text-ink-soft">Slug</label>
+                <input
+                  type="text"
+                  required
+                  value={issueForm.slug}
+                  onChange={(e) => setIssueForm((f) => ({ ...f, slug: e.target.value }))}
+                  placeholder="v1-i2-2027"
+                  className="mt-1 w-full border border-rule bg-paper px-2.5 py-1.5 font-mono text-xs text-ink"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase text-ink-soft">Vol</label>
+                <input
+                  type="number"
+                  required
+                  min={1}
+                  value={issueForm.volume}
+                  onChange={(e) => setIssueForm((f) => ({ ...f, volume: e.target.value }))}
+                  className="mt-1 w-full border border-rule bg-paper px-2.5 py-1.5 text-xs text-ink"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase text-ink-soft">No.</label>
+                <input
+                  type="number"
+                  required
+                  min={1}
+                  value={issueForm.number}
+                  onChange={(e) => setIssueForm((f) => ({ ...f, number: e.target.value }))}
+                  className="mt-1 w-full border border-rule bg-paper px-2.5 py-1.5 text-xs text-ink"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase text-ink-soft">Year</label>
+                <input
+                  type="number"
+                  required
+                  value={issueForm.year}
+                  onChange={(e) => setIssueForm((f) => ({ ...f, year: e.target.value }))}
+                  className="mt-1 w-full border border-rule bg-paper px-2.5 py-1.5 text-xs text-ink"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[11px] uppercase text-ink-soft">Label</label>
+                <input
+                  type="text"
+                  required
+                  value={issueForm.label}
+                  onChange={(e) => setIssueForm((f) => ({ ...f, label: e.target.value }))}
+                  placeholder="Vol. 1, No. 2 (2027)"
+                  className="mt-1 w-full border border-rule bg-paper px-2.5 py-1.5 text-xs text-ink"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={savingIssue}
+                className="border border-teal bg-teal px-3 py-2 text-xs font-medium text-paper hover:bg-teal-soft disabled:opacity-60"
+              >
+                {savingIssue ? "Adding…" : "+ Add Issue"}
+              </button>
+            </form>
+            {issueMsg ? (
+              <p className={`mt-2 text-xs ${issueMsg.ok ? "text-teal" : "text-burgundy"}`}>
+                {issueMsg.text}
               </p>
             ) : null}
           </section>

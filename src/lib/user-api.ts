@@ -68,16 +68,31 @@ export type Notification = {
   createdAt: string;
 };
 
+const USER_TOKEN_KEY = "cf_journal_user_token";
+
+export function getStoredUserToken(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.sessionStorage.getItem(USER_TOKEN_KEY);
+}
+
+export function setStoredUserToken(token: string | null) {
+  if (typeof window === "undefined") return;
+  if (token) window.sessionStorage.setItem(USER_TOKEN_KEY, token);
+  else window.sessionStorage.removeItem(USER_TOKEN_KEY);
+}
+
 // Mirrors lib/admin-api.ts's adminFetch — every request needs
-// credentials:'include' so the httpOnly user_token cookie rides along
-// cross-origin (GitHub Pages -> Render).
+// credentials:'include' and falls back to x-user-auth-token for browsers
+// blocking cross-origin cookies.
 export async function userFetch(path: string, options: RequestInit = {}): Promise<Response> {
   const isFormData = options.body instanceof FormData;
+  const token = getStoredUserToken();
   return fetch(`${API_URL}${path}`, {
     ...options,
     credentials: "include",
     headers: {
       ...(isFormData ? {} : { "Content-Type": "application/json" }),
+      ...(token ? { "x-user-auth-token": token } : {}),
       ...options.headers,
     },
   });

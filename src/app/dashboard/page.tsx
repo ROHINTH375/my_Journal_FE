@@ -6,7 +6,13 @@ import Link from "next/link";
 import Container from "@/components/container";
 import StatusTracker from "@/components/status-tracker";
 import { ListLoadingSkeleton, PageLoadingSkeleton } from "@/components/loading-skeleton";
-import { API_URL, userFetch, useUserSession, type MySubmission, type ReviewAssignment } from "@/lib/user-api";
+import {
+  setStoredUserToken,
+  userFetch,
+  useUserSession,
+  type MySubmission,
+  type ReviewAssignment,
+} from "@/lib/user-api";
 import { formatArticleType } from "@/data/types";
 import { disconnectSocket } from "@/lib/socket";
 
@@ -173,6 +179,24 @@ function AuthorDashboard() {
 function ReviewerDashboard() {
   const [assignments, setAssignments] = useState<ReviewAssignment[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [openingFileId, setOpeningFileId] = useState<string | null>(null);
+
+  async function downloadManuscript(fileId: string) {
+    setOpeningFileId(fileId);
+    setError(null);
+    try {
+      const res = await userFetch(`/api/files/${fileId}`);
+      if (!res.ok) throw new Error();
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch {
+      setError("Couldn't open the manuscript file.");
+    } finally {
+      setOpeningFileId(null);
+    }
+  }
   const [openId, setOpenId] = useState<string | null>(null);
   const [declineId, setDeclineId] = useState<string | null>(null);
   const [declineReason, setDeclineReason] = useState("");
@@ -326,14 +350,16 @@ function ReviewerDashboard() {
               ) : openId === a._id ? (
                 <div className="mt-4 flex flex-col gap-3 border border-rule p-4">
                   {a.submission.manuscriptFileId ? (
-                    <a
-                      href={`${API_URL}/api/files/${a.submission.manuscriptFileId}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="self-start border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal"
+                    <button
+                      type="button"
+                      onClick={() => downloadManuscript(a.submission.manuscriptFileId!)}
+                      disabled={openingFileId === a.submission.manuscriptFileId}
+                      className="self-start border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal disabled:opacity-60"
                     >
-                      Download Manuscript File &rarr;
-                    </a>
+                      {openingFileId === a.submission.manuscriptFileId
+                        ? "Opening manuscript…"
+                        : "Download Manuscript File →"}
+                    </button>
                   ) : null}
                   <div>
                     <label htmlFor={`rec-${a._id}`} className="block text-sm font-medium text-ink">
@@ -385,14 +411,16 @@ function ReviewerDashboard() {
               ) : (
                 <div className="mt-4 flex flex-wrap gap-3">
                   {a.submission.manuscriptFileId ? (
-                    <a
-                      href={`${API_URL}/api/files/${a.submission.manuscriptFileId}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal"
+                    <button
+                      type="button"
+                      onClick={() => downloadManuscript(a.submission.manuscriptFileId!)}
+                      disabled={openingFileId === a.submission.manuscriptFileId}
+                      className="border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal disabled:opacity-60"
                     >
-                      Download Manuscript File
-                    </a>
+                      {openingFileId === a.submission.manuscriptFileId
+                        ? "Opening manuscript…"
+                        : "Download Manuscript File"}
+                    </button>
                   ) : null}
                   <button
                     type="button"
@@ -421,6 +449,7 @@ export default function DashboardPage() {
 
   async function handleLogout() {
     await userFetch("/api/users/logout", { method: "POST" });
+    setStoredUserToken(null);
     disconnectSocket();
     router.push("/login");
   }

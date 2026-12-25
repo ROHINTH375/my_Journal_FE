@@ -13,8 +13,8 @@ export const metadata: Metadata = buildPageMetadata({
   path: "board",
 });
 
-export default function BoardPage() {
-  const initialMembers = getBoard();
+export default async function BoardPage() {
+  const initialMembers = await getBoard();
 
   return (
     <Container className="py-16">
