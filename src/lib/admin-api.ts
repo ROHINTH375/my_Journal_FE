@@ -8,6 +8,18 @@ export type EditorSession = { _id: string; name: string; email: string; role: st
 
 export type Author = { name: string; affiliation: string; country?: string; email?: string };
 
+export type SimilarityStatus = "not_checked" | "sent_for_check" | "passed" | "flagged";
+
+export type SimilarityCheck = {
+  status: SimilarityStatus;
+  provider?: string;
+  score?: number | null;
+  reportUrl?: string;
+  notes?: string;
+  sentAt?: string | null;
+  checkedAt?: string | null;
+};
+
 export type Submission = {
   _id: string;
   title: string;
@@ -25,6 +37,27 @@ export type Submission = {
   assignedEditor: { _id: string; name: string; email: string } | null;
   articleId: string | { slug: string } | null;
   submittedDate: string;
+  similarityCheck?: SimilarityCheck;
+  ojsSubmissionId?: number | null;
+  ojsUrl?: string | null;
+};
+
+export type PublishedArticleAdmin = {
+  slug: string;
+  title: string;
+  authors: Author[];
+  abstract: string;
+  abstractExcerpt?: string;
+  keywords: string[];
+  doi?: string;
+  articleType?: string;
+  issueSlug?: string | null;
+  volume?: number | null;
+  issueNumber?: number | null;
+  year?: number | null;
+  articleNumber?: number | null;
+  pages?: string;
+  publishedDate: string;
   ojsSubmissionId?: number | null;
   ojsUrl?: string | null;
 };
@@ -110,6 +143,7 @@ export type AdminOverview = {
     activePipeline: number;
     byStatus: Record<Submission["status"], number>;
     byArticleType: Record<string, number>;
+    bySimilarity?: Record<SimilarityStatus, number>;
     acceptanceRate: number | null;
     avgDecisionDays: number | null;
     monthlyTrend: { month: string; count: number }[];

@@ -14,8 +14,11 @@ import {
   type AdminOverview,
   type EditorialBoardRecord,
   type Issue,
+  type PublishedArticleAdmin,
+  type SimilarityStatus,
   type Submission,
 } from "@/lib/admin-api";
+import { formatArticleType } from "@/data/types";
 import { fetchOjsStatus, type OjsStatus, type OjsSyncResult } from "@/lib/ojs";
 import { disconnectSocket } from "@/lib/socket";
 import { ISSN_ONLINE } from "@/lib/site";
@@ -32,13 +35,81 @@ const STATUS_TABS: { value: string; label: string }[] = [
   { value: "published", label: "Published" },
 ];
 
+function submissionSearchText(s: Submission): string {
+  const sim = s.similarityCheck;
+  return [
+    s.referenceId,
+    s.ojsSubmissionId ? `ojs-${s.ojsSubmissionId} ${s.ojsSubmissionId}` : "",
+    s.title,
+    s.abstract,
+    s.articleType,
+    s.status,
+    s.status.replace(/_/g, " "),
+    sim?.status,
+    sim?.status?.replace(/_/g, " "),
+    sim?.provider,
+    sim?.score !== null && sim?.score !== undefined ? `${sim.score}%` : "",
+    sim?.notes,
+    ...(s.keywords || []),
+    ...(s.authors || []).flatMap((a) => [a.name, a.affiliation, a.country, a.email]),
+    s.correspondingAuthor?.name,
+    s.correspondingAuthor?.email,
+    s.correspondingAuthor?.phone,
+    ...(s.notes || []).map((n) => n.text),
+    new Date(s.submittedDate).toLocaleDateString(),
+    new Date(s.submittedDate).toISOString().slice(0, 10),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function articleSearchText(a: PublishedArticleAdmin): string {
+  return [
+    a.slug,
+    a.title,
+    a.abstract,
+    a.abstractExcerpt,
+    a.doi,
+    a.articleType,
+    a.issueSlug,
+    a.volume ? `vol ${a.volume} volume ${a.volume}` : "",
+    a.issueNumber ? `issue ${a.issueNumber} no ${a.issueNumber}` : "",
+    a.year ? String(a.year) : "",
+    a.pages,
+    a.ojsSubmissionId ? `ojs-${a.ojsSubmissionId} ${a.ojsSubmissionId}` : "",
+    ...(a.keywords || []),
+    ...(a.authors || []).flatMap((au) => [au.name, au.affiliation, au.country, au.email]),
+    "published",
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function formatSimilarityBadge(status?: SimilarityStatus, score?: number | null) {
+  const scorePart = score !== null && score !== undefined ? ` (${score}%)` : "";
+  switch (status) {
+    case "sent_for_check":
+      return { text: "Sent", cls: "text-gold" };
+    case "passed":
+      return { text: `Passed${scorePart}`, cls: "text-teal" };
+    case "flagged":
+      return { text: `Flagged${scorePart}`, cls: "text-burgundy" };
+    default:
+      return { text: "Not checked", cls: "text-ink-soft" };
+  }
+}
+
 export default function AdminDashboardPage() {
   const router = useRouter();
   const editor = useEditorSession();
 
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [statusFilter, setStatusFilter] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [submissions, setSubmissions] = useState<Submission[] | null>(null);
+  const [publishedArticles, setPublishedArticles] = useState<PublishedArticleAdmin[]>([]);
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [boardMembers, setBoardMembers] = useState<EditorialBoardRecord[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -116,6 +187,12 @@ export default function AdminDashboardPage() {
     adminFetch("/api/admin/board")
       .then(async (res) => {
         if (res.ok && active) setBoardMembers(await res.json());
+      })
+      .catch(() => {});
+
+    adminFetch("/api/articles")
+      .then(async (res) => {
+        if (res.ok && active) setPublishedArticles(await res.json());
       })
       .catch(() => {});
 
@@ -207,6 +284,25 @@ export default function AdminDashboardPage() {
     );
   }
   if (!editor) return null;
+
+  const searchTokens = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const filteredSubmissions =
+    submissions === null
+      ? null
+      : searchTokens.length === 0
+        ? submissions
+        : submissions.filter((s) => {
+            const hay = submissionSearchText(s);
+            return searchTokens.every((t) => hay.includes(t));
+          });
+
+  const matchingPublishedArticles =
+    searchTokens.length === 0
+      ? []
+      : publishedArticles.filter((a) => {
+          const hay = articleSearchText(a);
+          return searchTokens.every((t) => hay.includes(t));
+        });
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12">
@@ -300,64 +396,169 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
+            <div className="mt-4 flex flex-wrap items-center gap-3 border border-rule bg-paper-alt/50 p-3">
+              <label htmlFor="admin-paper-search" className="sr-only">
+                Search all papers by any term
+              </label>
+              <input
+                id="admin-paper-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search any paper by title, Ref ID, OJS ID, author, affiliation, email, keywords, abstract, DOI, status, similarity, or notes…"
+                className="min-w-64 flex-1 border border-rule bg-paper px-3.5 py-2 text-sm text-ink outline-none focus:border-teal"
+              />
+              {searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="border border-rule bg-paper px-3 py-2 font-mono text-xs text-ink-soft hover:border-teal hover:text-teal"
+                >
+                  Clear
+                </button>
+              ) : null}
+              <span className="font-mono text-xs text-ink-soft">
+                {filteredSubmissions ? `${filteredSubmissions.length} manuscript(s)` : "Loading…"}
+                {searchTokens.length > 0 && matchingPublishedArticles.length > 0
+                  ? ` · ${matchingPublishedArticles.length} published article(s)`
+                  : ""}
+              </span>
+            </div>
+
             {error ? <p className="mt-4 text-sm text-burgundy">{error}</p> : null}
 
             <div className="mt-4 overflow-x-auto border border-rule bg-paper">
-              <table className="w-full min-w-[640px] border-collapse text-sm">
+              <table className="w-full min-w-[740px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-rule bg-paper-alt text-left font-mono text-xs uppercase tracking-wide text-ink-soft">
                     <th className="px-4 py-2.5">Reference</th>
-                    <th className="px-4 py-2.5">Title</th>
+                    <th className="px-4 py-2.5">Title &amp; Keywords</th>
                     <th className="px-4 py-2.5">Corresponding Author</th>
+                    <th className="px-4 py-2.5">Similarity</th>
                     <th className="px-4 py-2.5">Status</th>
                     <th className="px-4 py-2.5">Submitted</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {submissions === null ? (
+                  {filteredSubmissions === null ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center">
+                      <td colSpan={6} className="px-4 py-8 text-center">
                         <LoadingSpinner label="Loading submissions…" />
                       </td>
                     </tr>
-                  ) : submissions.length === 0 ? (
+                  ) : filteredSubmissions.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-6 text-center text-ink-soft">
-                        No submissions in this status.
+                      <td colSpan={6} className="px-4 py-6 text-center text-ink-soft">
+                        {searchTokens.length > 0 ? (
+                          <span>
+                            No matching submissions{statusFilter ? ` under "${statusFilter}"` : ""}.{" "}
+                            {statusFilter ? (
+                              <button
+                                type="button"
+                                onClick={() => setStatusFilter("")}
+                                className="font-medium text-teal underline"
+                              >
+                                Search across all statuses
+                              </button>
+                            ) : null}
+                          </span>
+                        ) : (
+                          "No submissions in this status."
+                        )}
                       </td>
                     </tr>
                   ) : (
-                    submissions.map((s) => (
-                      <tr
-                        key={s._id}
-                        className="border-b border-rule last:border-b-0 hover:bg-paper-alt"
-                      >
-                        <td className="px-4 py-2.5 font-mono text-xs text-ink-soft">
-                          {s.referenceId}
-                        </td>
-                        <td className="px-4 py-2.5 text-ink">
-                          <Link
-                            href={`/admin/submission?id=${s._id}`}
-                            className="font-medium hover:text-teal"
-                          >
-                            {s.title}
-                          </Link>
-                        </td>
-                        <td className="px-4 py-2.5 text-ink-soft">{s.correspondingAuthor.name}</td>
-                        <td className="px-4 py-2.5">
-                          <span className="font-mono text-xs uppercase tracking-wide text-teal">
-                            {s.status}
-                          </span>
-                        </td>
-                        <td className="px-4 py-2.5 text-ink-soft">
-                          {new Date(s.submittedDate).toLocaleDateString()}
-                        </td>
-                      </tr>
-                    ))
+                    filteredSubmissions.map((s) => {
+                      const simBadge = formatSimilarityBadge(
+                        s.similarityCheck?.status,
+                        s.similarityCheck?.score
+                      );
+                      return (
+                        <tr
+                          key={s._id}
+                          className="border-b border-rule last:border-b-0 hover:bg-paper-alt"
+                        >
+                          <td className="px-4 py-2.5 font-mono text-xs text-ink-soft">
+                            <div>{s.referenceId}</div>
+                            {s.ojsSubmissionId ? (
+                              <div className="text-[10px] text-ink-soft">
+                                OJS #{s.ojsSubmissionId}
+                              </div>
+                            ) : null}
+                          </td>
+                          <td className="px-4 py-2.5 text-ink">
+                            <Link
+                              href={`/admin/submission?id=${s._id}`}
+                              className="font-medium hover:text-teal"
+                            >
+                              {s.title}
+                            </Link>
+                            <div className="mt-0.5 text-[11px] text-ink-soft">
+                              {formatArticleType(s.articleType)}
+                              {s.keywords?.length ? ` · ${s.keywords.slice(0, 4).join(", ")}` : ""}
+                            </div>
+                          </td>
+                          <td className="px-4 py-2.5 text-ink-soft">
+                            <div>{s.correspondingAuthor.name}</div>
+                            <div className="text-[11px] text-ink-soft">
+                              {s.correspondingAuthor.email}
+                            </div>
+                          </td>
+                          <td className="px-4 py-2.5 font-mono text-xs">
+                            <span className={simBadge.cls}>{simBadge.text}</span>
+                          </td>
+                          <td className="px-4 py-2.5">
+                            <span className="font-mono text-xs uppercase tracking-wide text-teal">
+                              {s.status}
+                            </span>
+                          </td>
+                          <td className="px-4 py-2.5 text-ink-soft">
+                            {new Date(s.submittedDate).toLocaleDateString()}
+                          </td>
+                        </tr>
+                      );
+                    })
                   )}
                 </tbody>
               </table>
             </div>
+
+            {searchTokens.length > 0 && matchingPublishedArticles.length > 0 ? (
+              <div className="mt-6 border border-rule bg-paper p-5">
+                <h3 className="font-mono text-xs uppercase tracking-wide text-teal">
+                  Matching Published / OJS-Synced Articles ({matchingPublishedArticles.length})
+                </h3>
+                <ul className="mt-3 divide-y divide-rule text-sm">
+                  {matchingPublishedArticles.map((art) => (
+                    <li key={art.slug} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                      <div>
+                        <Link
+                          href={`/article/${art.slug}/`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-ink hover:text-teal"
+                        >
+                          {art.title}
+                        </Link>
+                        <p className="mt-0.5 text-xs text-ink-soft">
+                          {art.authors.map((a) => a.name).join(", ")}
+                          {art.volume ? ` · Vol. ${art.volume}, No. ${art.issueNumber} (${art.year})` : ""}
+                          {art.doi ? ` · DOI: ${art.doi}` : ""}
+                        </p>
+                      </div>
+                      <Link
+                        href={`/article/${art.slug}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-xs text-teal hover:underline"
+                      >
+                        Open Article &rarr;
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </section>
         </div>
       ) : null}

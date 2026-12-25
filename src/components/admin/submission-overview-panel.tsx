@@ -159,6 +159,28 @@ export default function SubmissionOverviewPanel({
               })}
             </div>
           </div>
+
+          {stats.bySimilarity ? (
+            <div className="border-t border-rule pt-4">
+              <h3 className="font-mono text-xs uppercase tracking-wide text-ink-soft">
+                Pre-Review Similarity Check
+              </h3>
+              <div className="mt-2 grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <span className="text-ink-soft">
+                  Not Checked: <strong className="text-ink">{stats.bySimilarity.not_checked || 0}</strong>
+                </span>
+                <span className="text-gold">
+                  Sent: <strong>{stats.bySimilarity.sent_for_check || 0}</strong>
+                </span>
+                <span className="text-teal">
+                  Passed: <strong>{stats.bySimilarity.passed || 0}</strong>
+                </span>
+                <span className="text-burgundy">
+                  Flagged: <strong>{stats.bySimilarity.flagged || 0}</strong>
+                </span>
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

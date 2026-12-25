@@ -8,15 +8,38 @@ import {
   adminFetch,
   useEditorSession,
   type Issue,
+  type SimilarityStatus,
   type Submission,
   type Reviewer,
   type ReviewerMatchSummary,
   type ReviewAssignment,
 } from "@/lib/admin-api";
 import { ARTICLE_TYPES, formatArticleType } from "@/data/types";
+import { safeExternalUrl } from "@/lib/site";
 import { PageLoadingSkeleton } from "@/components/loading-skeleton";
 
 const STATUS_OPTIONS = ["submitted", "under_review", "revision_requested", "accepted", "rejected"];
+const SIMILARITY_PROVIDERS = [
+  "Crossref Similarity Check (iThenticate)",
+  "iThenticate",
+  "Turnitin",
+  "DrillBit",
+  "Ouriginal",
+  "Other",
+];
+
+function similarityLabel(status?: SimilarityStatus): string {
+  switch (status) {
+    case "sent_for_check":
+      return "Sent for Check";
+    case "passed":
+      return "Passed";
+    case "flagged":
+      return "Flagged";
+    default:
+      return "Not Checked";
+  }
+}
 
 function SubmissionReview() {
   const router = useRouter();
@@ -51,6 +74,16 @@ function SubmissionReview() {
   const [assigning, setAssigning] = useState(false);
   const [assignError, setAssignError] = useState<string | null>(null);
 
+  const [simForm, setSimForm] = useState({
+    provider: "Crossref Similarity Check (iThenticate)",
+    score: "",
+    reportUrl: "",
+    notes: "",
+  });
+  const [savingSim, setSavingSim] = useState(false);
+  const [simMsg, setSimMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [openingFile, setOpeningFile] = useState(false);
+
   useEffect(() => {
     if (editor === null) router.replace("/admin/login");
   }, [editor, router]);
@@ -72,6 +105,15 @@ function SubmissionReview() {
         setSubmission(data);
         setStatusValue(data.status);
         setPublishForm((f) => ({ ...f, articleType: formatArticleType(data.articleType) }));
+        setSimForm({
+          provider: data.similarityCheck?.provider || "Crossref Similarity Check (iThenticate)",
+          score:
+            data.similarityCheck?.score !== null && data.similarityCheck?.score !== undefined
+              ? String(data.similarityCheck.score)
+              : "",
+          reportUrl: data.similarityCheck?.reportUrl || "",
+          notes: data.similarityCheck?.notes || "",
+        });
       })
       .catch(() => setError("Couldn't load this submission."));
   }
@@ -102,6 +144,63 @@ function SubmissionReview() {
     loadReviewers();
     loadAssignments();
   }, [editor, id]);
+
+  async function openManuscriptFile() {
+    if (!submission) return;
+    setOpeningFile(true);
+    setSimMsg(null);
+    try {
+      const res = await adminFetch(`/api/files/${submission.manuscriptFileId}`);
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.msg || "Could not open manuscript file.");
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (err) {
+      setSimMsg({
+        ok: false,
+        text: err instanceof Error ? err.message : "Could not open manuscript file.",
+      });
+    } finally {
+      setOpeningFile(false);
+    }
+  }
+
+  async function updateSimilarity(nextStatus: SimilarityStatus) {
+    if (!submission) return;
+    setSavingSim(true);
+    setSimMsg(null);
+    try {
+      const payload = {
+        status: nextStatus,
+        provider: simForm.provider,
+        score: simForm.score.trim() === "" ? null : Number(simForm.score),
+        reportUrl: simForm.reportUrl.trim(),
+        notes: simForm.notes.trim(),
+      };
+      const res = await adminFetch(`/api/admin/submissions/${submission._id}/similarity`, {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSimMsg({ ok: false, text: data.msg || "Couldn't update similarity check." });
+        return;
+      }
+      setSubmission(data);
+      setSimMsg({
+        ok: true,
+        text: `Similarity check updated: ${similarityLabel(nextStatus)}.`,
+      });
+    } catch {
+      setSimMsg({ ok: false, text: "Network error while updating similarity check." });
+    } finally {
+      setSavingSim(false);
+    }
+  }
 
   async function assignReviewer() {
     if (!submission || !selectedReviewer) return;
@@ -228,17 +327,17 @@ function SubmissionReview() {
         <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">Abstract</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{submission.abstract}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <a
-            href={`${API_URL}/api/files/${submission.manuscriptFileId}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal"
+          <button
+            type="button"
+            onClick={openManuscriptFile}
+            disabled={openingFile}
+            className="inline-block border border-rule px-4 py-2 text-sm text-ink hover:border-teal hover:text-teal disabled:opacity-60"
           >
-            Open manuscript file
-          </a>
-          {submission.ojsUrl ? (
+            {openingFile ? "Opening manuscript…" : "Open / download manuscript file"}
+          </button>
+          {safeExternalUrl(submission.ojsUrl) ? (
             <a
-              href={submission.ojsUrl}
+              href={safeExternalUrl(submission.ojsUrl) ?? "#"}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block border border-teal px-4 py-2 text-sm text-teal hover:bg-teal hover:text-paper"
@@ -247,6 +346,136 @@ function SubmissionReview() {
             </a>
           ) : null}
         </div>
+      </section>
+
+      <section className="mt-6 border border-rule bg-paper-alt/40 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-wide text-teal">
+              Pre-Review Step 1 · Similarity / Plagiarism Check
+            </h2>
+            <p className="mt-1 text-xs text-ink-soft">
+              Download the manuscript, run your similarity check (e.g. iThenticate / Turnitin /
+              DrillBit), and record the percentage before assigning peer reviewers.
+            </p>
+          </div>
+          <span
+            className={`border px-2.5 py-1 font-mono text-[11px] uppercase ${
+              submission.similarityCheck?.status === "passed"
+                ? "border-teal bg-teal text-paper"
+                : submission.similarityCheck?.status === "flagged"
+                  ? "border-burgundy bg-burgundy text-paper"
+                  : submission.similarityCheck?.status === "sent_for_check"
+                    ? "border-gold text-gold"
+                    : "border-rule text-ink-soft"
+            }`}
+          >
+            {similarityLabel(submission.similarityCheck?.status)}
+            {submission.similarityCheck?.score !== null &&
+            submission.similarityCheck?.score !== undefined
+              ? ` · ${submission.similarityCheck.score}%`
+              : ""}
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div>
+            <label htmlFor="sim-provider" className="block text-xs text-ink-soft">
+              Similarity Tool / Service
+            </label>
+            <select
+              id="sim-provider"
+              value={simForm.provider}
+              onChange={(e) => setSimForm((f) => ({ ...f, provider: e.target.value }))}
+              className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            >
+              {SIMILARITY_PROVIDERS.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="sim-score" className="block text-xs text-ink-soft">
+              Similarity % (0–100)
+            </label>
+            <input
+              id="sim-score"
+              type="number"
+              min={0}
+              max={100}
+              step={0.1}
+              value={simForm.score}
+              onChange={(e) => setSimForm((f) => ({ ...f, score: e.target.value }))}
+              placeholder="e.g. 9.5"
+              className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            />
+          </div>
+          <div>
+            <label htmlFor="sim-report" className="block text-xs text-ink-soft">
+              Report Link (optional https://)
+            </label>
+            <input
+              id="sim-report"
+              type="url"
+              value={simForm.reportUrl}
+              onChange={(e) => setSimForm((f) => ({ ...f, reportUrl: e.target.value }))}
+              placeholder="https://..."
+              className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+            />
+          </div>
+        </div>
+
+        <input
+          type="text"
+          value={simForm.notes}
+          onChange={(e) => setSimForm((f) => ({ ...f, notes: e.target.value }))}
+          placeholder="Screening notes (excluded bibliography, single-source match, etc.)"
+          className="mt-3 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink"
+        />
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={savingSim}
+            onClick={() => updateSimilarity("sent_for_check")}
+            className="border border-ink-soft bg-paper px-3.5 py-2 text-xs font-medium text-ink hover:border-teal hover:text-teal disabled:opacity-50"
+          >
+            Send / Mark In Progress
+          </button>
+          <button
+            type="button"
+            disabled={savingSim}
+            onClick={() => updateSimilarity("passed")}
+            className="border border-teal bg-teal px-3.5 py-2 text-xs font-medium text-paper hover:bg-teal-soft disabled:opacity-50"
+          >
+            Mark Passed (Clear for Review)
+          </button>
+          <button
+            type="button"
+            disabled={savingSim}
+            onClick={() => updateSimilarity("flagged")}
+            className="border border-burgundy px-3.5 py-2 text-xs font-medium text-burgundy hover:bg-burgundy hover:text-paper disabled:opacity-50"
+          >
+            Flag High Similarity
+          </button>
+          {safeExternalUrl(submission.similarityCheck?.reportUrl) ? (
+            <a
+              href={safeExternalUrl(submission.similarityCheck?.reportUrl) ?? "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-rule bg-paper px-3.5 py-2 text-xs text-teal hover:underline"
+            >
+              Open Saved Report &rarr;
+            </a>
+          ) : null}
+        </div>
+        {simMsg ? (
+          <p className={`mt-2 text-xs ${simMsg.ok ? "text-teal" : "text-burgundy"}`}>
+            {simMsg.text}
+          </p>
+        ) : null}
       </section>
 
       <section className="mt-6 border border-rule p-5">
@@ -303,8 +532,18 @@ function SubmissionReview() {
 
       <section className="mt-6 border border-rule p-5">
         <h2 className="font-mono text-xs uppercase tracking-wide text-ink-soft">
-          Reviewers &amp; Keyword Matching
+          Step 2 · Reviewers &amp; Keyword Matching
         </h2>
+
+        {submission.similarityCheck?.status !== "passed" ? (
+          <p className="mt-2 border border-gold/50 bg-paper-alt px-3 py-2 text-xs text-ink-soft">
+            Pre-review reminder: Similarity Check is currently{" "}
+            <strong className="text-ink">
+              {similarityLabel(submission.similarityCheck?.status)}
+            </strong>
+            . Recommended before starting peer review.
+          </p>
+        ) : null}
 
         {reviewerSummary ? (
           <p className="mt-2 border border-rule bg-paper-alt px-3 py-2 text-xs text-ink-soft">
