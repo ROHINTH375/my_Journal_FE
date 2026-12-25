@@ -75,6 +75,6 @@ export type BoardMember = {
   field: string;
   affiliation: string;
   country: string;
-  email: string;
+  email?: string;
   profileUrl: string;
 };

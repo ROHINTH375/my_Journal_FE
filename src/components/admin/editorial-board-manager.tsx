@@ -77,7 +77,7 @@ export default function EditorialBoardManager({
       field: m.field,
       affiliation: m.affiliation,
       country: m.country,
-      email: m.email,
+      email: m.email || "",
       profileUrl: m.profileUrl,
       joinedDate: m.joinedDate ? m.joinedDate.slice(0, 10) : new Date().toISOString().slice(0, 10),
       active: m.active,
@@ -308,14 +308,13 @@ export default function EditorialBoardManager({
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
               <label className="block font-mono text-[11px] uppercase text-ink">
-                Official Institutional Email *
+                Official Institutional Email
               </label>
               <input
                 type="email"
-                required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="name@univ.edu"
+                placeholder="Optional — name@univ.edu"
                 className="mt-1 w-full border border-ink-soft bg-paper px-3 py-2 font-mono text-xs text-ink focus:border-teal focus:outline-none"
               />
             </div>
@@ -400,9 +399,11 @@ export default function EditorialBoardManager({
                 </p>
                 <p className="text-xs text-ink-soft">{m.affiliation}</p>
                 <div className="flex flex-wrap gap-4 pt-1 font-mono text-[11px]">
-                  <a href={`mailto:${m.email}`} className="text-ink hover:text-teal">
-                    {m.email}
-                  </a>
+                  {m.email ? (
+                    <a href={`mailto:${m.email}`} className="text-ink hover:text-teal">
+                      {m.email}
+                    </a>
+                  ) : null}
                   {(() => {
                     const safeProfile = safeExternalUrl(m.profileUrl);
                     return safeProfile ? (

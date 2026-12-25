@@ -117,7 +117,7 @@ export default function EditorialBoardView({
             <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((member) => (
                 <article
-                  key={`${member.name}-${member.email}`}
+                  key={`${member.name}-${member.profileUrl}`}
                   className="flex flex-col justify-between border border-rule bg-paper p-5"
                 >
                   <div>
@@ -143,11 +143,13 @@ export default function EditorialBoardView({
                       />
                       {member.country}
                     </p>
-                    <p className="mt-1.5 break-all font-mono text-[11px] text-ink">
-                      <a href={`mailto:${member.email}`} className="hover:text-teal">
-                        {member.email}
-                      </a>
-                    </p>
+                    {member.email ? (
+                      <p className="mt-1.5 break-all font-mono text-[11px] text-ink">
+                        <a href={`mailto:${member.email}`} className="hover:text-teal">
+                          {member.email}
+                        </a>
+                      </p>
+                    ) : null}
                     {(() => {
                       const safeProfile = safeExternalUrl(member.profileUrl);
                       return safeProfile ? (
