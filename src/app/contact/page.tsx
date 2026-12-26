@@ -44,7 +44,7 @@ export default function ContactPage() {
               <dt className="font-mono text-[11px] uppercase tracking-wide text-ink-soft">
                 Publishing Body
               </dt>
-              <dd className="text-ink">{PUBLISHER_NAME} (Udyam Micro Enterprise · NIC 58132)</dd>
+              <dd className="text-ink">{PUBLISHER_NAME} (Independent Scholarly Publisher)</dd>
             </div>
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-wide text-ink-soft">

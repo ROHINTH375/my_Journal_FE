@@ -15,14 +15,14 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "CrossField Publishers — Corporate Profile",
   description:
-    "Corporate profile of CrossField Publishers (Salem, Tamil Nadu, India) — Udyam-registered academic publishing enterprise operating CrossField Journals and CrossField Books.",
+    "Corporate profile of CrossField Publishers (Salem, Tamil Nadu, India) — independent academic publishing house operating CrossField Journals and CrossField Books.",
   path: "publisher",
 });
 
 const COMPANY_METRICS = [
   { value: "21 Dec 2026", label: "Established" },
-  { value: "Udyam Micro", label: "Registered Enterprise" },
-  { value: "NIC 58132", label: "Journals & Periodicals" },
+  { value: "CC BY 4.0", label: "Open Access Standard" },
+  { value: "Quarterly", label: "4 Issues / Year" },
   { value: "Salem, India", label: "Location" },
 ];
 
@@ -34,7 +34,7 @@ const CORPORATE_FACTS: { label: string; value: string }[] = [
   {
     label: "Legal Structure",
     value:
-      "Sole proprietorship established 21 December 2026; Udyam Micro Enterprise registration issued 22 December 2026.",
+      "Independent scholarly publishing proprietorship established 21 December 2026.",
   },
   {
     label: "Location",
@@ -42,7 +42,7 @@ const CORPORATE_FACTS: { label: string; value: string }[] = [
   },
   {
     label: "Core Activity",
-    value: "Publishing of journals and periodicals (NIC 58132)",
+    value: "Publishing of peer-reviewed scholarly journals, monographs, and academic books",
   },
   {
     label: "Flagship Journal",
@@ -172,7 +172,7 @@ export default function PublisherPage() {
             as="h1"
             eyebrow="Corporate Profile · Independent Scholarly Publisher"
             title={PUBLISHER_NAME}
-            description="An independent, Udyam-registered micro publishing enterprise based in Salem district, Tamil Nadu, India — dedicated to open-access interdisciplinary research journals and scholarly book publishing."
+            description="An independent scholarly publishing house based in Salem district, Tamil Nadu, India — dedicated to open-access interdisciplinary research journals and scholarly book publishing."
           />
 
           <div className="mt-10 grid grid-cols-2 gap-6 border-t border-rule pt-8 sm:grid-cols-4">
